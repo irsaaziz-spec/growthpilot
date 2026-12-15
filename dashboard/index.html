@@ -6,10 +6,12 @@
     <meta name="description" content="GrowthPilot: causal AI that decides who to e-mail, what to say, and keeps learning." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><path d='M8 22l6-6 4 4 7-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
     <title>GrowthPilot · causal growth autopilot</title>
+    <meta name="claude:search" content="An interactive analytics dashboard for a causal marketing model run on a public randomised e-mail experiment. Readers drag a contact budget, switch between incremental visits and profit, compare targeting strategies and browse customer segments with their e-mail copy. Stat tiles, line and bar charts with confidence intervals, and tables in a clean light or dark layout." />
     <script>
       // Apply the saved theme before first paint (no flash).
       (function () {
-        var pref = localStorage.getItem("gp-theme") || "system";
+        var pref = "system";
+        try { pref = localStorage.getItem("gp-theme") || "system"; } catch (e) {}
         var dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
       })();

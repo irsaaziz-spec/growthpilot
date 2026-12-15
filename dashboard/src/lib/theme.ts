@@ -29,6 +29,24 @@ export type Palette = (typeof PALETTE)[Mode];
 
 const query = () => window.matchMedia("(prefers-color-scheme: dark)");
 
+// Storage can be missing or throw (private mode, sandboxed frames): never let it break the page.
+function loadPref(): ThemePref {
+  try {
+    const saved = localStorage.getItem("gp-theme");
+    return saved === "light" || saved === "dark" ? saved : "system";
+  } catch {
+    return "system";
+  }
+}
+
+function savePref(pref: ThemePref): void {
+  try {
+    localStorage.setItem("gp-theme", pref);
+  } catch {
+    /* the preference is simply not remembered */
+  }
+}
+
 function resolve(pref: ThemePref): Mode {
   if (pref === "system") return query().matches ? "dark" : "light";
   return pref;
@@ -40,9 +58,7 @@ export function useTheme(): {
   palette: Palette;
   cycle: () => void;
 } {
-  const [pref, setPref] = useState<ThemePref>(
-    () => (localStorage.getItem("gp-theme") as ThemePref | null) ?? "system",
-  );
+  const [pref, setPref] = useState<ThemePref>(loadPref);
   const [mode, setMode] = useState<Mode>(() => resolve(pref));
 
   useEffect(() => {
@@ -52,7 +68,7 @@ export function useTheme(): {
       document.documentElement.dataset.theme = next;
     };
     apply();
-    localStorage.setItem("gp-theme", pref);
+    savePref(pref);
     const mq = query();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
