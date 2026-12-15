@@ -30,6 +30,11 @@ dependencies = [
   "uvicorn[standard]>=0.32",
 ]
 
+[project.urls]
+Homepage = "https://irsaaziz-spec.github.io/growthpilot/"
+Repository = "https://github.com/irsaaziz-spec/growthpilot"
+Documentation = "https://github.com/irsaaziz-spec/growthpilot/blob/main/docs/methodology.md"
+
 [project.scripts]
 growthpilot = "growthpilot.cli:app"
 

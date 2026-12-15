@@ -4,14 +4,14 @@
 
 **Causal AI that decides who to e-mail, what to say, and keeps learning.**
 
-[![CI](https://github.com/OWNER/growthpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/growthpilot/actions/workflows/ci.yml)
-[![Growth autopilot](https://github.com/OWNER/growthpilot/actions/workflows/growth-autopilot.yml/badge.svg)](https://github.com/OWNER/growthpilot/actions/workflows/growth-autopilot.yml)
+[![CI](https://github.com/irsaaziz-spec/growthpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/irsaaziz-spec/growthpilot/actions/workflows/ci.yml)
+[![Growth autopilot](https://github.com/irsaaziz-spec/growthpilot/actions/workflows/growth-autopilot.yml/badge.svg)](https://github.com/irsaaziz-spec/growthpilot/actions/workflows/growth-autopilot.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
 ![Typed: mypy strict](https://img.shields.io/badge/typed-mypy%20strict-2A6DB2)
 ![Claude API](https://img.shields.io/badge/LLM-Claude%20Opus%205.5-D97757)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[**Live dashboard**](https://OWNER.github.io/growthpilot/) · [Methodology](docs/methodology.md) · [Model card](docs/model_card.md) · [Latest growth brief](reports/growth_brief.md)
+[**Live dashboard**](https://irsaaziz-spec.github.io/growthpilot/) · [Methodology](docs/methodology.md) · [Model card](docs/model_card.md) · [Latest growth brief](reports/growth_brief.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
@@ -178,7 +178,7 @@ flowchart LR
 Requires [uv](https://docs.astral.sh/uv/) (Python 3.11+) and Node 22 for the dashboard.
 
 ```bash
-git clone https://github.com/OWNER/growthpilot.git && cd growthpilot
+git clone https://github.com/irsaaziz-spec/growthpilot.git && cd growthpilot
 uv sync
 uv run growthpilot run            # full pipeline, ~45 s; downloads the 443 KB dataset
 ```
