@@ -17,6 +17,8 @@ Figures are laid out in logical pixels and written at 2x for sharp README images
 
 from __future__ import annotations
 
+import hashlib
+import json
 import textwrap
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -814,20 +816,59 @@ CHARTS: dict[str, ChartFn] = {
 }
 
 
-def render_all(results: dict[str, Any], out_dir: Path) -> list[Path]:
-    """Write ``<name>.png`` (light) and ``<name>-dark.png`` for every chart."""
+def _stable(obj: Any) -> Any:
+    """Drop volatile fields (timings) so equal numbers give an equal hash."""
+    if isinstance(obj, dict):
+        return {k: _stable(v) for k, v in obj.items() if k != "seconds"}
+    if isinstance(obj, list):
+        return [_stable(v) for v in obj]
+    return obj
+
+
+def _inputs_digest(payload: Any) -> str:
+    blob = json.dumps(_stable(payload), sort_keys=True, default=str).encode()
+    return hashlib.sha256(blob).hexdigest()
+
+
+def _up_to_date(stamp: Path, digest: str, paths: list[Path]) -> bool:
+    return stamp.exists() and stamp.read_text().strip() == digest and all(p.exists() for p in paths)
+
+
+def render_all(results: dict[str, Any], out_dir: Path, *, force: bool = False) -> list[Path]:
+    """Write ``<name>.png`` (light) and ``<name>-dark.png`` for every chart.
+
+    A hash of the numbers the charts show is stored beside them; if it is unchanged, the
+    existing images are kept. Text rendering can differ by a pixel between machines, so
+    this, not byte-identical output, is what keeps the weekly run from committing
+    images whose content did not change.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
-    written: list[Path] = []
+    paths = [
+        out_dir / f"{name}{'' if theme is LIGHT else '-dark'}.png"
+        for name in CHARTS
+        for theme in THEMES
+    ]
+    meta = results["meta"]
+    digest = _inputs_digest(
+        {
+            **{k: results[k] for k in ("readout", "heterogeneity", "segments", "policy", "bandit")},
+            "dataset": meta["dataset"],
+            "version": meta["version"],
+            "bandit_replays": meta.get("bandit_replays"),
+        }
+    )
+    stamp = out_dir / ".charts.sha256"
+    if not force and _up_to_date(stamp, digest, paths):
+        return paths
     with mpl.rc_context(_rc()):
-        for name, chart in CHARTS.items():
-            for theme in THEMES:
-                fig = chart(results, theme)
-                path = out_dir / f"{name}{'' if theme is LIGHT else '-dark'}.png"
-                fig.savefig(
-                    path, dpi=DPI * SCALE, facecolor=theme.surface, metadata={"Software": None}
-                )
-                written.append(path)
-    return written
+        for path in paths:
+            name, dark = path.stem.removesuffix("-dark"), path.stem.endswith("-dark")
+            theme = DARK if dark else LIGHT
+            CHARTS[name](results, theme).savefig(
+                path, dpi=DPI * SCALE, facecolor=theme.surface, metadata={"Software": None}
+            )
+    stamp.write_text(digest + "\n")
+    return paths
 
 
 # --------------------------------------------------------------------------------------
@@ -947,14 +988,20 @@ def robustness_chart(report: dict[str, Any], theme: Theme) -> Figure:
     return c.fig
 
 
-def render_robustness(report: dict[str, Any], out_dir: Path) -> list[Path]:
+def render_robustness(report: dict[str, Any], out_dir: Path, *, force: bool = False) -> list[Path]:
+    """Write the robustness strip plot (light and dark); skipped if its numbers are unchanged."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    written: list[Path] = []
+    paths = [out_dir / "robustness.png", out_dir / "robustness-dark.png"]
+    digest = _inputs_digest(
+        {k: report.get(k) for k in ("n_splits", "summary", "reference", "version")}
+    )
+    stamp = out_dir / ".robustness.sha256"
+    if not force and _up_to_date(stamp, digest, paths):
+        return paths
     with mpl.rc_context(_rc()):
-        for theme in THEMES:
-            path = out_dir / f"robustness{'' if theme is LIGHT else '-dark'}.png"
+        for path, theme in zip(paths, THEMES, strict=True):
             robustness_chart(report, theme).savefig(
                 path, dpi=DPI * SCALE, facecolor=theme.surface, metadata={"Software": None}
             )
-            written.append(path)
-    return written
+    stamp.write_text(digest + "\n")
+    return paths
