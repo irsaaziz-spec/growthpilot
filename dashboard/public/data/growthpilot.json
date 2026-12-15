@@ -1,0 +1,5019 @@
+{
+  "readout": [
+    {
+      "outcome": "visit",
+      "arm": "mens_email",
+      "control_mean": 0.10616727682343002,
+      "treated_mean": 0.18275684047496127,
+      "effect": {
+        "value": 0.07658956365153125,
+        "ci_low": 0.06995334543250487,
+        "ci_high": 0.08322578187055762
+      },
+      "relative_lift": 0.721404616781399,
+      "p_value": 2.7404293498294904e-113,
+      "p_value_holm": 1.6442576098976943e-112
+    },
+    {
+      "outcome": "visit",
+      "arm": "womens_email",
+      "control_mean": 0.10616727682343002,
+      "treated_mean": 0.151400383410483,
+      "effect": {
+        "value": 0.045233106587052985,
+        "ci_low": 0.03889367731347068,
+        "ci_high": 0.05157253586063529
+      },
+      "relative_lift": 0.4260550702669102,
+      "p_value": 1.9318565617797842e-44,
+      "p_value_holm": 9.659282808898921e-44
+    },
+    {
+      "outcome": "conversion",
+      "arm": "mens_email",
+      "control_mean": 0.005726086548390125,
+      "treated_mean": 0.01253109306800582,
+      "effect": {
+        "value": 0.006805006519615695,
+        "ci_low": 0.005000129010995143,
+        "ci_high": 0.008609884028236247
+      },
+      "relative_lift": 1.188421876286328,
+      "p_value": 1.4712093247956462e-13,
+      "p_value_holm": 5.884837299182585e-13
+    },
+    {
+      "outcome": "conversion",
+      "arm": "womens_email",
+      "control_mean": 0.005726086548390125,
+      "treated_mean": 0.008837144059475383,
+      "effect": {
+        "value": 0.003111057511085258,
+        "ci_low": 0.0014986400554520155,
+        "ci_high": 0.0047234749667185005
+      },
+      "relative_lift": 0.5433130436982172,
+      "p_value": 0.00015580695663629465,
+      "p_value_holm": 0.0003116139132725893
+    },
+    {
+      "outcome": "spend",
+      "arm": "mens_email",
+      "control_mean": 0.6527893551112361,
+      "treated_mean": 1.422616511005773,
+      "effect": {
+        "value": 0.7698271558945368,
+        "ci_low": 0.48514912668327964,
+        "ci_high": 1.0545051851057938
+      },
+      "relative_lift": 1.1792887703620063,
+      "p_value": 1.1571368879646323e-07,
+      "p_value_holm": 3.471410663893897e-07
+    },
+    {
+      "outcome": "spend",
+      "arm": "womens_email",
+      "control_mean": 0.6527893551112361,
+      "treated_mean": 1.0772015710478329,
+      "effect": {
+        "value": 0.4244122159365967,
+        "ci_low": 0.16896450520228912,
+        "ci_high": 0.6798599266709043
+      },
+      "relative_lift": 0.6501518638646863,
+      "p_value": 0.0011284596637324692,
+      "p_value_holm": 0.0011284596637324692
+    }
+  ],
+  "heterogeneity": [
+    {
+      "dimension": "purchase_profile",
+      "label": "Purchase profile",
+      "segments": [
+        {
+          "segment": "both",
+          "size": 6448,
+          "baseline": 0.18054909260120985,
+          "mens_email": {
+            "value": 0.13444402981969797,
+            "ci_low": 0.109050826932974,
+            "ci_high": 0.15983723270642194
+          },
+          "womens_email": {
+            "value": 0.07110340975950782,
+            "ci_low": 0.046479811792596616,
+            "ci_high": 0.09572700772641904
+          }
+        },
+        {
+          "segment": "mens_only",
+          "size": 28818,
+          "baseline": 0.09981323926125753,
+          "mens_email": {
+            "value": 0.06915516417042274,
+            "ci_low": 0.059550102026797815,
+            "ci_high": 0.07876022631404767
+          },
+          "womens_email": {
+            "value": 0.011078467244666393,
+            "ci_low": 0.002407677233577257,
+            "ci_high": 0.019749257255755527
+          }
+        },
+        {
+          "segment": "womens_only",
+          "size": 28734,
+          "baseline": 0.09580838323353294,
+          "mens_email": {
+            "value": 0.0705795766326878,
+            "ci_low": 0.061058169493440076,
+            "ci_high": 0.08010098377193552
+          },
+          "womens_email": {
+            "value": 0.07398533502084667,
+            "ci_low": 0.06444062874659474,
+            "ci_high": 0.0835300412950986
+          }
+        }
+      ],
+      "q_test_p": {
+        "mens_email": 9.000032943113242e-06,
+        "womens_email": 7.30101002243584e-22
+      }
+    },
+    {
+      "dimension": "recency_bucket",
+      "label": "Months since last purchase",
+      "segments": [
+        {
+          "segment": "1-3m",
+          "size": 22393,
+          "baseline": 0.13780586179080398,
+          "mens_email": {
+            "value": 0.08498165996578994,
+            "ci_low": 0.07271624962229395,
+            "ci_high": 0.09724707030928592
+          },
+          "womens_email": {
+            "value": 0.04400017614667931,
+            "ci_low": 0.03226496933533782,
+            "ci_high": 0.0557353829580208
+          }
+        },
+        {
+          "segment": "10-12m",
+          "size": 13401,
+          "baseline": 0.07903702021349081,
+          "mens_email": {
+            "value": 0.07039340194420408,
+            "ci_low": 0.0572555291452236,
+            "ci_high": 0.08353127474318456
+          },
+          "womens_email": {
+            "value": 0.04350224101190181,
+            "ci_low": 0.031056228104022206,
+            "ci_high": 0.055948253919781414
+          }
+        },
+        {
+          "segment": "4-6m",
+          "size": 14192,
+          "baseline": 0.10574905581200168,
+          "mens_email": {
+            "value": 0.07550495659972527,
+            "ci_low": 0.06142456754144042,
+            "ci_high": 0.08958534565801012
+          },
+          "womens_email": {
+            "value": 0.04047438201673807,
+            "ci_low": 0.027164293248136108,
+            "ci_high": 0.05378447078534004
+          }
+        },
+        {
+          "segment": "7-9m",
+          "size": 14014,
+          "baseline": 0.08193232602681422,
+          "mens_email": {
+            "value": 0.07037142823939738,
+            "ci_low": 0.05743614420063205,
+            "ci_high": 0.0833067122781627
+          },
+          "womens_email": {
+            "value": 0.05379276582535783,
+            "ci_low": 0.04118660948512004,
+            "ci_high": 0.06639892216559562
+          }
+        }
+      ],
+      "q_test_p": {
+        "mens_email": 0.32355284902425646,
+        "womens_email": 0.49891285214473635
+      }
+    },
+    {
+      "dimension": "value_tier",
+      "label": "12-month spend",
+      "segments": [
+        {
+          "segment": "$100-350",
+          "size": 26543,
+          "baseline": 0.1070945945945946,
+          "mens_email": {
+            "value": 0.07659746781287609,
+            "ci_low": 0.06625443877396879,
+            "ci_high": 0.08694049685178339
+          },
+          "womens_email": {
+            "value": 0.039944360595677866,
+            "ci_low": 0.030165741492173624,
+            "ci_high": 0.04972297969918211
+          }
+        },
+        {
+          "segment": "$350+",
+          "size": 14487,
+          "baseline": 0.13813876194432903,
+          "mens_email": {
+            "value": 0.09009947212480882,
+            "ci_low": 0.07473833310030976,
+            "ci_high": 0.10546061114930787
+          },
+          "womens_email": {
+            "value": 0.05217123600270443,
+            "ci_low": 0.03745485309570844,
+            "ci_high": 0.06688761890970042
+          }
+        },
+        {
+          "segment": "<$100",
+          "size": 22970,
+          "baseline": 0.08486600105097215,
+          "mens_email": {
+            "value": 0.06855191712613816,
+            "ci_low": 0.05836358057246581,
+            "ci_high": 0.07874025367981051
+          },
+          "womens_email": {
+            "value": 0.04678188996291309,
+            "ci_low": 0.03694669940286212,
+            "ci_high": 0.05661708052296406
+          }
+        }
+      ],
+      "q_test_p": {
+        "mens_email": 0.07081717229773558,
+        "womens_email": 0.3561469586880271
+      }
+    },
+    {
+      "dimension": "channel",
+      "label": "Purchase channel",
+      "segments": [
+        {
+          "segment": "Multichannel",
+          "size": 7762,
+          "baseline": 0.12854950115118957,
+          "mens_email": {
+            "value": 0.08293672314062261,
+            "ci_low": 0.06259274953935738,
+            "ci_high": 0.10328069674188785
+          },
+          "womens_email": {
+            "value": 0.04709997539010549,
+            "ci_low": 0.027581846962179628,
+            "ci_high": 0.06661810381803135
+          }
+        },
+        {
+          "segment": "Phone",
+          "size": 28021,
+          "baseline": 0.0871662914120296,
+          "mens_email": {
+            "value": 0.07560427135853316,
+            "ci_low": 0.06614716658436777,
+            "ci_high": 0.08506137613269855
+          },
+          "womens_email": {
+            "value": 0.044629773745575654,
+            "ci_low": 0.035726143343389805,
+            "ci_high": 0.053533404147761504
+          }
+        },
+        {
+          "segment": "Web",
+          "size": 28217,
+          "baseline": 0.11885202176464313,
+          "mens_email": {
+            "value": 0.07556315210258555,
+            "ci_low": 0.06525150973616801,
+            "ci_high": 0.08587479446900308
+          },
+          "womens_email": {
+            "value": 0.04567652217377893,
+            "ci_low": 0.03570742316511252,
+            "ci_high": 0.05564562118244534
+          }
+        }
+      ],
+      "q_test_p": {
+        "mens_email": 0.7989429175350947,
+        "womens_email": 0.970485864434378
+      }
+    },
+    {
+      "dimension": "newbie",
+      "label": "New customer",
+      "segments": [
+        {
+          "segment": "0",
+          "size": 31856,
+          "baseline": 0.13372914899632457,
+          "mens_email": {
+            "value": 0.07783285081536925,
+            "ci_low": 0.06771953498483556,
+            "ci_high": 0.08794616664590295
+          },
+          "womens_email": {
+            "value": 0.040122507630181464,
+            "ci_low": 0.03043327730695468,
+            "ci_high": 0.04981173795340825
+          }
+        },
+        {
+          "segment": "1",
+          "size": 32144,
+          "baseline": 0.0788218793828892,
+          "mens_email": {
+            "value": 0.0753050156199182,
+            "ci_low": 0.06676373650362986,
+            "ci_high": 0.08384629473620654
+          },
+          "womens_email": {
+            "value": 0.05041718035881851,
+            "ci_low": 0.042277660373119454,
+            "ci_high": 0.058556700344517564
+          }
+        }
+      ],
+      "q_test_p": {
+        "mens_email": 0.7082006453971237,
+        "womens_email": 0.11082759392445399
+      }
+    },
+    {
+      "dimension": "zip_code",
+      "label": "Area type",
+      "segments": [
+        {
+          "segment": "Rural",
+          "size": 9563,
+          "baseline": 0.15355208665179992,
+          "mens_email": {
+            "value": 0.07339826795812915,
+            "ci_low": 0.05424115934979265,
+            "ci_high": 0.09255537656646565
+          },
+          "womens_email": {
+            "value": 0.02909487971097907,
+            "ci_low": 0.010670703176915115,
+            "ci_high": 0.04751905624504303
+          }
+        },
+        {
+          "segment": "Surburban",
+          "size": 28776,
+          "baseline": 0.09901298701298701,
+          "mens_email": {
+            "value": 0.07433718665294288,
+            "ci_low": 0.06466487396774268,
+            "ci_high": 0.08400949933814308
+          },
+          "womens_email": {
+            "value": 0.04886266065540677,
+            "ci_low": 0.039601193732303815,
+            "ci_high": 0.05812412757850973
+          }
+        },
+        {
+          "segment": "Urban",
+          "size": 25661,
+          "baseline": 0.0968157340201358,
+          "mens_email": {
+            "value": 0.07964111521494538,
+            "ci_low": 0.06941719944543633,
+            "ci_high": 0.08986503098445443
+          },
+          "womens_email": {
+            "value": 0.046943031758265336,
+            "ci_low": 0.037216732182077925,
+            "ci_high": 0.05666933133445275
+          }
+        }
+      ],
+      "q_test_p": {
+        "mens_email": 0.7207250889258008,
+        "womens_email": 0.16276639089453393
+      }
+    }
+  ],
+  "meta": {
+    "project": "GrowthPilot",
+    "version": "1.0.0",
+    "run_id": "20261215-114523",
+    "generated_at": "2026-12-15T11:46:03+00:00",
+    "dataset": {
+      "name": "MineThatData E-Mail Analytics Challenge (Hillstrom, 2008)",
+      "customers": 64000,
+      "train": 44800,
+      "test": 19200,
+      "arms": [
+        "No e-mail",
+        "Men's e-mail",
+        "Women's e-mail"
+      ],
+      "primary_outcome": "visit"
+    },
+    "fast_mode": false,
+    "bandit_replays": 20,
+    "bootstrap_samples": 2000
+  },
+  "data_contract": {
+    "rows": 64000,
+    "arm_counts": {
+      "control": 21306,
+      "mens_email": 21307,
+      "womens_email": 21387
+    },
+    "srm_p_value": 0.9036929575604196,
+    "max_abs_smd": 0.008630731202832915,
+    "checks": {
+      "schema_and_domains": true,
+      "no_sample_ratio_mismatch": true,
+      "covariates_balanced": true
+    }
+  },
+  "leaderboard": [
+    {
+      "learner": "S-Learner",
+      "description": "Single LightGBM model with the campaign as a feature.",
+      "val_qini": {
+        "mens_email": 0.013047267862421762,
+        "womens_email": 0.03437882022643157
+      },
+      "val_qini_mean": 0.023713044044426666,
+      "test_qini": {
+        "mens_email": -0.0001838412453901237,
+        "womens_email": 0.09152179717071493
+      },
+      "test_qini_mean": 0.0456689779626624,
+      "test_uplift_at_30": {
+        "mens_email": 0.0826271186440678,
+        "womens_email": 0.10105003523608173
+      },
+      "policy_auc_visits_per_1000": 40.94119147365371,
+      "seconds": 1.02,
+      "champion": false
+    },
+    {
+      "learner": "T-Learner",
+      "description": "One LightGBM outcome model per arm; effect = \u03bc_k(x) \u2212 \u03bc_0(x).",
+      "val_qini": {
+        "mens_email": -0.0007556800799209935,
+        "womens_email": 0.01455274997983391
+      },
+      "val_qini_mean": 0.0068985349499564586,
+      "test_qini": {
+        "mens_email": -0.0005625837503707267,
+        "womens_email": 0.0723877253648481
+      },
+      "test_qini_mean": 0.03591257080723868,
+      "test_uplift_at_30": {
+        "mens_email": 0.0776886325396268,
+        "womens_email": 0.08637880236483189
+      },
+      "policy_auc_visits_per_1000": 38.392184123213816,
+      "seconds": 1.57,
+      "champion": false
+    },
+    {
+      "learner": "X-Learner",
+      "description": "Imputed individual effects from cross-arm outcome models, then regression.",
+      "val_qini": {
+        "mens_email": 0.03819217187560641,
+        "womens_email": 0.053801200843138136
+      },
+      "val_qini_mean": 0.04599668635937228,
+      "test_qini": {
+        "mens_email": 0.0078955044218213,
+        "womens_email": 0.07415186718112665
+      },
+      "test_qini_mean": 0.041023685801473975,
+      "test_uplift_at_30": {
+        "mens_email": 0.07857901835530742,
+        "womens_email": 0.07772732015833846
+      },
+      "policy_auc_visits_per_1000": 41.60716318436268,
+      "seconds": 2.07,
+      "champion": true
+    },
+    {
+      "learner": "DR-Learner",
+      "description": "Cross-fitted doubly-robust pseudo-outcomes regressed on features.",
+      "val_qini": {
+        "mens_email": 0.026318040984447125,
+        "womens_email": 0.03894491891735999
+      },
+      "val_qini_mean": 0.032631479950903555,
+      "test_qini": {
+        "mens_email": 0.012333665430638152,
+        "womens_email": 0.06725887343350746
+      },
+      "test_qini_mean": 0.03979626943207281,
+      "test_uplift_at_30": {
+        "mens_email": 0.08236600910932881,
+        "womens_email": 0.07765546919883365
+      },
+      "policy_auc_visits_per_1000": 42.34143072946865,
+      "seconds": 5.73,
+      "champion": false
+    }
+  ],
+  "segments": [
+    {
+      "code": "Segment A",
+      "rank": 1,
+      "rule": "buys both lines, 12-month spend >$200",
+      "conditions": [
+        {
+          "feature": "womens",
+          "op": ">",
+          "threshold": 0.5
+        },
+        {
+          "feature": "history",
+          "op": ">",
+          "threshold": 200.25499725341797
+        },
+        {
+          "feature": "mens",
+          "op": ">",
+          "threshold": 0.5
+        }
+      ],
+      "size": 4536,
+      "share": 0.10125,
+      "baseline_visit_rate": 0.19154546793323327,
+      "uplift": {
+        "mens_email": {
+          "value": 0.12675976311722645,
+          "ci_low": 0.09595233338939306,
+          "ci_high": 0.15756719284505982
+        },
+        "womens_email": {
+          "value": 0.05601698179004671,
+          "ci_low": 0.02675003349107103,
+          "ci_high": 0.08528393008902238
+        }
+      },
+      "recommended_arm": "mens_email",
+      "recommended_label": "Men's e-mail",
+      "priority": 0.12675976311722645,
+      "profile": {
+        "avg_recency_months": 4.7,
+        "avg_12m_spend_usd": 532.0,
+        "share_buys_mens": 1.0,
+        "share_buys_womens": 1.0,
+        "share_new_customers": 0.614,
+        "share_web_channel": 0.353,
+        "share_phone_channel": 0.337,
+        "share_urban": 0.411,
+        "share_rural": 0.15
+      }
+    },
+    {
+      "code": "Segment B",
+      "rank": 2,
+      "rule": "no women's purchases, 12-month spend >$244, last purchase \u22644 months ago",
+      "conditions": [
+        {
+          "feature": "womens",
+          "op": "<=",
+          "threshold": 0.5
+        },
+        {
+          "feature": "history",
+          "op": ">",
+          "threshold": 244.31999969482422
+        },
+        {
+          "feature": "recency",
+          "op": "<=",
+          "threshold": 4.5
+        }
+      ],
+      "size": 3204,
+      "share": 0.07151785714285715,
+      "baseline_visit_rate": 0.12319906475113186,
+      "uplift": {
+        "mens_email": {
+          "value": 0.09860368001612345,
+          "ci_low": 0.06692456783637438,
+          "ci_high": 0.13028279219587252
+        },
+        "womens_email": {
+          "value": 0.02293102789638803,
+          "ci_low": -0.006280010646860346,
+          "ci_high": 0.052142066439636404
+        }
+      },
+      "recommended_arm": "mens_email",
+      "recommended_label": "Men's e-mail",
+      "priority": 0.09860368001612345,
+      "profile": {
+        "avg_recency_months": 2.1,
+        "avg_12m_spend_usd": 524.0,
+        "share_buys_mens": 1.0,
+        "share_buys_womens": 0.0,
+        "share_new_customers": 0.568,
+        "share_web_channel": 0.339,
+        "share_phone_channel": 0.337,
+        "share_urban": 0.399,
+        "share_rural": 0.151
+      }
+    },
+    {
+      "code": "Segment C",
+      "rank": 3,
+      "rule": "buys women's, 12-month spend \u2264$200, last purchase \u22644 months ago",
+      "conditions": [
+        {
+          "feature": "womens",
+          "op": ">",
+          "threshold": 0.5
+        },
+        {
+          "feature": "history",
+          "op": "<=",
+          "threshold": 200.25499725341797
+        },
+        {
+          "feature": "recency",
+          "op": "<=",
+          "threshold": 4.5
+        }
+      ],
+      "size": 4672,
+      "share": 0.10428571428571429,
+      "baseline_visit_rate": 0.10415044384681856,
+      "uplift": {
+        "mens_email": {
+          "value": 0.08365469240444891,
+          "ci_low": 0.059052439074749746,
+          "ci_high": 0.10825694573414807
+        },
+        "womens_email": {
+          "value": 0.08243592581469515,
+          "ci_low": 0.057955644163159833,
+          "ci_high": 0.10691620746623047
+        }
+      },
+      "recommended_arm": "mens_email",
+      "recommended_label": "Men's e-mail",
+      "priority": 0.08365469240444891,
+      "profile": {
+        "avg_recency_months": 2.4,
+        "avg_12m_spend_usd": 93.0,
+        "share_buys_mens": 0.0,
+        "share_buys_womens": 1.0,
+        "share_new_customers": 0.484,
+        "share_web_channel": 0.499,
+        "share_phone_channel": 0.501,
+        "share_urban": 0.403,
+        "share_rural": 0.146
+      }
+    },
+    {
+      "code": "Segment D",
+      "rank": 4,
+      "rule": "buys women's, 12-month spend \u2264$200, last purchase \u22655 months ago",
+      "conditions": [
+        {
+          "feature": "womens",
+          "op": ">",
+          "threshold": 0.5
+        },
+        {
+          "feature": "history",
+          "op": "<=",
+          "threshold": 200.25499725341797
+        },
+        {
+          "feature": "recency",
+          "op": ">",
+          "threshold": 4.5
+        }
+      ],
+      "size": 8337,
+      "share": 0.18609375,
+      "baseline_visit_rate": 0.07289945041593747,
+      "uplift": {
+        "mens_email": {
+          "value": 0.06689313864819894,
+          "ci_low": 0.050854157981581674,
+          "ci_high": 0.08293211931481621
+        },
+        "womens_email": {
+          "value": 0.08053251720443798,
+          "ci_low": 0.06408073644012192,
+          "ci_high": 0.09698429796875403
+        }
+      },
+      "recommended_arm": "womens_email",
+      "recommended_label": "Women's e-mail",
+      "priority": 0.08053251720443798,
+      "profile": {
+        "avg_recency_months": 8.6,
+        "avg_12m_spend_usd": 85.0,
+        "share_buys_mens": 0.0,
+        "share_buys_womens": 1.0,
+        "share_new_customers": 0.485,
+        "share_web_channel": 0.506,
+        "share_phone_channel": 0.494,
+        "share_urban": 0.398,
+        "share_rural": 0.148
+      }
+    },
+    {
+      "code": "Segment E",
+      "rank": 5,
+      "rule": "no women's purchases, 12-month spend \u2264$244, last purchase \u22644 months ago",
+      "conditions": [
+        {
+          "feature": "womens",
+          "op": "<=",
+          "threshold": 0.5
+        },
+        {
+          "feature": "history",
+          "op": "<=",
+          "threshold": 244.31999969482422
+        },
+        {
+          "feature": "recency",
+          "op": "<=",
+          "threshold": 4.5
+        }
+      ],
+      "size": 5182,
+      "share": 0.11566964285714286,
+      "baseline_visit_rate": 0.11598611913354101,
+      "uplift": {
+        "mens_email": {
+          "value": 0.07210006907572146,
+          "ci_low": 0.04834307654165562,
+          "ci_high": 0.0958570616097873
+        },
+        "womens_email": {
+          "value": 0.01135974965585056,
+          "ci_low": -0.010171898354061727,
+          "ci_high": 0.03289139766576285
+        }
+      },
+      "recommended_arm": "mens_email",
+      "recommended_label": "Men's e-mail",
+      "priority": 0.07210006907572146,
+      "profile": {
+        "avg_recency_months": 2.3,
+        "avg_12m_spend_usd": 105.0,
+        "share_buys_mens": 1.0,
+        "share_buys_womens": 0.0,
+        "share_new_customers": 0.484,
+        "share_web_channel": 0.487,
+        "share_phone_channel": 0.492,
+        "share_urban": 0.404,
+        "share_rural": 0.149
+      }
+    },
+    {
+      "code": "Segment F",
+      "rank": 6,
+      "rule": "buys women's, no men's purchases, 12-month spend >$200",
+      "conditions": [
+        {
+          "feature": "womens",
+          "op": ">",
+          "threshold": 0.5
+        },
+        {
+          "feature": "history",
+          "op": ">",
+          "threshold": 200.25499725341797
+        },
+        {
+          "feature": "mens",
+          "op": "<=",
+          "threshold": 0.5
+        }
+      ],
+      "size": 7045,
+      "share": 0.1572544642857143,
+      "baseline_visit_rate": 0.11571661088981165,
+      "uplift": {
+        "mens_email": {
+          "value": 0.07084262088951045,
+          "ci_low": 0.050572101690765585,
+          "ci_high": 0.0911131400882553
+        },
+        "womens_email": {
+          "value": 0.06103099293006676,
+          "ci_low": 0.040884715396553216,
+          "ci_high": 0.08117727046358031
+        }
+      },
+      "recommended_arm": "mens_email",
+      "recommended_label": "Men's e-mail",
+      "priority": 0.07084262088951045,
+      "profile": {
+        "avg_recency_months": 5.1,
+        "avg_12m_spend_usd": 436.0,
+        "share_buys_mens": 0.0,
+        "share_buys_womens": 1.0,
+        "share_new_customers": 0.505,
+        "share_web_channel": 0.358,
+        "share_phone_channel": 0.364,
+        "share_urban": 0.404,
+        "share_rural": 0.149
+      }
+    },
+    {
+      "code": "Segment G",
+      "rank": 7,
+      "rule": "no women's purchases, 12-month spend >$244, last purchase \u22655 months ago",
+      "conditions": [
+        {
+          "feature": "womens",
+          "op": "<=",
+          "threshold": 0.5
+        },
+        {
+          "feature": "history",
+          "op": ">",
+          "threshold": 244.31999969482422
+        },
+        {
+          "feature": "recency",
+          "op": ">",
+          "threshold": 4.5
+        }
+      ],
+      "size": 2660,
+      "share": 0.059375,
+      "baseline_visit_rate": 0.10298454635982168,
+      "uplift": {
+        "mens_email": {
+          "value": 0.06414061382665269,
+          "ci_low": 0.032571409605079496,
+          "ci_high": 0.09570981804822588
+        },
+        "womens_email": {
+          "value": 0.01964681284075278,
+          "ci_low": -0.009674535335835583,
+          "ci_high": 0.04896816101734114
+        }
+      },
+      "recommended_arm": "mens_email",
+      "recommended_label": "Men's e-mail",
+      "priority": 0.06414061382665269,
+      "profile": {
+        "avg_recency_months": 8.1,
+        "avg_12m_spend_usd": 431.0,
+        "share_buys_mens": 1.0,
+        "share_buys_womens": 0.0,
+        "share_new_customers": 0.469,
+        "share_web_channel": 0.352,
+        "share_phone_channel": 0.359,
+        "share_urban": 0.407,
+        "share_rural": 0.154
+      }
+    },
+    {
+      "code": "Segment H",
+      "rank": 8,
+      "rule": "no women's purchases, 12-month spend \u2264$244, last purchase \u22655 months ago",
+      "conditions": [
+        {
+          "feature": "womens",
+          "op": "<=",
+          "threshold": 0.5
+        },
+        {
+          "feature": "history",
+          "op": "<=",
+          "threshold": 244.31999969482422
+        },
+        {
+          "feature": "recency",
+          "op": ">",
+          "threshold": 4.5
+        }
+      ],
+      "size": 9164,
+      "share": 0.20455357142857142,
+      "baseline_visit_rate": 0.07945316510442273,
+      "uplift": {
+        "mens_email": {
+          "value": 0.05581663876166322,
+          "ci_low": 0.040370659393033685,
+          "ci_high": 0.07126261813029275
+        },
+        "womens_email": {
+          "value": 0.009439259783609183,
+          "ci_low": -0.004382307025766851,
+          "ci_high": 0.023260826592985215
+        }
+      },
+      "recommended_arm": "mens_email",
+      "recommended_label": "Men's e-mail",
+      "priority": 0.05581663876166322,
+      "profile": {
+        "avg_recency_months": 8.5,
+        "avg_12m_spend_usd": 97.0,
+        "share_buys_mens": 1.0,
+        "share_buys_womens": 0.0,
+        "share_new_customers": 0.479,
+        "share_web_channel": 0.494,
+        "share_phone_channel": 0.49,
+        "share_urban": 0.39,
+        "share_rural": 0.15
+      }
+    }
+  ],
+  "uplift_drivers": {
+    "recency": 0.0204,
+    "history": 0.1479,
+    "mens": 0.009,
+    "womens": 0.8226,
+    "newbie": 0.0,
+    "zip_rural": 0.0,
+    "zip_urban": 0.0,
+    "channel_phone": 0.0,
+    "channel_web": 0.0
+  },
+  "policy": {
+    "budgets": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "best_single_campaign": "mens_email",
+    "curves": [
+      {
+        "key": "segments",
+        "label": "GrowthPilot segments",
+        "description": "Honest causal segments ranked by their best campaign's uplift.",
+        "points": [
+          {
+            "budget": 0.0,
+            "arm_mix": {
+              "control": 1.0,
+              "mens_email": 0.0,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "conversion": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "spend": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            }
+          },
+          {
+            "budget": 0.05,
+            "arm_mix": {
+              "control": 0.95,
+              "mens_email": 0.05,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.01017224689045511,
+              "ci_low": 0.006756708116507894,
+              "ci_high": 0.013587785664402326
+            },
+            "conversion": {
+              "value": 0.001421121464179192,
+              "ci_low": 0.0003225561154065707,
+              "ci_high": 0.0025196868129518137
+            },
+            "spend": {
+              "value": 0.2281514417867039,
+              "ci_low": -0.0049432017713508525,
+              "ci_high": 0.46124608534475864
+            }
+          },
+          {
+            "budget": 0.1,
+            "arm_mix": {
+              "control": 0.9,
+              "mens_email": 0.1,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.015186783003216986,
+              "ci_low": 0.010554877741603848,
+              "ci_high": 0.019818688264830124
+            },
+            "conversion": {
+              "value": 0.0019496919086394694,
+              "ci_low": 0.0005839761490739163,
+              "ci_high": 0.0033154076682050224
+            },
+            "spend": {
+              "value": 0.3138112000518138,
+              "ci_low": 0.049154997994147964,
+              "ci_high": 0.5784674021094796
+            }
+          },
+          {
+            "budget": 0.15,
+            "arm_mix": {
+              "control": 0.85,
+              "mens_email": 0.15,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.015369356573745562,
+              "ci_low": 0.009773696753249517,
+              "ci_high": 0.020965016394241608
+            },
+            "conversion": {
+              "value": 0.0016906657620193502,
+              "ci_low": -8.837136362998361e-05,
+              "ci_high": 0.003469702887668684
+            },
+            "spend": {
+              "value": 0.2651137749966826,
+              "ci_low": -0.046172092977639745,
+              "ci_high": 0.576399642971005
+            }
+          },
+          {
+            "budget": 0.2,
+            "arm_mix": {
+              "control": 0.8,
+              "mens_email": 0.2,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.017213217334672598,
+              "ci_low": 0.010824348188488722,
+              "ci_high": 0.023602086480856474
+            },
+            "conversion": {
+              "value": 0.0016992173036527469,
+              "ci_low": -0.00027893146297258654,
+              "ci_high": 0.0036773660702780803
+            },
+            "spend": {
+              "value": 0.2533102548056055,
+              "ci_low": -0.0720374185869379,
+              "ci_high": 0.5786579281981489
+            }
+          },
+          {
+            "budget": 0.25,
+            "arm_mix": {
+              "control": 0.75,
+              "mens_email": 0.25,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.02163867888205484,
+              "ci_low": 0.01459558037513346,
+              "ci_high": 0.02868177738897622
+            },
+            "conversion": {
+              "value": 0.00155523731692429,
+              "ci_low": -0.0005814053079342071,
+              "ci_high": 0.0036918799417827875
+            },
+            "spend": {
+              "value": 0.2499286571595726,
+              "ci_low": -0.07884020694675506,
+              "ci_high": 0.5786975212659002
+            }
+          },
+          {
+            "budget": 0.3,
+            "arm_mix": {
+              "control": 0.7,
+              "mens_email": 0.2755208333333333,
+              "womens_email": 0.024479166666666666
+            },
+            "visit": {
+              "value": 0.026188487222228805,
+              "ci_low": 0.018781989529518525,
+              "ci_high": 0.033594984914939084
+            },
+            "conversion": {
+              "value": 0.0022999006745582995,
+              "ci_low": 5.7826070476687825e-05,
+              "ci_high": 0.004541975278639912
+            },
+            "spend": {
+              "value": 0.36355473895844737,
+              "ci_low": 0.007540309523945132,
+              "ci_high": 0.7195691683929496
+            }
+          },
+          {
+            "budget": 0.35,
+            "arm_mix": {
+              "control": 0.65,
+              "mens_email": 0.2755208333333333,
+              "womens_email": 0.07447916666666667
+            },
+            "visit": {
+              "value": 0.031154500493567383,
+              "ci_low": 0.023420451139887517,
+              "ci_high": 0.038888549847247246
+            },
+            "conversion": {
+              "value": 0.002289434518432122,
+              "ci_low": -3.462409729123716e-05,
+              "ci_high": 0.004613493134155481
+            },
+            "spend": {
+              "value": 0.37795487168779196,
+              "ci_low": 0.010001064362693324,
+              "ci_high": 0.7459086790128906
+            }
+          },
+          {
+            "budget": 0.4,
+            "arm_mix": {
+              "control": 0.6,
+              "mens_email": 0.2755208333333333,
+              "womens_email": 0.12447916666666667
+            },
+            "visit": {
+              "value": 0.03623601229543851,
+              "ci_low": 0.028053448020793674,
+              "ci_high": 0.04441857657008335
+            },
+            "conversion": {
+              "value": 0.0019568032900498205,
+              "ci_low": -0.00048538006621712043,
+              "ci_high": 0.004398986646316761
+            },
+            "spend": {
+              "value": 0.2536999633048669,
+              "ci_low": -0.15708119448631114,
+              "ci_high": 0.6644811210960448
+            }
+          },
+          {
+            "budget": 0.45,
+            "arm_mix": {
+              "control": 0.55,
+              "mens_email": 0.2755208333333333,
+              "womens_email": 0.17447916666666666
+            },
+            "visit": {
+              "value": 0.04187891290200683,
+              "ci_low": 0.03335161911809566,
+              "ci_high": 0.050406206685918
+            },
+            "conversion": {
+              "value": 0.0025957071834064706,
+              "ci_low": 4.2752333636013416e-05,
+              "ci_high": 0.005148662033176928
+            },
+            "spend": {
+              "value": 0.28830771018775836,
+              "ci_low": -0.12680571397825585,
+              "ci_high": 0.7034211343537726
+            }
+          },
+          {
+            "budget": 0.5,
+            "arm_mix": {
+              "control": 0.5,
+              "mens_email": 0.3147916666666667,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.04747665361420398,
+              "ci_low": 0.038416738172068046,
+              "ci_high": 0.056536569056339914
+            },
+            "conversion": {
+              "value": 0.0033599735822958093,
+              "ci_low": 0.000649046700007204,
+              "ci_high": 0.006070900464584415
+            },
+            "spend": {
+              "value": 0.3757130731951924,
+              "ci_low": -0.04986049927738029,
+              "ci_high": 0.8012866456677652
+            }
+          },
+          {
+            "budget": 0.55,
+            "arm_mix": {
+              "control": 0.45,
+              "mens_email": 0.3647916666666667,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.05257139010087489,
+              "ci_low": 0.04314370456559123,
+              "ci_high": 0.06199907563615854
+            },
+            "conversion": {
+              "value": 0.0036592418876044957,
+              "ci_low": 0.0008802854753968059,
+              "ci_high": 0.0064381982998121855
+            },
+            "spend": {
+              "value": 0.4146259605062649,
+              "ci_low": -0.016070880066410054,
+              "ci_high": 0.8453228010789398
+            }
+          },
+          {
+            "budget": 0.6,
+            "arm_mix": {
+              "control": 0.4,
+              "mens_email": 0.41479166666666667,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.05195325603505335,
+              "ci_low": 0.04217612918204123,
+              "ci_high": 0.061730382888065476
+            },
+            "conversion": {
+              "value": 0.0037826099179260973,
+              "ci_low": 0.0009522996842461153,
+              "ci_high": 0.00661292015160608
+            },
+            "spend": {
+              "value": 0.4242676279536759,
+              "ci_low": -0.020781990244805204,
+              "ci_high": 0.869317246152157
+            }
+          },
+          {
+            "budget": 0.65,
+            "arm_mix": {
+              "control": 0.35,
+              "mens_email": 0.46479166666666666,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.05643619615986816,
+              "ci_low": 0.046294409303978906,
+              "ci_high": 0.06657798301575742
+            },
+            "conversion": {
+              "value": 0.004366668346860654,
+              "ci_low": 0.001407274003689325,
+              "ci_high": 0.0073260626900319824
+            },
+            "spend": {
+              "value": 0.5299709582182214,
+              "ci_low": 0.07011067374424834,
+              "ci_high": 0.9898312426921945
+            }
+          },
+          {
+            "budget": 0.7,
+            "arm_mix": {
+              "control": 0.3,
+              "mens_email": 0.5147916666666666,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.06191312487625076,
+              "ci_low": 0.05146220055893669,
+              "ci_high": 0.07236404919356483
+            },
+            "conversion": {
+              "value": 0.005018450116399862,
+              "ci_low": 0.0019659913675422855,
+              "ci_high": 0.008070908865257439
+            },
+            "spend": {
+              "value": 0.5692965245165476,
+              "ci_low": 0.1043200033503785,
+              "ci_high": 1.0342730456827165
+            }
+          },
+          {
+            "budget": 0.75,
+            "arm_mix": {
+              "control": 0.25,
+              "mens_email": 0.5647916666666667,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.06281118795416371,
+              "ci_low": 0.052009631132568394,
+              "ci_high": 0.07361274477575902
+            },
+            "conversion": {
+              "value": 0.005251476320043763,
+              "ci_low": 0.0021083430634601156,
+              "ci_high": 0.00839460957662741
+            },
+            "spend": {
+              "value": 0.5738364739975191,
+              "ci_low": 0.10474890617513183,
+              "ci_high": 1.0429240418199064
+            }
+          },
+          {
+            "budget": 0.8,
+            "arm_mix": {
+              "control": 0.2,
+              "mens_email": 0.6147916666666666,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.0687698663698994,
+              "ci_low": 0.05765309412466647,
+              "ci_high": 0.07988663861513234
+            },
+            "conversion": {
+              "value": 0.006084664214537635,
+              "ci_low": 0.0028105865819621004,
+              "ci_high": 0.00935874184711317
+            },
+            "spend": {
+              "value": 0.6136289770014915,
+              "ci_low": 0.13874190961335864,
+              "ci_high": 1.0885160443896245
+            }
+          },
+          {
+            "budget": 0.85,
+            "arm_mix": {
+              "control": 0.15,
+              "mens_email": 0.6647916666666667,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.07126848472714964,
+              "ci_low": 0.05986194313016756,
+              "ci_high": 0.08267502632413172
+            },
+            "conversion": {
+              "value": 0.006522390399274496,
+              "ci_low": 0.003177866155596183,
+              "ci_high": 0.009866914642952808
+            },
+            "spend": {
+              "value": 0.621902994066063,
+              "ci_low": 0.14032028927353746,
+              "ci_high": 1.1034856988585884
+            }
+          },
+          {
+            "budget": 0.9,
+            "arm_mix": {
+              "control": 0.1,
+              "mens_email": 0.7147916666666667,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.07489388567843186,
+              "ci_low": 0.06314802207557063,
+              "ci_high": 0.08663974928129309
+            },
+            "conversion": {
+              "value": 0.006351264483677725,
+              "ci_low": 0.002910884545928045,
+              "ci_high": 0.009791644421427406
+            },
+            "spend": {
+              "value": 0.5938847627570688,
+              "ci_low": 0.10308454077518453,
+              "ci_high": 1.084684984738953
+            }
+          },
+          {
+            "budget": 0.95,
+            "arm_mix": {
+              "control": 0.05,
+              "mens_email": 0.7647916666666666,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.07807425286344237,
+              "ci_low": 0.06617908851398706,
+              "ci_high": 0.08996941721289768
+            },
+            "conversion": {
+              "value": 0.006390911274191232,
+              "ci_low": 0.0028965348890515573,
+              "ci_high": 0.009885287659330907
+            },
+            "spend": {
+              "value": 0.6376892563722416,
+              "ci_low": 0.13234482100608602,
+              "ci_high": 1.1430336917383972
+            }
+          },
+          {
+            "budget": 1.0,
+            "arm_mix": {
+              "control": 0.0,
+              "mens_email": 0.8147916666666667,
+              "womens_email": 0.18520833333333334
+            },
+            "visit": {
+              "value": 0.08236794539113051,
+              "ci_low": 0.07031239063905181,
+              "ci_high": 0.09442350014320922
+            },
+            "conversion": {
+              "value": 0.006742277051005236,
+              "ci_low": 0.0032212554119996854,
+              "ci_high": 0.010263298690010787
+            },
+            "spend": {
+              "value": 0.7537623551375515,
+              "ci_low": 0.22116345696380468,
+              "ci_high": 1.2863612533112985
+            }
+          }
+        ]
+      },
+      {
+        "key": "cate",
+        "label": "Per-customer uplift",
+        "description": "Customers ranked one by one by the champion's best predicted uplift.",
+        "points": [
+          {
+            "budget": 0.0,
+            "arm_mix": {
+              "control": 1.0,
+              "mens_email": 0.0,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "conversion": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "spend": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            }
+          },
+          {
+            "budget": 0.05,
+            "arm_mix": {
+              "control": 0.95,
+              "mens_email": 0.05,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.00803623919400856,
+              "ci_low": 0.004652536030446377,
+              "ci_high": 0.011419942357570743
+            },
+            "conversion": {
+              "value": 0.0012906863941730443,
+              "ci_low": 0.00015153002182142074,
+              "ci_high": 0.002429842766524668
+            },
+            "spend": {
+              "value": 0.20063157117987002,
+              "ci_low": -0.041330863780571214,
+              "ci_high": 0.44259400614031125
+            }
+          },
+          {
+            "budget": 0.1,
+            "arm_mix": {
+              "control": 0.9,
+              "mens_email": 0.1,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.009496003372306298,
+              "ci_low": 0.004899399464418615,
+              "ci_high": 0.014092607280193981
+            },
+            "conversion": {
+              "value": 0.0010805297679638962,
+              "ci_low": -0.0002525024983528743,
+              "ci_high": 0.002413562034280667
+            },
+            "spend": {
+              "value": 0.16555976229190342,
+              "ci_low": -0.08788138949060334,
+              "ci_high": 0.4190009140744102
+            }
+          },
+          {
+            "budget": 0.15,
+            "arm_mix": {
+              "control": 0.85,
+              "mens_email": 0.15,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.01143543227127027,
+              "ci_low": 0.005920286572330239,
+              "ci_high": 0.016950577970210302
+            },
+            "conversion": {
+              "value": 0.001361966091536922,
+              "ci_low": -0.0003919690921932546,
+              "ci_high": 0.0031159012752670985
+            },
+            "spend": {
+              "value": 0.2559330116722434,
+              "ci_low": -0.055701047764143086,
+              "ci_high": 0.5675670711086299
+            }
+          },
+          {
+            "budget": 0.2,
+            "arm_mix": {
+              "control": 0.8,
+              "mens_email": 0.2,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.013545680402564333,
+              "ci_low": 0.007330461841204617,
+              "ci_high": 0.01976089896392405
+            },
+            "conversion": {
+              "value": 0.002042875782852487,
+              "ci_low": 8.730233743143917e-05,
+              "ci_high": 0.003998449228273535
+            },
+            "spend": {
+              "value": 0.31178412129282457,
+              "ci_low": -0.019466718614571776,
+              "ci_high": 0.6430349612002209
+            }
+          },
+          {
+            "budget": 0.25,
+            "arm_mix": {
+              "control": 0.75,
+              "mens_email": 0.25,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.019136969939887213,
+              "ci_low": 0.012277460618277261,
+              "ci_high": 0.025996479261497167
+            },
+            "conversion": {
+              "value": 0.00256687168042294,
+              "ci_low": 0.00040696177434464,
+              "ci_high": 0.004726781586501239
+            },
+            "spend": {
+              "value": 0.3653601994079786,
+              "ci_low": 0.020083376587128998,
+              "ci_high": 0.7106370222288282
+            }
+          },
+          {
+            "budget": 0.3,
+            "arm_mix": {
+              "control": 0.7,
+              "mens_email": 0.3,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.024057453619755167,
+              "ci_low": 0.01668152750529446,
+              "ci_high": 0.03143337973421587
+            },
+            "conversion": {
+              "value": 0.003071653580608634,
+              "ci_low": 0.000806271264678019,
+              "ci_high": 0.005337035896539249
+            },
+            "spend": {
+              "value": 0.41723449609146834,
+              "ci_low": 0.0632485908084165,
+              "ci_high": 0.7712204013745202
+            }
+          },
+          {
+            "budget": 0.35,
+            "arm_mix": {
+              "control": 0.65,
+              "mens_email": 0.3309375,
+              "womens_email": 0.0190625
+            },
+            "visit": {
+              "value": 0.030060048160678258,
+              "ci_low": 0.022217359439396497,
+              "ci_high": 0.03790273688196002
+            },
+            "conversion": {
+              "value": 0.0035390468546355556,
+              "ci_low": 0.0011343792633028205,
+              "ci_high": 0.005943714445968291
+            },
+            "spend": {
+              "value": 0.42442563022270896,
+              "ci_low": 0.06658516492926125,
+              "ci_high": 0.7822660955161567
+            }
+          },
+          {
+            "budget": 0.4,
+            "arm_mix": {
+              "control": 0.6,
+              "mens_email": 0.35333333333333333,
+              "womens_email": 0.04666666666666667
+            },
+            "visit": {
+              "value": 0.031781809478210944,
+              "ci_low": 0.023582037248547006,
+              "ci_high": 0.039981581707874886
+            },
+            "conversion": {
+              "value": 0.0039804593562440035,
+              "ci_low": 0.0014806652948313394,
+              "ci_high": 0.006480253417656668
+            },
+            "spend": {
+              "value": 0.49311301651746686,
+              "ci_low": 0.12257925882608178,
+              "ci_high": 0.8636467742088519
+            }
+          },
+          {
+            "budget": 0.45,
+            "arm_mix": {
+              "control": 0.55,
+              "mens_email": 0.37177083333333333,
+              "womens_email": 0.07822916666666667
+            },
+            "visit": {
+              "value": 0.03585598543617958,
+              "ci_low": 0.027236481638032023,
+              "ci_high": 0.044475489234327134
+            },
+            "conversion": {
+              "value": 0.003884953121651172,
+              "ci_low": 0.0012753412744278205,
+              "ci_high": 0.0064945649688745236
+            },
+            "spend": {
+              "value": 0.456100467590079,
+              "ci_low": 0.07414575624599601,
+              "ci_high": 0.8380551789341619
+            }
+          },
+          {
+            "budget": 0.5,
+            "arm_mix": {
+              "control": 0.5,
+              "mens_email": 0.38666666666666666,
+              "womens_email": 0.11333333333333333
+            },
+            "visit": {
+              "value": 0.04109939693510708,
+              "ci_low": 0.03208194310788395,
+              "ci_high": 0.0501168507623302
+            },
+            "conversion": {
+              "value": 0.004119162754825642,
+              "ci_low": 0.0013877493805296076,
+              "ci_high": 0.006850576129121677
+            },
+            "spend": {
+              "value": 0.48247383123962884,
+              "ci_low": 0.0942807464732171,
+              "ci_high": 0.8706669160060405
+            }
+          },
+          {
+            "budget": 0.55,
+            "arm_mix": {
+              "control": 0.45,
+              "mens_email": 0.41130208333333335,
+              "womens_email": 0.13869791666666667
+            },
+            "visit": {
+              "value": 0.047173655552198795,
+              "ci_low": 0.0376789675593211,
+              "ci_high": 0.056668343545076494
+            },
+            "conversion": {
+              "value": 0.0036555174894277397,
+              "ci_low": 0.0007422491225516875,
+              "ci_high": 0.006568785856303792
+            },
+            "spend": {
+              "value": 0.31904188629037405,
+              "ci_low": -0.11016326853206126,
+              "ci_high": 0.7482470411128094
+            }
+          },
+          {
+            "budget": 0.6,
+            "arm_mix": {
+              "control": 0.4,
+              "mens_email": 0.434375,
+              "womens_email": 0.165625
+            },
+            "visit": {
+              "value": 0.050032894563223414,
+              "ci_low": 0.04016063006410016,
+              "ci_high": 0.05990515906234667
+            },
+            "conversion": {
+              "value": 0.004272682448493567,
+              "ci_low": 0.0012651571108960044,
+              "ci_high": 0.007280207786091129
+            },
+            "spend": {
+              "value": 0.4549386598128947,
+              "ci_low": -0.0012639710598043585,
+              "ci_high": 0.9111412906855938
+            }
+          },
+          {
+            "budget": 0.65,
+            "arm_mix": {
+              "control": 0.35,
+              "mens_email": 0.46411458333333333,
+              "womens_email": 0.18588541666666666
+            },
+            "visit": {
+              "value": 0.05550818713224416,
+              "ci_low": 0.04530448572123655,
+              "ci_high": 0.06571188854325177
+            },
+            "conversion": {
+              "value": 0.0044204734429710525,
+              "ci_low": 0.0013661117155083268,
+              "ci_high": 0.007474835170433778
+            },
+            "spend": {
+              "value": 0.4584530583121163,
+              "ci_low": 0.0012538184379037864,
+              "ci_high": 0.9156522981863289
+            }
+          },
+          {
+            "budget": 0.7,
+            "arm_mix": {
+              "control": 0.3,
+              "mens_email": 0.50234375,
+              "womens_email": 0.19765625
+            },
+            "visit": {
+              "value": 0.060997386800221216,
+              "ci_low": 0.050455397210069516,
+              "ci_high": 0.07153937639037292
+            },
+            "conversion": {
+              "value": 0.004909847242176123,
+              "ci_low": 0.0017510029219556197,
+              "ci_high": 0.008068691562396627
+            },
+            "spend": {
+              "value": 0.4991840526781872,
+              "ci_low": 0.0374959707081316,
+              "ci_high": 0.9608721346482428
+            }
+          },
+          {
+            "budget": 0.75,
+            "arm_mix": {
+              "control": 0.25,
+              "mens_email": 0.53234375,
+              "womens_email": 0.21765625
+            },
+            "visit": {
+              "value": 0.06629735698421872,
+              "ci_low": 0.0554814704909917,
+              "ci_high": 0.07711324347744575
+            },
+            "conversion": {
+              "value": 0.005359481062274948,
+              "ci_low": 0.0021568708185593518,
+              "ci_high": 0.008562091305990545
+            },
+            "spend": {
+              "value": 0.5223710256237507,
+              "ci_low": 0.05933966088272935,
+              "ci_high": 0.9854023903647721
+            }
+          },
+          {
+            "budget": 0.8,
+            "arm_mix": {
+              "control": 0.2,
+              "mens_email": 0.5805208333333334,
+              "womens_email": 0.21947916666666667
+            },
+            "visit": {
+              "value": 0.068078696670899,
+              "ci_low": 0.05699499729958515,
+              "ci_high": 0.07916239604221284
+            },
+            "conversion": {
+              "value": 0.006017389558165809,
+              "ci_low": 0.0027570900867755262,
+              "ci_high": 0.009277689029556092
+            },
+            "spend": {
+              "value": 0.5987007943263124,
+              "ci_low": 0.1296087068992875,
+              "ci_high": 1.0677928817533373
+            }
+          },
+          {
+            "budget": 0.85,
+            "arm_mix": {
+              "control": 0.15,
+              "mens_email": 0.63,
+              "womens_email": 0.22
+            },
+            "visit": {
+              "value": 0.07020517947936976,
+              "ci_low": 0.05881475910218935,
+              "ci_high": 0.08159559985655017
+            },
+            "conversion": {
+              "value": 0.006317680932906432,
+              "ci_low": 0.002972716402847983,
+              "ci_high": 0.009662645462964881
+            },
+            "spend": {
+              "value": 0.6079515930482622,
+              "ci_low": 0.12258320101296577,
+              "ci_high": 1.0933199850835587
+            }
+          },
+          {
+            "budget": 0.9,
+            "arm_mix": {
+              "control": 0.1,
+              "mens_email": 0.68,
+              "womens_email": 0.22
+            },
+            "visit": {
+              "value": 0.07317888482518055,
+              "ci_low": 0.06147867278657783,
+              "ci_high": 0.08487909686378327
+            },
+            "conversion": {
+              "value": 0.006283330050371511,
+              "ci_low": 0.002856104308670066,
+              "ci_high": 0.009710555792072955
+            },
+            "spend": {
+              "value": 0.6038246333540381,
+              "ci_low": 0.11197838495498741,
+              "ci_high": 1.095670881753089
+            }
+          },
+          {
+            "budget": 0.95,
+            "arm_mix": {
+              "control": 0.05,
+              "mens_email": 0.73,
+              "womens_email": 0.22
+            },
+            "visit": {
+              "value": 0.07673973676320238,
+              "ci_low": 0.06489105787241906,
+              "ci_high": 0.0885884156539857
+            },
+            "conversion": {
+              "value": 0.006325323071072877,
+              "ci_low": 0.0028438874416994403,
+              "ci_high": 0.009806758700446313
+            },
+            "spend": {
+              "value": 0.6479460495443738,
+              "ci_low": 0.14158532134070112,
+              "ci_high": 1.1543067777480465
+            }
+          },
+          {
+            "budget": 1.0,
+            "arm_mix": {
+              "control": 0.0,
+              "mens_email": 0.78,
+              "womens_email": 0.22
+            },
+            "visit": {
+              "value": 0.08103342929089055,
+              "ci_low": 0.06902364370048017,
+              "ci_high": 0.09304321488130093
+            },
+            "conversion": {
+              "value": 0.0066766888478868806,
+              "ci_low": 0.0031685083615155237,
+              "ci_high": 0.010184869334258238
+            },
+            "spend": {
+              "value": 0.764019148309684,
+              "ci_low": 0.23045631355967855,
+              "ci_high": 1.2975819830596893
+            }
+          }
+        ]
+      },
+      {
+        "key": "response",
+        "label": "Response model",
+        "description": "Classic targeting: highest predicted visit probability when e-mailed.",
+        "points": [
+          {
+            "budget": 0.0,
+            "arm_mix": {
+              "control": 1.0,
+              "mens_email": 0.0,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "conversion": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "spend": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            }
+          },
+          {
+            "budget": 0.05,
+            "arm_mix": {
+              "control": 0.95,
+              "mens_email": 0.04307291666666667,
+              "womens_email": 0.006927083333333334
+            },
+            "visit": {
+              "value": 0.003927972306914579,
+              "ci_low": 0.00045313303035122206,
+              "ci_high": 0.007402811583477936
+            },
+            "conversion": {
+              "value": 0.0008361606254055516,
+              "ci_low": -8.6700405561785e-05,
+              "ci_high": 0.0017590216563728883
+            },
+            "spend": {
+              "value": 0.13251209195241795,
+              "ci_low": -0.010985748755059921,
+              "ci_high": 0.2760099326598958
+            }
+          },
+          {
+            "budget": 0.1,
+            "arm_mix": {
+              "control": 0.9,
+              "mens_email": 0.08046875,
+              "womens_email": 0.01953125
+            },
+            "visit": {
+              "value": 0.008949682590783922,
+              "ci_low": 0.0041267251466726934,
+              "ci_high": 0.013772640034895152
+            },
+            "conversion": {
+              "value": 0.0014750573042117995,
+              "ci_low": 7.355703182535564e-05,
+              "ci_high": 0.002876557576598243
+            },
+            "spend": {
+              "value": 0.2604973705633328,
+              "ci_low": -0.0014896430879739464,
+              "ci_high": 0.5224843842146395
+            }
+          },
+          {
+            "budget": 0.15,
+            "arm_mix": {
+              "control": 0.85,
+              "mens_email": 0.11671875,
+              "womens_email": 0.03328125
+            },
+            "visit": {
+              "value": 0.01358378031441361,
+              "ci_low": 0.00791501763726806,
+              "ci_high": 0.01925254299155916
+            },
+            "conversion": {
+              "value": 0.0016472418753800658,
+              "ci_low": -2.5817469449721962e-05,
+              "ci_high": 0.0033203012202098533
+            },
+            "spend": {
+              "value": 0.31551195395199044,
+              "ci_low": 0.0054616892515703674,
+              "ci_high": 0.6255622186524106
+            }
+          },
+          {
+            "budget": 0.2,
+            "arm_mix": {
+              "control": 0.8,
+              "mens_email": 0.1490625,
+              "womens_email": 0.0509375
+            },
+            "visit": {
+              "value": 0.016479079553261958,
+              "ci_low": 0.010056220509910868,
+              "ci_high": 0.022901938596613047
+            },
+            "conversion": {
+              "value": 0.002044279867950562,
+              "ci_low": 0.00016064788125395185,
+              "ci_high": 0.0039279118546471726
+            },
+            "spend": {
+              "value": 0.3044470489434251,
+              "ci_low": -0.023077241594896658,
+              "ci_high": 0.6319713394817469
+            }
+          },
+          {
+            "budget": 0.25,
+            "arm_mix": {
+              "control": 0.75,
+              "mens_email": 0.18286458333333333,
+              "womens_email": 0.06713541666666667
+            },
+            "visit": {
+              "value": 0.019559958995727416,
+              "ci_low": 0.012488291850966083,
+              "ci_high": 0.02663162614048875
+            },
+            "conversion": {
+              "value": 0.0018454237726785968,
+              "ci_low": -0.00020391489388395614,
+              "ci_high": 0.00389476243924115
+            },
+            "spend": {
+              "value": 0.1834187945110845,
+              "ci_low": -0.18720785357335157,
+              "ci_high": 0.5540454425955206
+            }
+          },
+          {
+            "budget": 0.3,
+            "arm_mix": {
+              "control": 0.7,
+              "mens_email": 0.21609375,
+              "womens_email": 0.08390625
+            },
+            "visit": {
+              "value": 0.0251039092601577,
+              "ci_low": 0.01740215400008353,
+              "ci_high": 0.03280566452023187
+            },
+            "conversion": {
+              "value": 0.002142705207962742,
+              "ci_low": -8.089480342087646e-05,
+              "ci_high": 0.0043663052193463605
+            },
+            "spend": {
+              "value": 0.19377881537699168,
+              "ci_low": -0.18842967474956665,
+              "ci_high": 0.57598730550355
+            }
+          },
+          {
+            "budget": 0.35,
+            "arm_mix": {
+              "control": 0.65,
+              "mens_email": 0.24927083333333333,
+              "womens_email": 0.10072916666666666
+            },
+            "visit": {
+              "value": 0.026777116994300083,
+              "ci_low": 0.01859194510730966,
+              "ci_high": 0.03496228888129051
+            },
+            "conversion": {
+              "value": 0.0016837603669907378,
+              "ci_low": -0.000643064772065388,
+              "ci_high": 0.004010585506046864
+            },
+            "spend": {
+              "value": 0.13147419486705875,
+              "ci_low": -0.2579981791372586,
+              "ci_high": 0.5209465688713761
+            }
+          },
+          {
+            "budget": 0.4,
+            "arm_mix": {
+              "control": 0.6,
+              "mens_email": 0.2850520833333333,
+              "womens_email": 0.11494791666666666
+            },
+            "visit": {
+              "value": 0.030305942295015285,
+              "ci_low": 0.021631986632368455,
+              "ci_high": 0.038979897957662116
+            },
+            "conversion": {
+              "value": 0.00180901705072615,
+              "ci_low": -0.0006914027834959288,
+              "ci_high": 0.004309436884948229
+            },
+            "spend": {
+              "value": 0.142363144196806,
+              "ci_low": -0.2614186093667938,
+              "ci_high": 0.5461448977604058
+            }
+          },
+          {
+            "budget": 0.45,
+            "arm_mix": {
+              "control": 0.55,
+              "mens_email": 0.3190625,
+              "womens_email": 0.1309375
+            },
+            "visit": {
+              "value": 0.032332146478029775,
+              "ci_low": 0.023252669686503767,
+              "ci_high": 0.04141162326955578
+            },
+            "conversion": {
+              "value": 0.0024059764381201415,
+              "ci_low": -0.00027401162702585464,
+              "ci_high": 0.005085964503266137
+            },
+            "spend": {
+              "value": 0.23373459511481676,
+              "ci_low": -0.1969907816284484,
+              "ci_high": 0.6644599718580819
+            }
+          },
+          {
+            "budget": 0.5,
+            "arm_mix": {
+              "control": 0.5,
+              "mens_email": 0.35484375,
+              "womens_email": 0.14515625
+            },
+            "visit": {
+              "value": 0.0339403880121057,
+              "ci_low": 0.024427068874605697,
+              "ci_high": 0.043453707149605704
+            },
+            "conversion": {
+              "value": 0.0020548328878097727,
+              "ci_low": -0.0007274634428447806,
+              "ci_high": 0.0048371292184643255
+            },
+            "spend": {
+              "value": 0.2115850811762489,
+              "ci_low": -0.2266687699981461,
+              "ci_high": 0.6498389323506439
+            }
+          },
+          {
+            "budget": 0.55,
+            "arm_mix": {
+              "control": 0.45,
+              "mens_email": 0.39015625,
+              "womens_email": 0.15984375
+            },
+            "visit": {
+              "value": 0.03922927507692364,
+              "ci_low": 0.029384504505753757,
+              "ci_high": 0.04907404564809353
+            },
+            "conversion": {
+              "value": 0.0023405858957949474,
+              "ci_low": -0.0005406392993017109,
+              "ci_high": 0.005221811090891606
+            },
+            "spend": {
+              "value": 0.22963601265612188,
+              "ci_low": -0.2142713977978491,
+              "ci_high": 0.6735434231100929
+            }
+          },
+          {
+            "budget": 0.6,
+            "arm_mix": {
+              "control": 0.4,
+              "mens_email": 0.4246875,
+              "womens_email": 0.1753125
+            },
+            "visit": {
+              "value": 0.04426591228742316,
+              "ci_low": 0.034109829608463094,
+              "ci_high": 0.054421994966383225
+            },
+            "conversion": {
+              "value": 0.0027138510503678594,
+              "ci_low": -0.00026268254862298794,
+              "ci_high": 0.005690384649358707
+            },
+            "spend": {
+              "value": 0.27632588785775963,
+              "ci_low": -0.177044668187528,
+              "ci_high": 0.7296964439030473
+            }
+          },
+          {
+            "budget": 0.65,
+            "arm_mix": {
+              "control": 0.35,
+              "mens_email": 0.46208333333333335,
+              "womens_email": 0.18791666666666668
+            },
+            "visit": {
+              "value": 0.049255982483599914,
+              "ci_low": 0.03875619142950521,
+              "ci_high": 0.059755773537694616
+            },
+            "conversion": {
+              "value": 0.0036275824168876284,
+              "ci_low": 0.0005589074726923497,
+              "ci_high": 0.006696257361082907
+            },
+            "spend": {
+              "value": 0.34205381962750786,
+              "ci_low": -0.11662504656484174,
+              "ci_high": 0.8007326858198575
+            }
+          },
+          {
+            "budget": 0.7,
+            "arm_mix": {
+              "control": 0.3,
+              "mens_email": 0.499375,
+              "womens_email": 0.200625
+            },
+            "visit": {
+              "value": 0.05267458146783748,
+              "ci_low": 0.041887853286894955,
+              "ci_high": 0.06346130964878001
+            },
+            "conversion": {
+              "value": 0.003932221807941662,
+              "ci_low": 0.0007738674899945325,
+              "ci_high": 0.007090576125888792
+            },
+            "spend": {
+              "value": 0.4014254134713851,
+              "ci_low": -0.07288580986743631,
+              "ci_high": 0.8757366368102065
+            }
+          },
+          {
+            "budget": 0.75,
+            "arm_mix": {
+              "control": 0.25,
+              "mens_email": 0.5341666666666667,
+              "womens_email": 0.21583333333333332
+            },
+            "visit": {
+              "value": 0.05694022002961897,
+              "ci_low": 0.045881611196106425,
+              "ci_high": 0.06799882886313151
+            },
+            "conversion": {
+              "value": 0.003923191888413335,
+              "ci_low": 0.0006775722040983103,
+              "ci_high": 0.007168811572728358
+            },
+            "spend": {
+              "value": 0.4031795031338533,
+              "ci_low": -0.07399410866168987,
+              "ci_high": 0.8803531149293965
+            }
+          },
+          {
+            "budget": 0.8,
+            "arm_mix": {
+              "control": 0.2,
+              "mens_email": 0.56578125,
+              "womens_email": 0.23421875
+            },
+            "visit": {
+              "value": 0.06055952289502942,
+              "ci_low": 0.04927300383862408,
+              "ci_high": 0.07184604195143476
+            },
+            "conversion": {
+              "value": 0.0045461364324753985,
+              "ci_low": 0.001243239767993792,
+              "ci_high": 0.007849033096957005
+            },
+            "spend": {
+              "value": 0.42984870777616757,
+              "ci_low": -0.048171698811764974,
+              "ci_high": 0.9078691143641001
+            }
+          },
+          {
+            "budget": 0.85,
+            "arm_mix": {
+              "control": 0.15,
+              "mens_email": 0.5970833333333333,
+              "womens_email": 0.2529166666666667
+            },
+            "visit": {
+              "value": 0.06314755202047131,
+              "ci_low": 0.051665232840208686,
+              "ci_high": 0.07462987120073394
+            },
+            "conversion": {
+              "value": 0.004731667776648525,
+              "ci_low": 0.0013866310319446047,
+              "ci_high": 0.008076704521352446
+            },
+            "spend": {
+              "value": 0.4594144011267478,
+              "ci_low": -0.02379027741529266,
+              "ci_high": 0.9426190796687883
+            }
+          },
+          {
+            "budget": 0.9,
+            "arm_mix": {
+              "control": 0.1,
+              "mens_email": 0.63328125,
+              "womens_email": 0.26671875
+            },
+            "visit": {
+              "value": 0.06788589776261372,
+              "ci_low": 0.05621462573575657,
+              "ci_high": 0.07955716978947087
+            },
+            "conversion": {
+              "value": 0.005070049032979713,
+              "ci_low": 0.0016973391949346725,
+              "ci_high": 0.008442758871024754
+            },
+            "spend": {
+              "value": 0.5476959882854558,
+              "ci_low": 0.04084497834878231,
+              "ci_high": 1.0545469982221294
+            }
+          },
+          {
+            "budget": 0.95,
+            "arm_mix": {
+              "control": 0.05,
+              "mens_email": 0.6722916666666666,
+              "womens_email": 0.27770833333333333
+            },
+            "visit": {
+              "value": 0.07144076145613514,
+              "ci_low": 0.05960793240264274,
+              "ci_high": 0.08327359050962753
+            },
+            "conversion": {
+              "value": 0.005842193397991052,
+              "ci_low": 0.0024012607699506277,
+              "ci_high": 0.009283126026031477
+            },
+            "spend": {
+              "value": 0.584792842108272,
+              "ci_low": 0.07670513981079075,
+              "ci_high": 1.0928805444057532
+            }
+          },
+          {
+            "budget": 1.0,
+            "arm_mix": {
+              "control": 0.0,
+              "mens_email": 0.7098958333333333,
+              "womens_email": 0.29010416666666666
+            },
+            "visit": {
+              "value": 0.07417773540881303,
+              "ci_low": 0.06224370183221137,
+              "ci_high": 0.0861117689854147
+            },
+            "conversion": {
+              "value": 0.00601669549690018,
+              "ci_low": 0.002562164004336886,
+              "ci_high": 0.009471226989463474
+            },
+            "spend": {
+              "value": 0.6436727502183621,
+              "ci_low": 0.12378958489794067,
+              "ci_high": 1.1635559155387836
+            }
+          }
+        ]
+      },
+      {
+        "key": "random",
+        "label": "Random targeting",
+        "description": "Random customers receive the best average campaign (no model).",
+        "points": [
+          {
+            "budget": 0.0,
+            "arm_mix": {
+              "control": 1.0,
+              "mens_email": 0.0,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "conversion": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            },
+            "spend": {
+              "value": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0
+            }
+          },
+          {
+            "budget": 0.05,
+            "arm_mix": {
+              "control": 0.95,
+              "mens_email": 0.05,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.005116918152143298,
+              "ci_low": 0.002368360205101969,
+              "ci_high": 0.007865476099184626
+            },
+            "conversion": {
+              "value": 0.00035827710669333873,
+              "ci_low": -0.0005049294757340473,
+              "ci_high": 0.0012214836891207249
+            },
+            "spend": {
+              "value": 0.00828399989689774,
+              "ci_low": -0.08509968688526956,
+              "ci_high": 0.10166768667906503
+            }
+          },
+          {
+            "budget": 0.1,
+            "arm_mix": {
+              "control": 0.9,
+              "mens_email": 0.1,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.008036349937685528,
+              "ci_low": 0.004343951167233026,
+              "ci_high": 0.011728748708138031
+            },
+            "conversion": {
+              "value": 0.00035012175964757933,
+              "ci_low": -0.000618096960027875,
+              "ci_high": 0.0013183404793230336
+            },
+            "spend": {
+              "value": 0.009249472477976901,
+              "ci_low": -0.08587902098659744,
+              "ci_high": 0.10437796594255125
+            }
+          },
+          {
+            "budget": 0.15,
+            "arm_mix": {
+              "control": 0.85,
+              "mens_email": 0.15,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.01318153284087568,
+              "ci_low": 0.0085769362425288,
+              "ci_high": 0.017786129439222562
+            },
+            "conversion": {
+              "value": 0.001164480446211561,
+              "ci_low": -9.697653730803609e-05,
+              "ci_high": 0.002425937429731158
+            },
+            "spend": {
+              "value": 0.0583577761517274,
+              "ci_low": -0.04917326979143364,
+              "ci_high": 0.16588882209488845
+            }
+          },
+          {
+            "budget": 0.2,
+            "arm_mix": {
+              "control": 0.8,
+              "mens_email": 0.2,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.01626795671460291,
+              "ci_low": 0.010967244647861224,
+              "ci_high": 0.0215686687813446
+            },
+            "conversion": {
+              "value": 0.0012865979408860292,
+              "ci_low": -8.316274552749967e-05,
+              "ci_high": 0.002656358627299558
+            },
+            "spend": {
+              "value": 0.06451944365030905,
+              "ci_low": -0.04568961111030463,
+              "ci_high": 0.17472849841092275
+            }
+          },
+          {
+            "budget": 0.25,
+            "arm_mix": {
+              "control": 0.75,
+              "mens_email": 0.25,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.017325272146391367,
+              "ci_low": 0.011367512747437972,
+              "ci_high": 0.02328303154534476
+            },
+            "conversion": {
+              "value": 0.001750451957999862,
+              "ci_low": 0.00028092791200178447,
+              "ci_high": 0.0032199760039979394
+            },
+            "spend": {
+              "value": 0.09685091734894406,
+              "ci_low": -0.020656093051736116,
+              "ci_high": 0.21435792774962426
+            }
+          },
+          {
+            "budget": 0.3,
+            "arm_mix": {
+              "control": 0.7,
+              "mens_email": 0.3,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.02084907582954271,
+              "ci_low": 0.014321083832391855,
+              "ci_high": 0.027377067826693566
+            },
+            "conversion": {
+              "value": 0.0023822101585266532,
+              "ci_low": 0.0006770024740353571,
+              "ci_high": 0.004087417843017949
+            },
+            "spend": {
+              "value": 0.17167375060524062,
+              "ci_low": 0.012292825427450166,
+              "ci_high": 0.33105467578303105
+            }
+          },
+          {
+            "budget": 0.35,
+            "arm_mix": {
+              "control": 0.65,
+              "mens_email": 0.35,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.025221752624967727,
+              "ci_low": 0.018100476075392093,
+              "ci_high": 0.03234302917454336
+            },
+            "conversion": {
+              "value": 0.0022091150600950585,
+              "ci_low": 0.00022756274984319378,
+              "ci_high": 0.004190667370346924
+            },
+            "spend": {
+              "value": 0.1494397086477015,
+              "ci_low": -0.08427132712304963,
+              "ci_high": 0.38315074441845265
+            }
+          },
+          {
+            "budget": 0.4,
+            "arm_mix": {
+              "control": 0.6,
+              "mens_email": 0.4,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.028560744995957663,
+              "ci_low": 0.020965136303142513,
+              "ci_high": 0.03615635368877281
+            },
+            "conversion": {
+              "value": 0.002546331440334898,
+              "ci_low": 0.00034266580100103614,
+              "ci_high": 0.00474999707966876
+            },
+            "spend": {
+              "value": 0.2026943599310147,
+              "ci_low": -0.09366804813503676,
+              "ci_high": 0.49905676799706616
+            }
+          },
+          {
+            "budget": 0.45,
+            "arm_mix": {
+              "control": 0.55,
+              "mens_email": 0.45,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.032870198543397997,
+              "ci_low": 0.02477082585338094,
+              "ci_high": 0.040969571233415054
+            },
+            "conversion": {
+              "value": 0.003620483254401557,
+              "ci_low": 0.001197116635657447,
+              "ci_high": 0.006043849873145667
+            },
+            "spend": {
+              "value": 0.24937294847437802,
+              "ci_low": -0.06654704184539528,
+              "ci_high": 0.5652929387941513
+            }
+          },
+          {
+            "budget": 0.5,
+            "arm_mix": {
+              "control": 0.5,
+              "mens_email": 0.5,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.037645104941626616,
+              "ci_low": 0.02914953094050772,
+              "ci_high": 0.04614067894274551
+            },
+            "conversion": {
+              "value": 0.003153891625296616,
+              "ci_low": 0.0006727547628259463,
+              "ci_high": 0.005635028487767285
+            },
+            "spend": {
+              "value": 0.20173443998976517,
+              "ci_low": -0.11918993306744094,
+              "ci_high": 0.5226588130469713
+            }
+          },
+          {
+            "budget": 0.55,
+            "arm_mix": {
+              "control": 0.45,
+              "mens_email": 0.55,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.04140555452687486,
+              "ci_low": 0.03249527531661764,
+              "ci_high": 0.05031583373713208
+            },
+            "conversion": {
+              "value": 0.0037705857710771335,
+              "ci_low": 0.0011785019289468194,
+              "ci_high": 0.006362669613207448
+            },
+            "spend": {
+              "value": 0.35379816523781815,
+              "ci_low": -0.004318867031044338,
+              "ci_high": 0.7119151975066806
+            }
+          },
+          {
+            "budget": 0.6,
+            "arm_mix": {
+              "control": 0.4,
+              "mens_email": 0.6,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.04474318873278091,
+              "ci_low": 0.03540982517624553,
+              "ci_high": 0.054076552289316286
+            },
+            "conversion": {
+              "value": 0.0037305179925618934,
+              "ci_low": 0.0010324438920188647,
+              "ci_high": 0.006428592093104922
+            },
+            "spend": {
+              "value": 0.3808885598218701,
+              "ci_low": 0.007044350552994849,
+              "ci_high": 0.7547327690907453
+            }
+          },
+          {
+            "budget": 0.65,
+            "arm_mix": {
+              "control": 0.35,
+              "mens_email": 0.65,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.050011761890923254,
+              "ci_low": 0.04030747109646998,
+              "ci_high": 0.059716052685376525
+            },
+            "conversion": {
+              "value": 0.004637152118845666,
+              "ci_low": 0.0018374891124274054,
+              "ci_high": 0.007436815125263927
+            },
+            "spend": {
+              "value": 0.4599828837064055,
+              "ci_low": 0.07843515995546868,
+              "ci_high": 0.8415306074573423
+            }
+          },
+          {
+            "budget": 0.7,
+            "arm_mix": {
+              "control": 0.3,
+              "mens_email": 0.7,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.053796784616313494,
+              "ci_low": 0.043687437720588126,
+              "ci_high": 0.06390613151203886
+            },
+            "conversion": {
+              "value": 0.004624911083641689,
+              "ci_low": 0.0017268261172874396,
+              "ci_high": 0.0075229960499959385
+            },
+            "spend": {
+              "value": 0.4674122485466323,
+              "ci_low": 0.07860518181268056,
+              "ci_high": 0.8562193152805841
+            }
+          },
+          {
+            "budget": 0.75,
+            "arm_mix": {
+              "control": 0.25,
+              "mens_email": 0.75,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.05991642877172372,
+              "ci_low": 0.049459377497049636,
+              "ci_high": 0.0703734800463978
+            },
+            "conversion": {
+              "value": 0.004637318214868622,
+              "ci_low": 0.0016145917111742457,
+              "ci_high": 0.007660044718562998
+            },
+            "spend": {
+              "value": 0.4847337267418695,
+              "ci_low": 0.069673299167411,
+              "ci_high": 0.8997941543163279
+            }
+          },
+          {
+            "budget": 0.8,
+            "arm_mix": {
+              "control": 0.2,
+              "mens_email": 0.8,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.0666282780272914,
+              "ci_low": 0.05586613981318475,
+              "ci_high": 0.07739041624139806
+            },
+            "conversion": {
+              "value": 0.005124460309730144,
+              "ci_low": 0.002055141098451258,
+              "ci_high": 0.008193779521009031
+            },
+            "spend": {
+              "value": 0.5593808564288069,
+              "ci_low": 0.13039878070780153,
+              "ci_high": 0.9883629321498122
+            }
+          },
+          {
+            "budget": 0.85,
+            "arm_mix": {
+              "control": 0.15,
+              "mens_email": 0.85,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.07106179677791184,
+              "ci_low": 0.06000517586118038,
+              "ci_high": 0.08211841769464331
+            },
+            "conversion": {
+              "value": 0.005409853251714205,
+              "ci_low": 0.0022801112897772933,
+              "ci_high": 0.008539595213651116
+            },
+            "spend": {
+              "value": 0.6497325945388591,
+              "ci_low": 0.19178537072560475,
+              "ci_high": 1.1076798183521135
+            }
+          },
+          {
+            "budget": 0.9,
+            "arm_mix": {
+              "control": 0.1,
+              "mens_email": 0.9,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.07483804919729269,
+              "ci_low": 0.0634945129475773,
+              "ci_high": 0.08618158544700807
+            },
+            "conversion": {
+              "value": 0.005451212051029797,
+              "ci_low": 0.0022620362230888966,
+              "ci_high": 0.008640387878970698
+            },
+            "spend": {
+              "value": 0.6884723376106627,
+              "ci_low": 0.20309453208909445,
+              "ci_high": 1.173850143132231
+            }
+          },
+          {
+            "budget": 0.95,
+            "arm_mix": {
+              "control": 0.05,
+              "mens_email": 0.95,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.07635825656711323,
+              "ci_low": 0.0647155051443128,
+              "ci_high": 0.08800100798991366
+            },
+            "conversion": {
+              "value": 0.0057650998367148945,
+              "ci_low": 0.0024058662605034517,
+              "ci_high": 0.009124333412926337
+            },
+            "spend": {
+              "value": 0.8034373040333861,
+              "ci_low": 0.2809779986064346,
+              "ci_high": 1.3258966094603375
+            }
+          },
+          {
+            "budget": 1.0,
+            "arm_mix": {
+              "control": 0.0,
+              "mens_email": 1.0,
+              "womens_email": 0.0
+            },
+            "visit": {
+              "value": 0.07649506050369922,
+              "ci_low": 0.06452019932461346,
+              "ci_high": 0.08846992168278499
+            },
+            "conversion": {
+              "value": 0.005937624238697138,
+              "ci_low": 0.0024824331724939276,
+              "ci_high": 0.009392815304900349
+            },
+            "spend": {
+              "value": 0.7324310207037994,
+              "ci_low": 0.19366212386965964,
+              "ci_high": 1.2711999175379392
+            }
+          }
+        ]
+      }
+    ],
+    "blast": {
+      "mens_email": {
+        "visit": {
+          "value": 0.07649506050369922,
+          "ci_low": 0.06452019932461346,
+          "ci_high": 0.08846992168278499
+        },
+        "conversion": {
+          "value": 0.005937624238697138,
+          "ci_low": 0.0024824331724939276,
+          "ci_high": 0.009392815304900349
+        },
+        "spend": {
+          "value": 0.7324310207037994,
+          "ci_low": 0.19366212386965964,
+          "ci_high": 1.2711999175379392
+        }
+      },
+      "womens_email": {
+        "visit": {
+          "value": 0.04719365962378105,
+          "ci_low": 0.03576339443890275,
+          "ci_high": 0.05862392480865934
+        },
+        "conversion": {
+          "value": 0.0017464686009638175,
+          "ci_low": -0.0013069962981336557,
+          "ci_high": 0.00479993350006129
+        },
+        "spend": {
+          "value": 0.30614913610052347,
+          "ci_low": -0.16135732845199585,
+          "ci_high": 0.7736556006530428
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "a": "segments",
+        "b": "random",
+        "budget": 0.1,
+        "outcome": "visit",
+        "a_value": 0.015186783003216986,
+        "b_value": 0.008036349937685528,
+        "difference": {
+          "value": 0.007150433065531458,
+          "ci_low": 0.001920506558953105,
+          "ci_high": 0.01266957083909176
+        },
+        "relative": 0.8897612872730111,
+        "relative_ci": [
+          0.23897746786101398,
+          1.5765329953688654
+        ],
+        "significant": true
+      },
+      {
+        "a": "segments",
+        "b": "random",
+        "budget": 0.25,
+        "outcome": "visit",
+        "a_value": 0.02163867888205484,
+        "b_value": 0.017325272146391367,
+        "difference": {
+          "value": 0.004313406735663478,
+          "ci_low": -0.0032818245575365478,
+          "ci_high": 0.01203809595820596
+        },
+        "relative": 0.24896617491586737,
+        "relative_ci": [
+          -0.18942412735606637,
+          0.6948286789661391
+        ],
+        "significant": false
+      },
+      {
+        "a": "segments",
+        "b": "random",
+        "budget": 0.5,
+        "outcome": "visit",
+        "a_value": 0.04747665361420398,
+        "b_value": 0.037645104941626616,
+        "difference": {
+          "value": 0.00983154867257737,
+          "ci_low": 0.0008953060625118031,
+          "ci_high": 0.01895712222887634
+        },
+        "relative": 0.26116406602724046,
+        "relative_ci": [
+          0.023782801612589093,
+          0.5035746947251628
+        ],
+        "significant": true
+      },
+      {
+        "a": "segments",
+        "b": "random",
+        "budget": null,
+        "outcome": "visit",
+        "a_value": 0.0439797352079931,
+        "b_value": 0.03906333649233886,
+        "difference": {
+          "value": 0.004916398715654244,
+          "ci_low": -0.0006536822983822328,
+          "ci_high": 0.010273391426470074
+        },
+        "relative": 0.12585711199089336,
+        "relative_ci": [
+          -0.016733908495257018,
+          0.2629931887278728
+        ],
+        "significant": false
+      },
+      {
+        "a": "segments",
+        "b": "response",
+        "budget": 0.1,
+        "outcome": "visit",
+        "a_value": 0.015186783003216986,
+        "b_value": 0.008949682590783922,
+        "difference": {
+          "value": 0.006237100412433065,
+          "ci_low": 0.0021426329405311918,
+          "ci_high": 0.01009808636779024
+        },
+        "relative": 0.6969074432713198,
+        "relative_ci": [
+          0.23940881911695974,
+          1.1283178219291157
+        ],
+        "significant": true
+      },
+      {
+        "a": "segments",
+        "b": "response",
+        "budget": 0.25,
+        "outcome": "visit",
+        "a_value": 0.02163867888205484,
+        "b_value": 0.019559958995727416,
+        "difference": {
+          "value": 0.0020787198863274252,
+          "ci_low": -0.004468537441188938,
+          "ci_high": 0.008505891737833357
+        },
+        "relative": 0.10627424560457877,
+        "relative_ci": [
+          -0.22845331333082158,
+          0.4348624524055159
+        ],
+        "significant": false
+      },
+      {
+        "a": "segments",
+        "b": "response",
+        "budget": 0.5,
+        "outcome": "visit",
+        "a_value": 0.04747665361420398,
+        "b_value": 0.0339403880121057,
+        "difference": {
+          "value": 0.013536265602098278,
+          "ci_low": 0.005683853636822258,
+          "ci_high": 0.021413891308908677
+        },
+        "relative": 0.3988247157713761,
+        "relative_ci": [
+          0.16746578250062927,
+          0.630926532167837
+        ],
+        "significant": true
+      },
+      {
+        "a": "segments",
+        "b": "response",
+        "budget": null,
+        "outcome": "visit",
+        "a_value": 0.0439797352079931,
+        "b_value": 0.0376446389375798,
+        "difference": {
+          "value": 0.006335096270413305,
+          "ci_low": 0.001559660366859641,
+          "ci_high": 0.011237250396728753
+        },
+        "relative": 0.16828681185965952,
+        "relative_ci": [
+          0.04143114161476701,
+          0.2985086512680258
+        ],
+        "significant": true
+      },
+      {
+        "a": "segments",
+        "b": "cate",
+        "budget": 0.1,
+        "outcome": "visit",
+        "a_value": 0.015186783003216986,
+        "b_value": 0.009496003372306298,
+        "difference": {
+          "value": 0.005690779630910689,
+          "ci_low": 0.0017946013871163158,
+          "ci_high": 0.009749727285792134
+        },
+        "relative": 0.5992815511741512,
+        "relative_ci": [
+          0.18898491468000186,
+          1.0267190209963262
+        ],
+        "significant": true
+      },
+      {
+        "a": "segments",
+        "b": "cate",
+        "budget": 0.25,
+        "outcome": "visit",
+        "a_value": 0.02163867888205484,
+        "b_value": 0.019136969939887213,
+        "difference": {
+          "value": 0.0025017089421676274,
+          "ci_low": -0.003222304335646867,
+          "ci_high": 0.008120762400940068
+        },
+        "relative": 0.13072649170824646,
+        "relative_ci": [
+          -0.16838111497111222,
+          0.42434943601044967
+        ],
+        "significant": false
+      },
+      {
+        "a": "segments",
+        "b": "cate",
+        "budget": 0.5,
+        "outcome": "visit",
+        "a_value": 0.04747665361420398,
+        "b_value": 0.04109939693510708,
+        "difference": {
+          "value": 0.006377256679096902,
+          "ci_low": -0.0002499722974734152,
+          "ci_high": 0.013412436723507887
+        },
+        "relative": 0.15516667286301355,
+        "relative_ci": [
+          -0.006082140277340396,
+          0.32634144838390544
+        ],
+        "significant": false
+      },
+      {
+        "a": "segments",
+        "b": "cate",
+        "budget": null,
+        "outcome": "visit",
+        "a_value": 0.0439797352079931,
+        "b_value": 0.04160716318436268,
+        "difference": {
+          "value": 0.002372572023630428,
+          "ci_low": -0.0008077751782859295,
+          "ci_high": 0.005718593265602395
+        },
+        "relative": 0.05702316240877766,
+        "relative_ci": [
+          -0.019414329564038088,
+          0.1374425177766416
+        ],
+        "significant": false
+      },
+      {
+        "a": "segments",
+        "b": "blast_mens_email",
+        "budget": 1.0,
+        "outcome": "visit",
+        "a_value": 0.08236794539113051,
+        "b_value": 0.07649506050369922,
+        "difference": {
+          "value": 0.005872884887431299,
+          "ci_low": 0.0007448599400690654,
+          "ci_high": 0.010823570704474731
+        },
+        "relative": 0.07677469432352814,
+        "relative_ci": [
+          0.009737359970230296,
+          0.14149372042069716
+        ],
+        "significant": true
+      },
+      {
+        "a": "segments",
+        "b": "blast_mens_email",
+        "budget": 1.0,
+        "outcome": "conversion",
+        "a_value": 0.006742277051005236,
+        "b_value": 0.005937624238697138,
+        "difference": {
+          "value": 0.0008046528123080971,
+          "ci_low": -0.00036113712597893966,
+          "ci_high": 0.002076934346099894
+        },
+        "relative": 0.13551763802497846,
+        "relative_ci": [
+          -0.060821822240839894,
+          0.34979214962171884
+        ],
+        "significant": false
+      },
+      {
+        "a": "segments",
+        "b": "blast_mens_email",
+        "budget": 1.0,
+        "outcome": "spend",
+        "a_value": 0.7537623551375515,
+        "b_value": 0.7324310207037994,
+        "difference": {
+          "value": 0.021331334433752177,
+          "ci_low": -0.1695090222185608,
+          "ci_high": 0.192985393129776
+        },
+        "relative": 0.02912401827718153,
+        "relative_ci": [
+          -0.2314334284417365,
+          0.26348609995291383
+        ],
+        "significant": false
+      }
+    ],
+    "champion_learner": "X-Learner",
+    "economics": {
+      "gross_margin": 0.35,
+      "revenue_per_visit": 6.9373677007299275,
+      "value_per_visit": 2.4280786952554743,
+      "cost_per_email": 0.1,
+      "break_even_uplift": 0.04118482658548196,
+      "segments_contacted": [
+        "Segment A",
+        "Segment B",
+        "Segment C",
+        "Segment D",
+        "Segment E",
+        "Segment F",
+        "Segment G",
+        "Segment H"
+      ],
+      "profit_optimal": {
+        "email_share": 1.0,
+        "incremental_visits_per_1000": {
+          "value": 82.36794539113053,
+          "ci_low": 70.31239063905183,
+          "ci_high": 94.42350014320924
+        },
+        "incremental_revenue_per_1000": {
+          "value": 753.7623551375517,
+          "ci_low": 221.16345696380483,
+          "ci_high": 1286.3612533112987
+        },
+        "profit_per_1000": {
+          "value": 99.99585337617037,
+          "ci_low": 70.72401772316219,
+          "ci_high": 129.26768902917857
+        }
+      },
+      "blast_best_campaign": {
+        "email_share": 1.0,
+        "incremental_visits_per_1000": {
+          "value": 76.49506050369924,
+          "ci_low": 64.52019932461347,
+          "ci_high": 88.469921682785
+        },
+        "incremental_revenue_per_1000": {
+          "value": 732.4310207037994,
+          "ci_low": 193.6621238696597,
+          "ci_high": 1271.1999175379392
+        },
+        "profit_per_1000": {
+          "value": 85.73602670131058,
+          "ci_low": 56.66012139373059,
+          "ci_high": 114.81193200889057
+        }
+      },
+      "profit_gain_vs_blast_per_1000": {
+        "value": 14.25982667485978,
+        "ci_low": 1.490866883700356,
+        "ci_high": 27.028786466019206
+      }
+    }
+  },
+  "bandit": {
+    "reward": "visit \u2212 contact cost \u00d7 e-mailed (cost expressed in visits)",
+    "contact_cost_in_visits": 0.03990595635055569,
+    "stream_size": 64000,
+    "contexts": [
+      "both | all",
+      "mens_only | all",
+      "womens_only | all"
+    ],
+    "policies": [
+      {
+        "key": "ab_test",
+        "name": "Uniform random (A/B/n)",
+        "checkpoints": [
+          50,
+          58,
+          68,
+          79,
+          92,
+          107,
+          125,
+          146,
+          171,
+          199,
+          233,
+          271,
+          317,
+          370,
+          431,
+          503,
+          587,
+          685,
+          799,
+          932,
+          1087,
+          1268,
+          1479,
+          1725,
+          2012,
+          2347,
+          2738,
+          3194,
+          3725,
+          4346,
+          5069,
+          5913,
+          6897,
+          8045,
+          9385,
+          10947,
+          12769,
+          14894,
+          17374,
+          20266
+        ],
+        "mean_reward": [
+          0.13502122241578823,
+          0.1333374768737738,
+          0.1312086712438639,
+          0.12866979469219578,
+          0.12519273870036557,
+          0.1283424250621567,
+          0.12340573025149526,
+          0.12803485834738898,
+          0.12855348386618187,
+          0.1290373023421688,
+          0.12826834781826896,
+          0.12799587024013007,
+          0.12859231316381928,
+          0.1271866854307869,
+          0.12666562036471846,
+          0.12502856512777766,
+          0.12319734514424159,
+          0.12288605114236309,
+          0.12215249453592676,
+          0.12103454818933326,
+          0.12183259537811222,
+          0.1213513257021513,
+          0.12105908619419474,
+          0.12206718624869997,
+          0.12265302993713274,
+          0.12260637187919385,
+          0.1225491553471854,
+          0.12240401118320232,
+          0.12176311906893074,
+          0.12172492075030192,
+          0.12126502246631313,
+          0.1208353469617369,
+          0.12053988520309744,
+          0.11992442358598979,
+          0.1199740227850149,
+          0.12007692161841547,
+          0.1201975062432952,
+          0.12022903518109147,
+          0.12028163829643834,
+          0.12036784558070086
+        ],
+        "band_low": [
+          0.09438037602294323,
+          0.08910485335148073,
+          0.09977572359260202,
+          0.1080674971509303,
+          0.10145703268107902,
+          0.10428687764336854,
+          0.10207709075467901,
+          0.09595321408096451,
+          0.09666703316076339,
+          0.09979956191984135,
+          0.09755596200945961,
+          0.0916490067714954,
+          0.09901596060071441,
+          0.10079694977174283,
+          0.10389375861972187,
+          0.10472200013007125,
+          0.1062365514586324,
+          0.10745563446555516,
+          0.10771396831661567,
+          0.10832486832714881,
+          0.11009270271040188,
+          0.11030411710043588,
+          0.1100903430177746,
+          0.11257953552889485,
+          0.11651672706250282,
+          0.11520490358845882,
+          0.11572291155963871,
+          0.11646399384929286,
+          0.11619778654697342,
+          0.11774281815645862,
+          0.11680319103933941,
+          0.11502412870568272,
+          0.11672360417004878,
+          0.11607855405445723,
+          0.11600568656432274,
+          0.11571791227933448,
+          0.11747498689721006,
+          0.11720395649607256,
+          0.11882164953000698,
+          0.11890933329209301
+        ],
+        "band_high": [
+          0.18053529766587328,
+          0.1830339421035613,
+          0.16841351635067153,
+          0.15853398661266174,
+          0.16262000803924148,
+          0.15557466366179123,
+          0.15282826317056394,
+          0.1681137972485555,
+          0.17623078316296645,
+          0.1629120680317942,
+          0.16234570194235637,
+          0.15771799541727358,
+          0.15620187280716674,
+          0.14648468170115445,
+          0.14536299615144502,
+          0.143370391910338,
+          0.13784791149081432,
+          0.13455580150356578,
+          0.13657750856338913,
+          0.13453459359667475,
+          0.1326369806313163,
+          0.13222322057362612,
+          0.13129186018106656,
+          0.13379896763172838,
+          0.13209648675081248,
+          0.1340934680564177,
+          0.13010697562070977,
+          0.12872811270098586,
+          0.12842918752876456,
+          0.12696040302194467,
+          0.1277466329803819,
+          0.12699326053137128,
+          0.12488647221877945,
+          0.12379401664543335,
+          0.12386507099621477,
+          0.12404287155222714,
+          0.12312551935030729,
+          0.12393378416265811,
+          0.12307246985674684,
+          0.12369336940573482
+        ],
+        "final": 0.1204548430294979,
+        "final_low": 0.11909157068480357,
+        "final_high": 0.12388419195128048,
+        "accepted": 21312.65,
+        "arm_share": [
+          0.33230733859937645,
+          0.3330275681344178,
+          0.33466509326620575
+        ]
+      },
+      {
+        "key": "ts_global",
+        "name": "Thompson sampling",
+        "checkpoints": [
+          50,
+          58,
+          68,
+          79,
+          92,
+          107,
+          125,
+          146,
+          171,
+          199,
+          233,
+          271,
+          317,
+          370,
+          431,
+          503,
+          587,
+          685,
+          799,
+          932,
+          1087,
+          1268,
+          1479,
+          1725,
+          2012,
+          2347,
+          2738,
+          3194,
+          3725,
+          4346,
+          5069,
+          5913,
+          6897,
+          8045,
+          9385,
+          10947,
+          12769,
+          14894,
+          17374,
+          20266
+        ],
+        "mean_reward": [
+          0.11434047006659269,
+          0.11206096622791559,
+          0.11438493438287248,
+          0.1179103010213097,
+          0.11734547483087851,
+          0.11348349089065621,
+          0.11291089639274836,
+          0.12072007971480166,
+          0.11954887332940552,
+          0.11971251224283634,
+          0.11926655842181641,
+          0.12379997438551608,
+          0.12515190889256309,
+          0.12443482148552147,
+          0.12465697966011646,
+          0.12524511534149077,
+          0.12681825640973896,
+          0.1270877672562833,
+          0.12638931483948637,
+          0.12753945049503462,
+          0.12767880144664978,
+          0.12983592364214838,
+          0.13007039601699416,
+          0.13062004160449564,
+          0.13249039130994497,
+          0.1334965865176174,
+          0.13516946999387988,
+          0.13709642323788593,
+          0.1374805484821222,
+          0.13779577495056622,
+          0.13791938437484824,
+          0.13789408204979836,
+          0.13851055340963994,
+          0.13906206153243525,
+          0.13943009365079992,
+          0.1397560430680026,
+          0.14028615359053193,
+          0.14046666104166602,
+          0.14035042998724925,
+          0.14076420186789204
+        ],
+        "band_low": [
+          0.051826394816507686,
+          0.053246027270427085,
+          0.054339341578482775,
+          0.06592389178147393,
+          0.07327269305907541,
+          0.06334087234016503,
+          0.06541607505293412,
+          0.0803798469958968,
+          0.07956794793380238,
+          0.08392087380664622,
+          0.0865301436772107,
+          0.09630918792893615,
+          0.10402328831593209,
+          0.10137620079374629,
+          0.10350817137502502,
+          0.10345775488013985,
+          0.1117448209615644,
+          0.11621305156606355,
+          0.11079998884621489,
+          0.11339570066583822,
+          0.10894787924634504,
+          0.1184633885506734,
+          0.1188700383164991,
+          0.12059910397083033,
+          0.1210219823487507,
+          0.12178579185583215,
+          0.12566387706347615,
+          0.12732638859876885,
+          0.12849760176244632,
+          0.1326203648812652,
+          0.13076492160670072,
+          0.13127339504544452,
+          0.13396999990932618,
+          0.13376671560439848,
+          0.13577808893496557,
+          0.13679309349634203,
+          0.13772142468599705,
+          0.13837016820488673,
+          0.13844822384646352,
+          0.13972331820585926
+        ],
+        "band_high": [
+          0.18428175538035327,
+          0.1676421466535488,
+          0.18931246522998524,
+          0.18437641345083677,
+          0.17194841206816056,
+          0.1656421936836734,
+          0.17335969893899816,
+          0.1632276161413854,
+          0.15860457550477153,
+          0.15630040464510936,
+          0.14880122949847463,
+          0.1410400927988775,
+          0.14384422915643527,
+          0.1415614756927547,
+          0.14033485568982368,
+          0.1411938087297928,
+          0.1453588618949555,
+          0.14179443040680198,
+          0.13972700966374765,
+          0.14192245392821914,
+          0.13880505991601935,
+          0.14128248249144737,
+          0.1391435984708166,
+          0.13679186203095875,
+          0.14048784231924433,
+          0.1418274684694254,
+          0.14348188369595388,
+          0.146030105207168,
+          0.14469302201181858,
+          0.14318355485904172,
+          0.14457023831642543,
+          0.14270666809652893,
+          0.14208910352189755,
+          0.14218506730277086,
+          0.1425330053115179,
+          0.1430485546004575,
+          0.14280063419258854,
+          0.1426645205800253,
+          0.1422639492819551,
+          0.14164790844163228
+        ],
+        "final": 0.14078452078654363,
+        "final_low": 0.1397959902180358,
+        "final_high": 0.14161997906922483,
+        "accepted": 21316.85,
+        "arm_share": [
+          0.024490016114013094,
+          0.9403898793677302,
+          0.03512010451825669
+        ]
+      },
+      {
+        "key": "ts_contextual",
+        "name": "Contextual Thompson sampling",
+        "checkpoints": [
+          50,
+          58,
+          68,
+          79,
+          92,
+          107,
+          125,
+          146,
+          171,
+          199,
+          233,
+          271,
+          317,
+          370,
+          431,
+          503,
+          587,
+          685,
+          799,
+          932,
+          1087,
+          1268,
+          1479,
+          1725,
+          2012,
+          2347,
+          2738,
+          3194,
+          3725,
+          4346,
+          5069,
+          5913,
+          6897,
+          8045,
+          9385,
+          10947,
+          12769,
+          14894,
+          17374,
+          20266
+        ],
+        "mean_reward": [
+          0.12973952963009822,
+          0.1270601555067997,
+          0.12482576510474948,
+          0.11892206642970105,
+          0.11477862189784468,
+          0.11284617510111077,
+          0.1124611283721388,
+          0.11478722018285759,
+          0.11741834848491364,
+          0.12055474850752139,
+          0.11890335932195033,
+          0.11990031100771084,
+          0.12097764587624552,
+          0.11768440211192635,
+          0.11960348812011568,
+          0.1212162291105364,
+          0.12180109247901183,
+          0.12204029684389028,
+          0.12364350406169926,
+          0.12575570772183858,
+          0.1249668451110287,
+          0.1265095414302173,
+          0.1267368613451793,
+          0.12785878588801902,
+          0.1287111763375907,
+          0.1300860170518984,
+          0.13171889056891212,
+          0.13353309821464215,
+          0.1341746159522441,
+          0.13498077952060114,
+          0.135446804737869,
+          0.13533501689664088,
+          0.13617588881539477,
+          0.1370619177641861,
+          0.13730606546052895,
+          0.13809168806604002,
+          0.13858722280742483,
+          0.13893362140847165,
+          0.1389164229262231,
+          0.13943234333980797
+        ],
+        "band_low": [
+          0.08982169263403546,
+          0.0732354878959204,
+          0.07406112837213882,
+          0.07301964193206462,
+          0.07849570653811827,
+          0.0756110800354885,
+          0.07077567384047104,
+          0.06493030432625868,
+          0.07561027686034917,
+          0.08556642130010433,
+          0.08734520413250561,
+          0.09103834612736315,
+          0.0898165994282733,
+          0.08998105552042153,
+          0.09729864920740106,
+          0.09764520075657514,
+          0.09719358287284016,
+          0.09987878162583641,
+          0.10519261914607139,
+          0.10966480537076337,
+          0.10978561380693423,
+          0.10993089834951107,
+          0.10902964369199768,
+          0.11234737888063559,
+          0.1143478282094732,
+          0.11470842504263978,
+          0.11943609486040917,
+          0.1236105352695986,
+          0.12530041262036015,
+          0.12721310246911563,
+          0.12844249957575277,
+          0.12889044043667355,
+          0.13109444638067394,
+          0.13097519456416507,
+          0.13171318813682273,
+          0.13379825515553864,
+          0.13544550050644236,
+          0.13578125313279393,
+          0.13657391864724172,
+          0.13732561331293824
+        ],
+        "band_high": [
+          0.1781362381023677,
+          0.18385147536862065,
+          0.18194223661795497,
+          0.1711625330459556,
+          0.15893304468076622,
+          0.15128131117320606,
+          0.14816160484985236,
+          0.14878137999466046,
+          0.15203864399799602,
+          0.15944521965683245,
+          0.14485896090233757,
+          0.15304135369200156,
+          0.14453588187022318,
+          0.13989733100928728,
+          0.1336558559542884,
+          0.13700343377734914,
+          0.14230679867619006,
+          0.14033286940512066,
+          0.14656211706158057,
+          0.142902689973254,
+          0.14459326939127812,
+          0.14519234479082857,
+          0.14568444729178473,
+          0.14384783408663593,
+          0.14419690303906468,
+          0.14186938283437373,
+          0.14179169729797966,
+          0.14406330716938498,
+          0.14223090508804703,
+          0.14377757209182934,
+          0.14351539455112197,
+          0.14333041674618568,
+          0.14185659638104645,
+          0.14344300474394384,
+          0.14354585147517318,
+          0.14261701799624277,
+          0.1427501038202183,
+          0.14239030064844777,
+          0.14185698944437306,
+          0.14190119135175605
+        ],
+        "final": 0.1394613519262178,
+        "final_low": 0.13702103328801318,
+        "final_high": 0.14200484681065637,
+        "accepted": 21325.15,
+        "arm_share": [
+          0.06696787595866852,
+          0.6697397204708994,
+          0.2632924035704321
+        ]
+      },
+      {
+        "key": "hindsight_best_campaign",
+        "name": "Hindsight: Men's e-mail to all",
+        "checkpoints": [
+          50,
+          58,
+          68,
+          79,
+          92,
+          107,
+          125,
+          146,
+          171,
+          199,
+          233,
+          271,
+          317,
+          370,
+          431,
+          503,
+          587,
+          685,
+          799,
+          932,
+          1087,
+          1268,
+          1479,
+          1725,
+          2012,
+          2347,
+          2738,
+          3194,
+          3725,
+          4346,
+          5069,
+          5913,
+          6897,
+          8045,
+          9385,
+          10947,
+          12769,
+          14894,
+          17374,
+          20266
+        ],
+        "mean_reward": [
+          0.1480940436494443,
+          0.14716300916668568,
+          0.14318227894356195,
+          0.14427125883931774,
+          0.1432462175624878,
+          0.1409351651447714,
+          0.14249404364944435,
+          0.1392036326905402,
+          0.14313497932195893,
+          0.14300861651376592,
+          0.14700391489407952,
+          0.14773242003320813,
+          0.15031486383871875,
+          0.14766161121701188,
+          0.1490731619789107,
+          0.14677396412658147,
+          0.14655060242286846,
+          0.14542251080272897,
+          0.14588878707873093,
+          0.1464674342073842,
+          0.14509864346545165,
+          0.1450703843434506,
+          0.14437396251354168,
+          0.14363027553350224,
+          0.14438827824188963,
+          0.14460618681092702,
+          0.14522917878457944,
+          0.14578596600385885,
+          0.14497994968971276,
+          0.14466606389794867,
+          0.14397646621799826,
+          0.14348656859448067,
+          0.14355061897204835,
+          0.14346259554503166,
+          0.1433492381086878,
+          0.14324467852657957,
+          0.14335819902574626,
+          0.14318119283703662,
+          0.14279808416976203,
+          0.1429421636533918
+        ],
+        "band_low": [
+          0.08009404364944432,
+          0.09802507813220293,
+          0.10568227894356197,
+          0.1107269550418494,
+          0.10139839147553126,
+          0.10028095953729477,
+          0.1104940436494443,
+          0.1107789751562936,
+          0.11740398516991213,
+          0.11587293812180612,
+          0.1270468333490151,
+          0.12614570416604945,
+          0.13296470611001213,
+          0.1273913409467416,
+          0.12946759353343504,
+          0.12908012714845027,
+          0.13028143717584972,
+          0.12943710934287495,
+          0.1338111900824856,
+          0.13498674751210524,
+          0.13111520280307815,
+          0.13438426446963356,
+          0.13487430057980268,
+          0.13047085524364718,
+          0.1343485168104781,
+          0.13521121450585674,
+          0.13843589901832667,
+          0.13986862098194272,
+          0.13832223156890736,
+          0.1392702976761355,
+          0.13908398249339773,
+          0.1384468256551943,
+          0.140447820653939,
+          0.13995731276069354,
+          0.1409038465263756,
+          0.1407371422152614,
+          0.14097743310828995,
+          0.14159666215353992,
+          0.14157787005671957,
+          0.14250300447052391
+        ],
+        "band_high": [
+          0.20409404364944436,
+          0.20147335399427188,
+          0.19685874953179727,
+          0.176549739851976,
+          0.1774853479972704,
+          0.18532768850925743,
+          0.18489404364944434,
+          0.18680637241656758,
+          0.17939228926347944,
+          0.16310911902632874,
+          0.16781936553785634,
+          0.1719021617306251,
+          0.17555145689865564,
+          0.17414809770349834,
+          0.16983882323181093,
+          0.16904036571703873,
+          0.15600545761877993,
+          0.1570283502187874,
+          0.16409904990726656,
+          0.1579481209026632,
+          0.15613820188311495,
+          0.15504672503745692,
+          0.1535355581862935,
+          0.15319549292480664,
+          0.1534340038880129,
+          0.15003865379004933,
+          0.15187636651284822,
+          0.15164069361813562,
+          0.15075176177024965,
+          0.14888833725275769,
+          0.1494805104081738,
+          0.14754542196840253,
+          0.14695789749894408,
+          0.14628422388561585,
+          0.14582659559403674,
+          0.1452315242377333,
+          0.145488358004523,
+          0.1452961384527208,
+          0.14383987074740678,
+          0.14330730724364146
+        ],
+        "final": 0.14285088412440555,
+        "final_low": 0.14285088412440558,
+        "final_high": 0.14285088412440558,
+        "accepted": 21307.0,
+        "arm_share": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "key": "hindsight_best_by_profile",
+        "name": "Hindsight: best campaign per profile",
+        "checkpoints": [
+          50,
+          58,
+          68,
+          79,
+          92,
+          107,
+          125,
+          146,
+          171,
+          199,
+          233,
+          271,
+          317,
+          370,
+          431,
+          503,
+          587,
+          685,
+          799,
+          932,
+          1087,
+          1268,
+          1479,
+          1725,
+          2012,
+          2347,
+          2738,
+          3194,
+          3725,
+          4346,
+          5069,
+          5913,
+          6897,
+          8045,
+          9385,
+          10947,
+          12769,
+          14894,
+          17374,
+          20266
+        ],
+        "mean_reward": [
+          0.14409404364944436,
+          0.141128526408065,
+          0.1424469848259149,
+          0.1392079677000772,
+          0.13726795669292255,
+          0.13719684738776208,
+          0.13849404364944434,
+          0.1398885641973895,
+          0.14342737698277766,
+          0.14426489792080105,
+          0.1442142153232641,
+          0.14920843479335574,
+          0.14810666194597427,
+          0.14617512473052538,
+          0.14594091139886423,
+          0.14558112118423555,
+          0.1466357812985073,
+          0.14527652540126912,
+          0.14588878707873093,
+          0.14491164021596795,
+          0.14330471522258137,
+          0.14522811305007524,
+          0.1463009402011684,
+          0.14699259437408196,
+          0.14699762217827134,
+          0.14680047739465096,
+          0.14731099032585038,
+          0.1483532797170711,
+          0.14762424499172616,
+          0.14704756412804534,
+          0.14635366093095936,
+          0.14569357011655065,
+          0.1454282469262313,
+          0.1455259889570888,
+          0.14514998397975867,
+          0.1450945003955848,
+          0.14490882945882638,
+          0.14461129892002306,
+          0.14388303869951916,
+          0.1441979615414802
+        ],
+        "band_low": [
+          0.1000940436494443,
+          0.09630094020116844,
+          0.0924469848259149,
+          0.08667632213045698,
+          0.07965926104074866,
+          0.09000058570551907,
+          0.09529404364944431,
+          0.10187486556725252,
+          0.11155603195353786,
+          0.11537042555899205,
+          0.11460048141768464,
+          0.11839662667527456,
+          0.11782275027404997,
+          0.12198593554133619,
+          0.12413116661928188,
+          0.1251039840072972,
+          0.1335182344501257,
+          0.13951010204360487,
+          0.13769103989475093,
+          0.13584511661081772,
+          0.13304712552616924,
+          0.13659246636237804,
+          0.1371731511545153,
+          0.13893462335958923,
+          0.13777794026972265,
+          0.13781027713900545,
+          0.13744977776193512,
+          0.13968076875902477,
+          0.13990612418635706,
+          0.14122611912114238,
+          0.13961663193115664,
+          0.14154170135280977,
+          0.1411437754168794,
+          0.1417348143144536,
+          0.14148988808204951,
+          0.1426828807737706,
+          0.14270035581171228,
+          0.14268434847017747,
+          0.14290744298178,
+          0.14353922276717843
+        ],
+        "band_high": [
+          0.2000940436494443,
+          0.18595611261496156,
+          0.19685874953179727,
+          0.17781556263678613,
+          0.16770273930161825,
+          0.1666360997242107,
+          0.17609404364944434,
+          0.1731077422795813,
+          0.18290106119330396,
+          0.172154345156982,
+          0.17511550287691213,
+          0.1851862945719535,
+          0.17839057361789856,
+          0.1763102598656605,
+          0.16450239631765778,
+          0.16128688659179022,
+          0.16145690565966575,
+          0.15337871518229101,
+          0.15809154052053317,
+          0.15548030974386493,
+          0.15264234171752158,
+          0.15906880705638438,
+          0.15691622079616507,
+          0.15661578277987906,
+          0.15601849692976238,
+          0.15485331079899692,
+          0.15622260464287013,
+          0.15505334233447873,
+          0.15507390942125637,
+          0.1536283280488921,
+          0.15245940170823297,
+          0.1505219144426119,
+          0.1490457617877653,
+          0.1502742798209794,
+          0.14955595094832552,
+          0.14728688186996133,
+          0.14708597723860553,
+          0.1463972529954897,
+          0.145037061952656,
+          0.1448517659429408
+        ],
+        "final": 0.14432671923160084,
+        "final_low": 0.14432671923160084,
+        "final_high": 0.14432671923160084,
+        "accepted": 21386.0,
+        "arm_share": [
+          0.0,
+          0.5489105021976994,
+          0.45108949780230057
+        ]
+      }
+    ],
+    "regret_recovered_vs_ab_test": 0.9077353301369069
+  },
+  "drift": {
+    "metric": "PSI",
+    "threshold": 0.2,
+    "features": {
+      "recency": 0.00029152587997291685,
+      "history": 0.0010814461053221694,
+      "mens": 8.269109747202199e-05,
+      "womens": 3.1290974256189795e-05,
+      "newbie": 0.00022679404589578492,
+      "zip_rural": 6.371091624323779e-06,
+      "zip_urban": 4.979705665553368e-06,
+      "channel_phone": 8.379281770119614e-06,
+      "channel_web": 1.7787968536215506e-06
+    },
+    "max_feature": "history",
+    "max_psi": 0.0010814461053221694,
+    "status": "stable"
+  },
+  "governance": {
+    "run_id": "20261215-114523",
+    "decided_at": "2026-12-15T11:46:03+00:00",
+    "promoted": true,
+    "reason": "Challenger Qini 0.0410 vs champion 0.0410 (bar 0.0402).",
+    "metrics": {
+      "test_qini_mean": 0.041023685801473975,
+      "policy_auc_visits_per_1000": 41.60716318436268
+    },
+    "previous_champion": "20261215-114347"
+  },
+  "timings_seconds": {
+    "Ingest + data contract": 0.11,
+    "Experiment readout + heterogeneity scan": 0.05,
+    "Uplift model selection": 11.26,
+    "Outcome models for unbiased evaluation": 1.85,
+    "Honest causal segmentation": 2.85,
+    "Policy evaluation (doubly robust)": 2.83,
+    "Unit economics": 0.01,
+    "Always-on learning (bandit replay)": 21.26,
+    "Monitoring + governance": 0.02,
+    "Persist model + scored customers": 0.02,
+    "AI layer: growth brief + campaigns": 0.0
+  },
+  "ai": {
+    "mode": "offline",
+    "model": null,
+    "effort": null,
+    "fact_sheet": {
+      "dataset": {
+        "name": "MineThatData E-Mail Analytics Challenge (Hillstrom, 2008)",
+        "customers": 64000,
+        "holdout_customers": 19200,
+        "design": "randomised: 1/3 men's e-mail, 1/3 women's e-mail, 1/3 no e-mail",
+        "window": "two weeks after the send"
+      },
+      "data_quality": {
+        "sample_ratio_mismatch_p": 0.9,
+        "max_covariate_imbalance_smd": 0.009,
+        "all_checks_passed": true
+      },
+      "campaign_effects": {
+        "Men's e-mail": {
+          "visit": {
+            "control_rate_pct": 10.62,
+            "treated_rate_pct": 18.28,
+            "lift_pp": 7.66,
+            "lift_ci_pp": [
+              7.0,
+              8.32
+            ],
+            "relative_lift_pct": 72.1,
+            "significant_after_holm": true
+          },
+          "conversion": {
+            "control_rate_pct": 0.57,
+            "treated_rate_pct": 1.25,
+            "lift_pp": 0.68,
+            "lift_ci_pp": [
+              0.5,
+              0.86
+            ],
+            "relative_lift_pct": 118.8,
+            "significant_after_holm": true
+          },
+          "spend": {
+            "control_usd_per_customer": 0.65,
+            "treated_usd_per_customer": 1.42,
+            "lift_usd_per_customer": 0.77,
+            "lift_ci_usd": [
+              0.49,
+              1.05
+            ],
+            "relative_lift_pct": 117.9,
+            "significant_after_holm": true
+          }
+        },
+        "Women's e-mail": {
+          "visit": {
+            "control_rate_pct": 10.62,
+            "treated_rate_pct": 15.14,
+            "lift_pp": 4.52,
+            "lift_ci_pp": [
+              3.89,
+              5.16
+            ],
+            "relative_lift_pct": 42.6,
+            "significant_after_holm": true
+          },
+          "conversion": {
+            "control_rate_pct": 0.57,
+            "treated_rate_pct": 0.88,
+            "lift_pp": 0.31,
+            "lift_ci_pp": [
+              0.15,
+              0.47
+            ],
+            "relative_lift_pct": 54.3,
+            "significant_after_holm": true
+          },
+          "spend": {
+            "control_usd_per_customer": 0.65,
+            "treated_usd_per_customer": 1.08,
+            "lift_usd_per_customer": 0.42,
+            "lift_ci_usd": [
+              0.17,
+              0.68
+            ],
+            "relative_lift_pct": 65.0,
+            "significant_after_holm": true
+          }
+        }
+      },
+      "effect_differs_by_segment": [
+        {
+          "dimension": "Purchase profile",
+          "campaign": "Men's e-mail",
+          "heterogeneity_p": 9e-06,
+          "visit_lift_pp_by_segment": {
+            "both": 13.44,
+            "mens_only": 6.92,
+            "womens_only": 7.06
+          }
+        },
+        {
+          "dimension": "Purchase profile",
+          "campaign": "Women's e-mail",
+          "heterogeneity_p": 7.3e-22,
+          "visit_lift_pp_by_segment": {
+            "both": 7.11,
+            "mens_only": 1.11,
+            "womens_only": 7.4
+          }
+        }
+      ],
+      "models": {
+        "champion": "X-Learner",
+        "selection": "highest validation Qini (test set untouched until final evaluation)",
+        "leaderboard": [
+          {
+            "learner": "S-Learner",
+            "validation_qini": 0.024,
+            "test_qini": 0.046
+          },
+          {
+            "learner": "T-Learner",
+            "validation_qini": 0.007,
+            "test_qini": 0.036
+          },
+          {
+            "learner": "X-Learner",
+            "validation_qini": 0.046,
+            "test_qini": 0.041
+          },
+          {
+            "learner": "DR-Learner",
+            "validation_qini": 0.033,
+            "test_qini": 0.04
+          }
+        ],
+        "top_uplift_drivers": [
+          "womens",
+          "history",
+          "recency",
+          "mens"
+        ]
+      },
+      "segments": [
+        {
+          "code": "Segment A",
+          "rule": "buys both lines, 12-month spend >$200",
+          "share_of_customers_pct": 10.1,
+          "recommended_campaign": "Men's e-mail",
+          "visit_lift_pp": {
+            "Men's e-mail": 12.7,
+            "Women's e-mail": 5.6
+          },
+          "best_lift_ci_pp": [
+            9.6,
+            15.8
+          ],
+          "baseline_visit_rate_pct": 19.2
+        },
+        {
+          "code": "Segment B",
+          "rule": "no women's purchases, 12-month spend >$244, last purchase \u22644 months ago",
+          "share_of_customers_pct": 7.2,
+          "recommended_campaign": "Men's e-mail",
+          "visit_lift_pp": {
+            "Men's e-mail": 9.9,
+            "Women's e-mail": 2.3
+          },
+          "best_lift_ci_pp": [
+            6.7,
+            13.0
+          ],
+          "baseline_visit_rate_pct": 12.3
+        },
+        {
+          "code": "Segment C",
+          "rule": "buys women's, 12-month spend \u2264$200, last purchase \u22644 months ago",
+          "share_of_customers_pct": 10.4,
+          "recommended_campaign": "Men's e-mail",
+          "visit_lift_pp": {
+            "Men's e-mail": 8.4,
+            "Women's e-mail": 8.2
+          },
+          "best_lift_ci_pp": [
+            5.9,
+            10.8
+          ],
+          "baseline_visit_rate_pct": 10.4
+        },
+        {
+          "code": "Segment D",
+          "rule": "buys women's, 12-month spend \u2264$200, last purchase \u22655 months ago",
+          "share_of_customers_pct": 18.6,
+          "recommended_campaign": "Women's e-mail",
+          "visit_lift_pp": {
+            "Men's e-mail": 6.7,
+            "Women's e-mail": 8.1
+          },
+          "best_lift_ci_pp": [
+            6.4,
+            9.7
+          ],
+          "baseline_visit_rate_pct": 7.3
+        },
+        {
+          "code": "Segment E",
+          "rule": "no women's purchases, 12-month spend \u2264$244, last purchase \u22644 months ago",
+          "share_of_customers_pct": 11.6,
+          "recommended_campaign": "Men's e-mail",
+          "visit_lift_pp": {
+            "Men's e-mail": 7.2,
+            "Women's e-mail": 1.1
+          },
+          "best_lift_ci_pp": [
+            4.8,
+            9.6
+          ],
+          "baseline_visit_rate_pct": 11.6
+        },
+        {
+          "code": "Segment F",
+          "rule": "buys women's, no men's purchases, 12-month spend >$200",
+          "share_of_customers_pct": 15.7,
+          "recommended_campaign": "Men's e-mail",
+          "visit_lift_pp": {
+            "Men's e-mail": 7.1,
+            "Women's e-mail": 6.1
+          },
+          "best_lift_ci_pp": [
+            5.1,
+            9.1
+          ],
+          "baseline_visit_rate_pct": 11.6
+        },
+        {
+          "code": "Segment G",
+          "rule": "no women's purchases, 12-month spend >$244, last purchase \u22655 months ago",
+          "share_of_customers_pct": 5.9,
+          "recommended_campaign": "Men's e-mail",
+          "visit_lift_pp": {
+            "Men's e-mail": 6.4,
+            "Women's e-mail": 2.0
+          },
+          "best_lift_ci_pp": [
+            3.3,
+            9.6
+          ],
+          "baseline_visit_rate_pct": 10.3
+        },
+        {
+          "code": "Segment H",
+          "rule": "no women's purchases, 12-month spend \u2264$244, last purchase \u22655 months ago",
+          "share_of_customers_pct": 20.5,
+          "recommended_campaign": "Men's e-mail",
+          "visit_lift_pp": {
+            "Men's e-mail": 5.6,
+            "Women's e-mail": 0.9
+          },
+          "best_lift_ci_pp": [
+            4.0,
+            7.1
+          ],
+          "baseline_visit_rate_pct": 7.9
+        }
+      ],
+      "targeting_under_budget": [
+        {
+          "budget_pct_of_customers": 10,
+          "growthpilot_incremental_visits_per_1000_customers": 15.2,
+          "random_targeting": 8.0,
+          "response_model_targeting": 8.9,
+          "growthpilot_visits_per_1000_emails": 152,
+          "random_visits_per_1000_emails": 80,
+          "efficiency_multiple_vs_random": 1.89,
+          "gain_vs_random_pct": 89.0,
+          "gain_vs_random_ci_pct": [
+            23.9,
+            157.7
+          ],
+          "gain_vs_random_significant": true,
+          "gain_vs_response_pct": 69.7,
+          "gain_vs_response_ci_pct": [
+            23.9,
+            112.8
+          ],
+          "gain_vs_response_significant": true
+        },
+        {
+          "budget_pct_of_customers": 25,
+          "growthpilot_incremental_visits_per_1000_customers": 21.6,
+          "random_targeting": 17.3,
+          "response_model_targeting": 19.6,
+          "growthpilot_visits_per_1000_emails": 87,
+          "random_visits_per_1000_emails": 69,
+          "efficiency_multiple_vs_random": 1.25,
+          "gain_vs_random_pct": 24.9,
+          "gain_vs_random_ci_pct": [
+            -18.9,
+            69.5
+          ],
+          "gain_vs_random_significant": false,
+          "gain_vs_response_pct": 10.6,
+          "gain_vs_response_ci_pct": [
+            -22.8,
+            43.5
+          ],
+          "gain_vs_response_significant": false
+        },
+        {
+          "budget_pct_of_customers": 50,
+          "growthpilot_incremental_visits_per_1000_customers": 47.5,
+          "random_targeting": 37.6,
+          "response_model_targeting": 33.9,
+          "growthpilot_visits_per_1000_emails": 95,
+          "random_visits_per_1000_emails": 75,
+          "efficiency_multiple_vs_random": 1.26,
+          "gain_vs_random_pct": 26.1,
+          "gain_vs_random_ci_pct": [
+            2.4,
+            50.4
+          ],
+          "gain_vs_random_significant": true,
+          "gain_vs_response_pct": 39.9,
+          "gain_vs_response_ci_pct": [
+            16.7,
+            63.1
+          ],
+          "gain_vs_response_significant": true
+        }
+      ],
+      "targeting_all_budgets": {
+        "description": "average over contact budgets from 0% to 100%",
+        "gain_vs_random_pct": 12.6,
+        "gain_vs_response_pct": 16.8,
+        "gain_vs_cate_pct": 5.7,
+        "gain_vs_random_significant": false,
+        "gain_vs_response_significant": true,
+        "gain_vs_cate_significant": false
+      },
+      "personalisation_when_emailing_everyone": {
+        "visit": {
+          "growthpilot_vs_best_single_campaign_per_1000": 5.9,
+          "ci_per_1000": [
+            0.7,
+            10.8
+          ],
+          "significant": true
+        },
+        "conversion": {
+          "growthpilot_vs_best_single_campaign_per_1000": 0.8,
+          "ci_per_1000": [
+            -0.36,
+            2.08
+          ],
+          "significant": false
+        },
+        "spend": {
+          "growthpilot_vs_best_single_campaign_per_1000": 21.3,
+          "ci_per_1000": [
+            -169.5,
+            193.0
+          ],
+          "significant": false
+        }
+      },
+      "unit_economics": {
+        "gross_margin_pct": 35,
+        "revenue_per_visit_usd": 6.94,
+        "value_per_visit_usd": 2.43,
+        "cost_per_email_usd": 0.1,
+        "break_even_visit_lift_pp": 4.1,
+        "segments_worth_emailing": [
+          "Segment A",
+          "Segment B",
+          "Segment C",
+          "Segment D",
+          "Segment E",
+          "Segment F",
+          "Segment G",
+          "Segment H"
+        ],
+        "profit_optimal_email_share_pct": 100.0,
+        "profit_per_1000_customers_usd": {
+          "growthpilot_plan": 100,
+          "growthpilot_plan_ci": [
+            71,
+            129
+          ],
+          "best_single_campaign_to_all": 86,
+          "growthpilot_gain": 14,
+          "growthpilot_gain_ci": [
+            1,
+            27
+          ],
+          "growthpilot_gain_significant": true
+        }
+      },
+      "always_on_learning": {
+        "method": "Thompson sampling evaluated by unbiased replay on the real experiment log",
+        "net_visits_per_1000_decisions": {
+          "Uniform random (A/B/n)": 120.5,
+          "Thompson sampling": 140.8,
+          "Contextual Thompson sampling": 139.5,
+          "Hindsight: Men's e-mail to all": 142.9,
+          "Hindsight: best campaign per profile": 144.3
+        },
+        "share_of_ab_test_opportunity_cost_recovered_pct": 91
+      },
+      "monitoring": {
+        "max_feature_drift_psi": 0.001,
+        "drift_status": "stable",
+        "model_promoted": true,
+        "governance_note": "Challenger Qini 0.0410 vs champion 0.0410 (bar 0.0402)."
+      }
+    },
+    "brief": {
+      "headline": "Men's e-mail lifts site visits by 7.66pp (+72.1%); GrowthPilot's top-10% targeting earns 152 visits per 1,000 e-mails vs 80 for random sends.",
+      "summary": "The randomised test on 64,000 customers is clean (SRM p = 0.9) and both campaigns work: the men's e-mail adds 7.66pp visits and 0.68pp conversions, the women's e-mail adds 4.52pp visits. The women's e-mail only works for some customers: 7.4pp visit lift for women's-line buyers but 1.11pp for men's-only buyers. Under current unit economics (break-even lift 4.1pp), the profit-optimal plan e-mails 100.0% of customers with the campaign each segment responds to best. Always-on Thompson sampling recovered 91% of the opportunity cost of a classic A/B/n test on the same log.",
+      "key_metrics": [
+        {
+          "label": "Men's e-mail: visit lift",
+          "value": "+7.66pp (+72.1%)",
+          "context": "95% CI 7.0pp to 8.32pp; significant after Holm correction."
+        },
+        {
+          "label": "Men's e-mail: revenue per customer",
+          "value": "+$0.77 (+117.9%)",
+          "context": "95% CI 0.49 to 1.05 USD over the two-week window."
+        },
+        {
+          "label": "Women's e-mail: visit lift",
+          "value": "+4.52pp (+42.6%)",
+          "context": "95% CI 3.89pp to 5.16pp; effect concentrated in women's buyers."
+        },
+        {
+          "label": "Targeting efficiency at a 10% budget",
+          "value": "152 visits per 1,000 e-mails",
+          "context": "vs 80 for random targeting (gain 89.0%, significant)."
+        },
+        {
+          "label": "Profit per 1,000 customers",
+          "value": "$100 vs $86",
+          "context": "GrowthPilot plan vs the best single campaign to everyone: +$14 (95% CI $1 to $27)."
+        },
+        {
+          "label": "Experimentation cost recovered by the bandit",
+          "value": "91%",
+          "context": "Replay on the real experiment log, versus a uniform A/B/n split."
+        }
+      ],
+      "recommendations": [
+        {
+          "title": "Route each segment to the campaign that moves it",
+          "action": "Send the women's e-mail to Segment D and the men's e-mail to every other segment worth e-mailing.",
+          "rationale": "Segment-level uplift estimates are cross-fitted and honest; the women's e-mail barely moves men's-only buyers.",
+          "expected_impact": "5.9 extra visits per 1,000 customers vs the best single campaign (95% CI 0.7 to 10.8).",
+          "confidence": "high"
+        },
+        {
+          "title": "If capacity is capped, spend it on the top segments first",
+          "action": "For a 10% send, contact segments in rank order starting with Segment A (buys both lines, 12-month spend >$200).",
+          "rationale": "Segment A shows the largest honest lift (12.7pp).",
+          "expected_impact": "15.2 incremental visits per 1,000 customers vs 8.0 random and 8.9 with a response model.",
+          "confidence": "high"
+        },
+        {
+          "title": "Make testing always-on",
+          "action": "Ship every campaign with three subject-line variants and let Thompson sampling allocate traffic instead of a fixed A/B split.",
+          "rationale": "On the replayed log it recovered 91% of the visits a uniform test leaves on the table.",
+          "expected_impact": "Fewer wasted sends while tests run; winners found automatically.",
+          "confidence": "medium"
+        }
+      ],
+      "risks": [
+        "Revenue and conversion gains from personalisation are smaller and noisier than visit gains; treat them as directional until a dedicated holdout confirms them.",
+        "The experiment is a single two-week send; effects can decay with novelty and seasonality, so re-validate before scaling.",
+        "Feature drift is stable (max PSI 0.001); retrain if new customers look different."
+      ],
+      "next_experiments": [
+        {
+          "hypothesis": "Segment routing beats the best single campaign on revenue, not just visits.",
+          "design": "Randomise customers 50/50 between GrowthPilot routing and the best single campaign; run two sends; analyse with CUPED on 12-month spend.",
+          "success_metric": "Incremental revenue per 1,000 customers (primary), visits (secondary)."
+        },
+        {
+          "hypothesis": "Low-lift segments can be e-mailed less often without losing visits.",
+          "design": "In segments near the 4.1pp break-even, randomise weekly vs fortnightly sends for four weeks.",
+          "success_metric": "Net visits per 1,000 e-mails, unsubscribe rate as guardrail."
+        }
+      ]
+    },
+    "grounding": {
+      "checked_numbers": 65,
+      "ungrounded": [],
+      "repaired": false,
+      "passed": true
+    },
+    "campaigns": [
+      {
+        "segment_code": "Segment A",
+        "rule": "buys both lines, 12-month spend >$200",
+        "campaign": "mens_email",
+        "campaign_label": "Men's e-mail",
+        "source": "offline-template",
+        "persona": "High-value steady cross-category shoppers",
+        "strategy": "Outfit pairing across both lines, led by the men's edit.",
+        "variants": [
+          {
+            "subject": "New men's pieces that pair with what you own",
+            "preheader": "Easy combinations from this season's arrivals.",
+            "angle": "benefit"
+          },
+          {
+            "subject": "Something new just landed in men's",
+            "preheader": "Take a first look before everyone else does.",
+            "angle": "curiosity"
+          },
+          {
+            "subject": "Picked for you: this season in men's",
+            "preheader": "A short edit based on the styles you shop most.",
+            "angle": "relevance"
+          }
+        ],
+        "body": "Your favourite styles have some new company. Our men's collection has just been refreshed with new fits, fabrics and colours for the season ahead. Many of the new pieces are designed to work across both lines, so building a complete look is simple. Everything in this edit was chosen to be easy to wear and easy to style, from weekday staples to weekend layers. Take a few minutes to browse the arrivals and save the pieces you love. We think you will find something that feels made for you.",
+        "cta": "Shop new men's",
+        "footer": "You're receiving this because you shopped with us in the last 12 months. {{unsubscribe_link}} \u00b7 {{preferences_link}} \u00b7 {{postal_address}}",
+        "lint_issues": []
+      },
+      {
+        "segment_code": "Segment B",
+        "rule": "no women's purchases, 12-month spend >$244, last purchase \u22644 months ago",
+        "campaign": "mens_email",
+        "campaign_label": "Men's e-mail",
+        "source": "offline-template",
+        "persona": "High-value recent men's-line shoppers",
+        "strategy": "Curated men's arrivals for an engaged customer.",
+        "variants": [
+          {
+            "subject": "The new men's edit is here",
+            "preheader": "Considered pieces in the fits you come back for.",
+            "angle": "benefit"
+          },
+          {
+            "subject": "Something new just landed in men's",
+            "preheader": "Take a first look before everyone else does.",
+            "angle": "curiosity"
+          },
+          {
+            "subject": "Picked for you: this season in men's",
+            "preheader": "A short edit based on the styles you shop most.",
+            "angle": "relevance"
+          }
+        ],
+        "body": "Thanks for shopping with us recently. Our men's collection has just been refreshed with new fits, fabrics and colours for the season ahead. Everything in this edit was chosen to be easy to wear and easy to style, from weekday staples to weekend layers. Take a few minutes to browse the arrivals and save the pieces you love. We think you will find something that feels made for you.",
+        "cta": "Shop new men's",
+        "footer": "You're receiving this because you shopped with us in the last 12 months. {{unsubscribe_link}} \u00b7 {{preferences_link}} \u00b7 {{postal_address}}",
+        "lint_issues": []
+      },
+      {
+        "segment_code": "Segment C",
+        "rule": "buys women's, 12-month spend \u2264$200, last purchase \u22644 months ago",
+        "campaign": "mens_email",
+        "campaign_label": "Men's e-mail",
+        "source": "offline-template",
+        "persona": "Recent women's-line shoppers",
+        "strategy": "Gifting: they shop the other line, so lead with men's pieces to give.",
+        "variants": [
+          {
+            "subject": "Gift ideas from the new men's edit",
+            "preheader": "Thoughtful picks for someone on your list.",
+            "angle": "benefit"
+          },
+          {
+            "subject": "Shopping for someone else? Start here",
+            "preheader": "A short men's edit that makes choosing easy.",
+            "angle": "curiosity"
+          },
+          {
+            "subject": "New in men's, picked to give",
+            "preheader": "Easy-to-love pieces for the people you shop for.",
+            "angle": "relevance"
+          }
+        ],
+        "body": "Thanks for shopping with us recently. This time we put together something a little different: a short edit of new men's arrivals that make easy, thoughtful gifts. Every piece was chosen to be simple to choose and easy to love, from soft knits to everyday layers that work with almost any wardrobe. Browse the edit, save a few favourites, and find something for the people on your list. We think it will make choosing the right piece feel easy.",
+        "cta": "Shop men's gifts",
+        "footer": "You're receiving this because you shopped with us in the last 12 months. {{unsubscribe_link}} \u00b7 {{preferences_link}} \u00b7 {{postal_address}}",
+        "lint_issues": []
+      },
+      {
+        "segment_code": "Segment D",
+        "rule": "buys women's, 12-month spend \u2264$200, last purchase \u22655 months ago",
+        "campaign": "womens_email",
+        "campaign_label": "Women's e-mail",
+        "source": "offline-template",
+        "persona": "Lapsing women's-line shoppers",
+        "strategy": "What's new in women's since their last visit.",
+        "variants": [
+          {
+            "subject": "A lot has changed in women's since you last looked",
+            "preheader": "Fresh fits and fabrics, picked for the season.",
+            "angle": "benefit"
+          },
+          {
+            "subject": "Something new just landed in women's",
+            "preheader": "Take a first look before everyone else does.",
+            "angle": "curiosity"
+          },
+          {
+            "subject": "Picked for you: this season in women's",
+            "preheader": "A short edit based on the styles you shop most.",
+            "angle": "relevance"
+          }
+        ],
+        "body": "It's been a little while, so we wanted to show you what's new. Our women's collection has just been refreshed with new fits, fabrics and colours for the season ahead. Everything in this edit was chosen to be easy to wear and easy to style, from weekday staples to weekend layers. Take a few minutes to browse the arrivals and save the pieces you love. We think you will find something that feels made for you.",
+        "cta": "Shop new women's",
+        "footer": "You're receiving this because you shopped with us in the last 12 months. {{unsubscribe_link}} \u00b7 {{preferences_link}} \u00b7 {{postal_address}}",
+        "lint_issues": []
+      },
+      {
+        "segment_code": "Segment E",
+        "rule": "no women's purchases, 12-month spend \u2264$244, last purchase \u22644 months ago",
+        "campaign": "mens_email",
+        "campaign_label": "Men's e-mail",
+        "source": "offline-template",
+        "persona": "Recent men's-line shoppers",
+        "strategy": "Curated men's arrivals for an engaged customer.",
+        "variants": [
+          {
+            "subject": "The new men's edit is here",
+            "preheader": "Considered pieces in the fits you come back for.",
+            "angle": "benefit"
+          },
+          {
+            "subject": "Something new just landed in men's",
+            "preheader": "Take a first look before everyone else does.",
+            "angle": "curiosity"
+          },
+          {
+            "subject": "Picked for you: this season in men's",
+            "preheader": "A short edit based on the styles you shop most.",
+            "angle": "relevance"
+          }
+        ],
+        "body": "Thanks for shopping with us recently. Our men's collection has just been refreshed with new fits, fabrics and colours for the season ahead. Everything in this edit was chosen to be easy to wear and easy to style, from weekday staples to weekend layers. Take a few minutes to browse the arrivals and save the pieces you love. We think you will find something that feels made for you.",
+        "cta": "Shop new men's",
+        "footer": "You're receiving this because you shopped with us in the last 12 months. {{unsubscribe_link}} \u00b7 {{preferences_link}} \u00b7 {{postal_address}}",
+        "lint_issues": []
+      },
+      {
+        "segment_code": "Segment F",
+        "rule": "buys women's, no men's purchases, 12-month spend >$200",
+        "campaign": "mens_email",
+        "campaign_label": "Men's e-mail",
+        "source": "offline-template",
+        "persona": "High-value steady women's-line shoppers",
+        "strategy": "Gifting: they shop the other line, so lead with men's pieces to give.",
+        "variants": [
+          {
+            "subject": "Gift ideas from the new men's edit",
+            "preheader": "Thoughtful picks for someone on your list.",
+            "angle": "benefit"
+          },
+          {
+            "subject": "Shopping for someone else? Start here",
+            "preheader": "A short men's edit that makes choosing easy.",
+            "angle": "curiosity"
+          },
+          {
+            "subject": "New in men's, picked to give",
+            "preheader": "Easy-to-love pieces for the people you shop for.",
+            "angle": "relevance"
+          }
+        ],
+        "body": "Your favourite styles have some new company. This time we put together something a little different: a short edit of new men's arrivals that make easy, thoughtful gifts. Every piece was chosen to be simple to choose and easy to love, from soft knits to everyday layers that work with almost any wardrobe. Browse the edit, save a few favourites, and find something for the people on your list. We think it will make choosing the right piece feel easy.",
+        "cta": "Shop men's gifts",
+        "footer": "You're receiving this because you shopped with us in the last 12 months. {{unsubscribe_link}} \u00b7 {{preferences_link}} \u00b7 {{postal_address}}",
+        "lint_issues": []
+      },
+      {
+        "segment_code": "Segment G",
+        "rule": "no women's purchases, 12-month spend >$244, last purchase \u22655 months ago",
+        "campaign": "mens_email",
+        "campaign_label": "Men's e-mail",
+        "source": "offline-template",
+        "persona": "High-value lapsing men's-line shoppers",
+        "strategy": "What's new in men's since their last visit.",
+        "variants": [
+          {
+            "subject": "A lot has changed in men's since you last looked",
+            "preheader": "Fresh fits and fabrics, picked for the season.",
+            "angle": "benefit"
+          },
+          {
+            "subject": "Something new just landed in men's",
+            "preheader": "Take a first look before everyone else does.",
+            "angle": "curiosity"
+          },
+          {
+            "subject": "Picked for you: this season in men's",
+            "preheader": "A short edit based on the styles you shop most.",
+            "angle": "relevance"
+          }
+        ],
+        "body": "It's been a little while, so we wanted to show you what's new. Our men's collection has just been refreshed with new fits, fabrics and colours for the season ahead. Everything in this edit was chosen to be easy to wear and easy to style, from weekday staples to weekend layers. Take a few minutes to browse the arrivals and save the pieces you love. We think you will find something that feels made for you.",
+        "cta": "Shop new men's",
+        "footer": "You're receiving this because you shopped with us in the last 12 months. {{unsubscribe_link}} \u00b7 {{preferences_link}} \u00b7 {{postal_address}}",
+        "lint_issues": []
+      },
+      {
+        "segment_code": "Segment H",
+        "rule": "no women's purchases, 12-month spend \u2264$244, last purchase \u22655 months ago",
+        "campaign": "mens_email",
+        "campaign_label": "Men's e-mail",
+        "source": "offline-template",
+        "persona": "Lapsing men's-line shoppers",
+        "strategy": "What's new in men's since their last visit.",
+        "variants": [
+          {
+            "subject": "A lot has changed in men's since you last looked",
+            "preheader": "Fresh fits and fabrics, picked for the season.",
+            "angle": "benefit"
+          },
+          {
+            "subject": "Something new just landed in men's",
+            "preheader": "Take a first look before everyone else does.",
+            "angle": "curiosity"
+          },
+          {
+            "subject": "Picked for you: this season in men's",
+            "preheader": "A short edit based on the styles you shop most.",
+            "angle": "relevance"
+          }
+        ],
+        "body": "It's been a little while, so we wanted to show you what's new. Our men's collection has just been refreshed with new fits, fabrics and colours for the season ahead. Everything in this edit was chosen to be easy to wear and easy to style, from weekday staples to weekend layers. Take a few minutes to browse the arrivals and save the pieces you love. We think you will find something that feels made for you.",
+        "cta": "Shop new men's",
+        "footer": "You're receiving this because you shopped with us in the last 12 months. {{unsubscribe_link}} \u00b7 {{preferences_link}} \u00b7 {{postal_address}}",
+        "lint_issues": []
+      }
+    ],
+    "notes": [
+      "Offline mode: set ANTHROPIC_API_KEY (or run `ant auth login`) to use Claude."
+    ]
+  }
+}

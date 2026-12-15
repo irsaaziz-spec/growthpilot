@@ -1,0 +1,24 @@
+# `docker compose up`: run the autopilot once, then serve its promoted model.
+services:
+  pipeline:
+    build: .
+    command: ["growthpilot", "run"]
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      - ./reports:/app/reports
+      - ./docs/images:/app/docs/images
+      - ./dashboard/public/data:/app/dashboard/public/data
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
