@@ -420,8 +420,8 @@
   "meta": {
     "project": "GrowthPilot",
     "version": "1.0.0",
-    "run_id": "20261215-114523",
-    "generated_at": "2026-12-15T11:46:03+00:00",
+    "run_id": "20261215-123507",
+    "generated_at": "2026-12-15T12:35:50+00:00",
     "dataset": {
       "name": "MineThatData E-Mail Analytics Challenge (Hillstrom, 2008)",
       "customers": 64000,
@@ -472,7 +472,7 @@
         "womens_email": 0.10105003523608173
       },
       "policy_auc_visits_per_1000": 40.94119147365371,
-      "seconds": 1.02,
+      "seconds": 0.92,
       "champion": false
     },
     {
@@ -493,7 +493,7 @@
         "womens_email": 0.08637880236483189
       },
       "policy_auc_visits_per_1000": 38.392184123213816,
-      "seconds": 1.57,
+      "seconds": 1.34,
       "champion": false
     },
     {
@@ -514,7 +514,7 @@
         "womens_email": 0.07772732015833846
       },
       "policy_auc_visits_per_1000": 41.60716318436268,
-      "seconds": 2.07,
+      "seconds": 2.15,
       "champion": true
     },
     {
@@ -535,7 +535,7 @@
         "womens_email": 0.07765546919883365
       },
       "policy_auc_visits_per_1000": 42.34143072946865,
-      "seconds": 5.73,
+      "seconds": 6.19,
       "champion": false
     }
   ],
@@ -4250,28 +4250,480 @@
     "status": "stable"
   },
   "governance": {
-    "run_id": "20261215-114523",
-    "decided_at": "2026-12-15T11:46:03+00:00",
+    "run_id": "20261215-123507",
+    "decided_at": "2026-12-15T12:35:50+00:00",
     "promoted": true,
     "reason": "Challenger Qini 0.0410 vs champion 0.0410 (bar 0.0402).",
     "metrics": {
       "test_qini_mean": 0.041023685801473975,
       "policy_auc_visits_per_1000": 41.60716318436268
     },
-    "previous_champion": "20261215-114347"
+    "previous_champion": "20261215-114523"
   },
   "timings_seconds": {
-    "Ingest + data contract": 0.11,
+    "Ingest + data contract": 0.09,
     "Experiment readout + heterogeneity scan": 0.05,
-    "Uplift model selection": 11.26,
-    "Outcome models for unbiased evaluation": 1.85,
-    "Honest causal segmentation": 2.85,
-    "Policy evaluation (doubly robust)": 2.83,
+    "Uplift model selection": 11.3,
+    "Outcome models for unbiased evaluation": 1.99,
+    "Honest causal segmentation": 3.32,
+    "Policy evaluation (doubly robust)": 3.15,
     "Unit economics": 0.01,
-    "Always-on learning (bandit replay)": 21.26,
+    "Always-on learning (bandit replay)": 23.11,
     "Monitoring + governance": 0.02,
     "Persist model + scored customers": 0.02,
     "AI layer: growth brief + campaigns": 0.0
+  },
+  "robustness": {
+    "n_splits": 20,
+    "protocol": "For each seed: stratified 70/30 train/test split; champion learner chosen by validation Qini on a 25% hold-out of train; honest policy tree on train; doubly-robust evaluation on test; normal 95% CIs on paired differences.",
+    "champion_counts": {
+      "S-Learner": 6,
+      "X-Learner": 14
+    },
+    "rows": [
+      {
+        "key": "0.10_random",
+        "label": "10% send vs random targeting",
+        "median": 6.469582567787963,
+        "p10": 1.2597902453113239,
+        "p90": 8.942957995847454,
+        "median_relative": 0.9991622082138785,
+        "splits_better": 18,
+        "splits_significantly_better": 11,
+        "splits_significantly_worse": 0,
+        "published": 7.150433065531458,
+        "values": [
+          7.593672249848346,
+          4.516269382795959,
+          4.937422896605935,
+          7.851561381940239,
+          -0.7073698907549103,
+          9.256346445200855,
+          6.587439375780667,
+          4.036143743742526,
+          6.351725759795259,
+          7.865890240718697,
+          7.303672777604052,
+          8.908137057030409,
+          7.382894269615223,
+          5.49333538359963,
+          7.196489193117374,
+          -0.7545492935120631,
+          1.4783635937631274,
+          5.391754181780306,
+          9.386194193836463,
+          5.601957593061186
+        ]
+      },
+      {
+        "key": "0.25_random",
+        "label": "25% send vs random targeting",
+        "median": 6.219440031879948,
+        "p10": -0.5621096945514458,
+        "p90": 9.443470962575423,
+        "median_relative": 0.34228725045566777,
+        "splits_better": 17,
+        "splits_significantly_better": 4,
+        "splits_significantly_worse": 1,
+        "published": 4.313406735663476,
+        "values": [
+          6.849104957358836,
+          5.3754095813136065,
+          -3.082358322557404,
+          10.189247839056623,
+          -8.017665007899199,
+          9.64406357590415,
+          7.5054482285200175,
+          6.431751531240213,
+          7.841293294549026,
+          2.3942183781645388,
+          9.421182894427787,
+          6.196540259177702,
+          6.452595608025463,
+          6.277770058189919,
+          4.632366802144723,
+          1.4709363729833513,
+          -0.2820820692174508,
+          6.242339804582194,
+          5.485295369388966,
+          0.5962584001929669
+        ]
+      },
+      {
+        "key": "0.50_random",
+        "label": "50% send vs random targeting",
+        "median": 3.44247878952985,
+        "p10": -3.6652632463510946,
+        "p90": 7.379537736083692,
+        "median_relative": 0.09888821649906161,
+        "splits_better": 16,
+        "splits_significantly_better": 1,
+        "splits_significantly_worse": 1,
+        "published": 9.831548672577368,
+        "values": [
+          0.050421697436420346,
+          5.100776945480977,
+          -5.597392965534134,
+          4.762123171796248,
+          -11.898590466105164,
+          3.227838169704771,
+          6.387544587678237,
+          7.746651787325597,
+          6.787211808388012,
+          4.27706174538392,
+          10.607893998694454,
+          0.6882507691827796,
+          2.9312745092718355,
+          4.598650024544535,
+          -3.450582166441868,
+          7.3387472859457015,
+          0.08655781191930013,
+          3.657119409354929,
+          2.6808932670503647,
+          -1.0151026901533913
+        ]
+      },
+      {
+        "key": "all_random",
+        "label": "All budgets vs random targeting",
+        "median": 3.1150585865023173,
+        "p10": -0.58607126572632,
+        "p90": 5.768105245288048,
+        "median_relative": 0.08526011829411154,
+        "splits_better": 17,
+        "splits_significantly_better": 2,
+        "splits_significantly_worse": 1,
+        "published": 4.916398715654244,
+        "values": [
+          2.5160695629138004,
+          4.680458433913542,
+          -2.409968923653628,
+          2.4114218229852886,
+          -7.257348811713038,
+          3.5458800726738406,
+          5.7329642731853,
+          6.084373994212774,
+          5.170354721832161,
+          3.365632072487478,
+          7.568116830348261,
+          2.4350323828627727,
+          4.961864451522697,
+          4.379218545862951,
+          -0.38341597040106384,
+          1.7145054148845718,
+          0.7203783255223478,
+          2.909870908486158,
+          3.3202462645184765,
+          1.808341265134306
+        ]
+      },
+      {
+        "key": "0.10_response",
+        "label": "10% send vs a response model",
+        "median": 2.3147555688703125,
+        "p10": -2.611613020345789,
+        "p90": 3.958220459713562,
+        "median_relative": 0.22516540063625143,
+        "splits_better": 17,
+        "splits_significantly_better": 2,
+        "splits_significantly_worse": 0,
+        "published": 6.2371004124330645,
+        "values": [
+          2.857148311442941,
+          1.0646303653758415,
+          3.0142856525096127,
+          2.916368482378423,
+          -2.4667610191049545,
+          2.265500654240466,
+          3.6830724530311114,
+          -4.622443885943786,
+          1.1855722824151158,
+          2.0088569887321714,
+          3.1570816081432267,
+          7.0113537630431315,
+          0.30443718880519377,
+          3.03312860151123,
+          0.959081776449767,
+          -3.9152810315132984,
+          1.8568129443798156,
+          2.3640104835001594,
+          4.747803725537084,
+          3.8704889857331697
+        ]
+      },
+      {
+        "key": "0.25_response",
+        "label": "25% send vs a response model",
+        "median": -0.18584247110089885,
+        "p10": -4.732584067672811,
+        "p90": 4.318989004188043,
+        "median_relative": -0.007838885263064909,
+        "splits_better": 9,
+        "splits_significantly_better": 1,
+        "splits_significantly_worse": 0,
+        "published": 2.078719886327425,
+        "values": [
+          -0.7706131470581111,
+          -0.27278801986942464,
+          -2.462359158606064,
+          1.101507875529338,
+          -6.622909907436211,
+          -0.47616066364889853,
+          7.636643088193711,
+          -4.714431973126674,
+          0.5529876411359524,
+          -4.895952918588041,
+          2.681293931603208,
+          5.1395950277688565,
+          -0.09889692233237307,
+          2.6253290875127098,
+          -1.2112634363170451,
+          -2.99259489983799,
+          -0.39072747073711855,
+          2.8994991374334145,
+          3.463908206748598,
+          4.227810557123506
+        ]
+      },
+      {
+        "key": "0.50_response",
+        "label": "50% send vs a response model",
+        "median": 0.313784841554655,
+        "p10": -5.62412507897655,
+        "p90": 4.729953202427467,
+        "median_relative": 0.008595265094981104,
+        "splits_better": 11,
+        "splits_significantly_better": 0,
+        "splits_significantly_worse": 1,
+        "published": 13.536265602098277,
+        "values": [
+          -6.122736344806032,
+          3.216230315994553,
+          0.34293532753788286,
+          -2.346065130195912,
+          -8.965875523634129,
+          -1.5256433469143273,
+          3.6063530230097602,
+          -2.2153226184767227,
+          -0.4345153200900428,
+          -5.568723827217719,
+          4.500716992103442,
+          0.6590425935653548,
+          1.6275454534686207,
+          1.5002152165451779,
+          -0.8899713057966966,
+          7.589631161197097,
+          -0.11992721756344243,
+          1.6660578452756711,
+          0.2846343555714272,
+          6.7930790953436615
+        ]
+      },
+      {
+        "key": "all_response",
+        "label": "All budgets vs a response model",
+        "median": 1.323124896755806,
+        "p10": -1.7404450567968723,
+        "p90": 3.160562040176254,
+        "median_relative": 0.03288235075261463,
+        "splits_better": 15,
+        "splits_significantly_better": 2,
+        "splits_significantly_worse": 1,
+        "published": 6.335096270413305,
+        "values": [
+          -1.6749648726948332,
+          2.09122653164213,
+          0.2503869134012209,
+          0.372811843072263,
+          -5.56101460288429,
+          -0.18920490134407505,
+          5.100767794699508,
+          1.1185170427132307,
+          1.732427725465592,
+          -2.3297667137152263,
+          2.944983623007,
+          2.371347870186184,
+          2.640250688428547,
+          1.5277327507983811,
+          -0.9508076016105376,
+          1.5642842606604512,
+          0.18367203377360714,
+          0.36308872541361986,
+          2.80346823724062,
+          6.504040673833569
+        ]
+      },
+      {
+        "key": "0.10_cate",
+        "label": "10% send vs per-customer uplift ranking",
+        "median": 2.01634901355506,
+        "p10": -0.09293556698775568,
+        "p90": 3.2359865115013853,
+        "median_relative": 0.19714463234905147,
+        "splits_better": 18,
+        "splits_significantly_better": 2,
+        "splits_significantly_worse": 0,
+        "published": 5.690779630910688,
+        "values": [
+          0.15887441224955912,
+          0.6869396174984844,
+          3.132442095445781,
+          4.167886256001811,
+          1.4932251842008668,
+          1.9257819912105205,
+          2.7767663310047226,
+          -1.1174229556689732,
+          2.9817024437144823,
+          8.225235142532096,
+          2.9092120398272567,
+          3.071169473502179,
+          2.6334839819025477,
+          2.016747016319654,
+          0.0009465748643340059,
+          -0.9378748436565641,
+          2.2953121661220104,
+          0.47570258348659233,
+          2.0159510107904666,
+          0.9327418728583844
+        ]
+      },
+      {
+        "key": "0.25_cate",
+        "label": "25% send vs per-customer uplift ranking",
+        "median": 0.15060520075974054,
+        "p10": -1.0211983277868342,
+        "p90": 2.189329968358192,
+        "median_relative": 0.007141549145665612,
+        "splits_better": 11,
+        "splits_significantly_better": 0,
+        "splits_significantly_worse": 0,
+        "published": 2.501708942167626,
+        "values": [
+          -1.0042442890062728,
+          -0.1709752094500766,
+          0.46496227963415304,
+          2.224343840470398,
+          -5.802420941809017,
+          0.9490867757858361,
+          2.5951744543664677,
+          -0.06237297252205546,
+          -0.09167686280602994,
+          1.5016362899571822,
+          -1.1737846768118876,
+          2.185439538123503,
+          0.03211191062440624,
+          -0.4594796949221431,
+          0.2690984908950748,
+          -0.11158469279110922,
+          -0.7789865708074359,
+          0.5584762433407081,
+          1.3392576521380757,
+          0.3231909188179111
+        ]
+      },
+      {
+        "key": "0.50_cate",
+        "label": "50% send vs per-customer uplift ranking",
+        "median": -0.5868380439714231,
+        "p10": -5.124036183576566,
+        "p90": 2.141453625206433,
+        "median_relative": -0.013584343757595933,
+        "splits_better": 8,
+        "splits_significantly_better": 0,
+        "splits_significantly_worse": 2,
+        "published": 6.377256679096902,
+        "values": [
+          -3.783097384230784,
+          1.5765482678305436,
+          -1.9562926232200528,
+          -3.4807777073595183,
+          -8.787753555669264,
+          -3.822308173836475,
+          -0.6191818955136368,
+          -0.4291260493180578,
+          2.3666813425626376,
+          -6.2160105196154,
+          0.040763758017633524,
+          -5.002705701794473,
+          2.0374211754239684,
+          -0.5544941924292094,
+          3.520202561748159,
+          1.2536830000497605,
+          2.1164283232779657,
+          -1.4427158246206564,
+          -1.1384312908264276,
+          0.7508356296337169
+        ]
+      },
+      {
+        "key": "all_cate",
+        "label": "All budgets vs per-customer uplift ranking",
+        "median": 0.05494357624880517,
+        "p10": -1.77716844009658,
+        "p90": 1.766965787687945,
+        "median_relative": 0.0013274980649283232,
+        "splits_better": 10,
+        "splits_significantly_better": 0,
+        "splits_significantly_worse": 1,
+        "published": 2.3725720236304286,
+        "values": [
+          -1.5545157699607042,
+          2.2538077154633296,
+          -0.3534609482615289,
+          -0.5780780734433246,
+          -3.437961270724105,
+          -1.8497972249752912,
+          1.4952520640910965,
+          0.31499571766565393,
+          1.7276138658391127,
+          -0.015204836081602764,
+          -1.2388833618114519,
+          -0.9838115299787512,
+          2.12113308432743,
+          0.1250919885792131,
+          0.7310911760744332,
+          -1.7690985751100565,
+          0.5514532859937282,
+          -1.159827950202241,
+          0.3153179771648419,
+          0.6921132541789787
+        ]
+      },
+      {
+        "key": "everyone_blast",
+        "label": "E-mail everyone vs the best single campaign to everyone",
+        "median": 0.7209223521035406,
+        "p10": -3.0450361727260176,
+        "p90": 4.040417466991886,
+        "median_relative": 0.009475152833744102,
+        "splits_better": 12,
+        "splits_significantly_better": 0,
+        "splits_significantly_worse": 0,
+        "published": 5.872884887431298,
+        "values": [
+          -2.742865653255047,
+          1.6790421013488823,
+          -1.4430072339370623,
+          -5.764570847964754,
+          -5.940833707624489,
+          -1.301584549111596,
+          2.413371586789143,
+          4.007400207763328,
+          4.6116739038683745,
+          1.3112722811206192,
+          2.546705580121353,
+          1.2252210436027242,
+          4.3375728000489,
+          0.27520058088649063,
+          -0.2218212721405166,
+          -0.9192657790495287,
+          0.8547004491240993,
+          -2.3978092390905474,
+          0.587144255082982,
+          2.7655208554907205
+        ]
+      }
+    ]
   },
   "ai": {
     "mode": "offline",
@@ -4681,6 +5133,66 @@
         },
         "share_of_ab_test_opportunity_cost_recovered_pct": 91
       },
+      "robustness_across_random_splits": {
+        "what": "model selection, segmentation and evaluation re-run on 20 fresh random train/test splits",
+        "n_splits": 20,
+        "comparisons": [
+          {
+            "comparison": "10% send vs random targeting",
+            "median_gain_visits_per_1000": 6.5,
+            "median_relative_gain_pct": 100,
+            "splits_where_growthpilot_better": 18,
+            "splits_significantly_better": 11,
+            "splits_significantly_worse": 0,
+            "this_run_gain_visits_per_1000": 7.2
+          },
+          {
+            "comparison": "25% send vs random targeting",
+            "median_gain_visits_per_1000": 6.2,
+            "median_relative_gain_pct": 34,
+            "splits_where_growthpilot_better": 17,
+            "splits_significantly_better": 4,
+            "splits_significantly_worse": 1,
+            "this_run_gain_visits_per_1000": 4.3
+          },
+          {
+            "comparison": "All budgets vs random targeting",
+            "median_gain_visits_per_1000": 3.1,
+            "median_relative_gain_pct": 9,
+            "splits_where_growthpilot_better": 17,
+            "splits_significantly_better": 2,
+            "splits_significantly_worse": 1,
+            "this_run_gain_visits_per_1000": 4.9
+          },
+          {
+            "comparison": "10% send vs a response model",
+            "median_gain_visits_per_1000": 2.3,
+            "median_relative_gain_pct": 23,
+            "splits_where_growthpilot_better": 17,
+            "splits_significantly_better": 2,
+            "splits_significantly_worse": 0,
+            "this_run_gain_visits_per_1000": 6.2
+          },
+          {
+            "comparison": "50% send vs a response model",
+            "median_gain_visits_per_1000": 0.3,
+            "median_relative_gain_pct": 1,
+            "splits_where_growthpilot_better": 11,
+            "splits_significantly_better": 0,
+            "splits_significantly_worse": 1,
+            "this_run_gain_visits_per_1000": 13.5
+          },
+          {
+            "comparison": "E-mail everyone vs the best single campaign to everyone",
+            "median_gain_visits_per_1000": 0.7,
+            "median_relative_gain_pct": 1,
+            "splits_where_growthpilot_better": 12,
+            "splits_significantly_better": 0,
+            "splits_significantly_worse": 0,
+            "this_run_gain_visits_per_1000": 5.9
+          }
+        ]
+      },
       "monitoring": {
         "max_feature_drift_psi": 0.001,
         "drift_status": "stable",
@@ -4689,18 +5201,13 @@
       }
     },
     "brief": {
-      "headline": "Men's e-mail lifts site visits by 7.66pp (+72.1%); GrowthPilot's top-10% targeting earns 152 visits per 1,000 e-mails vs 80 for random sends.",
-      "summary": "The randomised test on 64,000 customers is clean (SRM p = 0.9) and both campaigns work: the men's e-mail adds 7.66pp visits and 0.68pp conversions, the women's e-mail adds 4.52pp visits. The women's e-mail only works for some customers: 7.4pp visit lift for women's-line buyers but 1.11pp for men's-only buyers. Under current unit economics (break-even lift 4.1pp), the profit-optimal plan e-mails 100.0% of customers with the campaign each segment responds to best. Always-on Thompson sampling recovered 91% of the opportunity cost of a classic A/B/n test on the same log.",
+      "headline": "Target the top 10% by causal segment: 152 visits per 1,000 e-mails vs 80 for random sends, and the gain held in 18 of 20 random splits.",
+      "summary": "The randomised test on 64,000 customers is clean (SRM p = 0.9) and both campaigns work: the men's e-mail adds 7.66pp visits and 0.68pp conversions, the women's e-mail adds 4.52pp visits. The women's e-mail only works for some customers: 7.4pp visit lift for women's-line buyers but 1.11pp for men's-only buyers. Re-running the whole protocol on 20 random splits confirms the small-budget targeting gain (median +6.5 visits per 1,000 customers) but not the gain from personalising a send to everyone (median +0.7, significant in 0 of 20 splits). Always-on Thompson sampling recovered 91% of the opportunity cost of a classic A/B/n test on the same log.",
       "key_metrics": [
         {
           "label": "Men's e-mail: visit lift",
           "value": "+7.66pp (+72.1%)",
           "context": "95% CI 7.0pp to 8.32pp; significant after Holm correction."
-        },
-        {
-          "label": "Men's e-mail: revenue per customer",
-          "value": "+$0.77 (+117.9%)",
-          "context": "95% CI 0.49 to 1.05 USD over the two-week window."
         },
         {
           "label": "Women's e-mail: visit lift",
@@ -4713,9 +5220,14 @@
           "context": "vs 80 for random targeting (gain 89.0%, significant)."
         },
         {
-          "label": "Profit per 1,000 customers",
-          "value": "$100 vs $86",
-          "context": "GrowthPilot plan vs the best single campaign to everyone: +$14 (95% CI $1 to $27)."
+          "label": "Robustness of the 10% targeting gain",
+          "value": "18 of 20 random splits",
+          "context": "Median gain +6.5 visits per 1,000 customers (+100%) over random targeting, with selection and evaluation re-run on every split."
+        },
+        {
+          "label": "Men's e-mail: revenue per customer",
+          "value": "+$0.77 (+117.9%)",
+          "context": "95% CI 0.49 to 1.05 USD over the two-week window."
         },
         {
           "label": "Experimentation cost recovered by the bandit",
@@ -4725,17 +5237,10 @@
       ],
       "recommendations": [
         {
-          "title": "Route each segment to the campaign that moves it",
-          "action": "Send the women's e-mail to Segment D and the men's e-mail to every other segment worth e-mailing.",
-          "rationale": "Segment-level uplift estimates are cross-fitted and honest; the women's e-mail barely moves men's-only buyers.",
-          "expected_impact": "5.9 extra visits per 1,000 customers vs the best single campaign (95% CI 0.7 to 10.8).",
-          "confidence": "high"
-        },
-        {
           "title": "If capacity is capped, spend it on the top segments first",
           "action": "For a 10% send, contact segments in rank order starting with Segment A (buys both lines, 12-month spend >$200).",
-          "rationale": "Segment A shows the largest honest lift (12.7pp).",
-          "expected_impact": "15.2 incremental visits per 1,000 customers vs 8.0 random and 8.9 with a response model.",
+          "rationale": "Segment A shows the largest honest lift (12.7pp); the small-budget gain over random targeting held in 18 of 20 random splits.",
+          "expected_impact": "15.2 incremental visits per 1,000 customers vs 8.0 random and 8.9 with a response model (across splits the median edge over a response model is +2.3).",
           "confidence": "high"
         },
         {
@@ -4744,9 +5249,17 @@
           "rationale": "On the replayed log it recovered 91% of the visits a uniform test leaves on the table.",
           "expected_impact": "Fewer wasted sends while tests run; winners found automatically.",
           "confidence": "medium"
+        },
+        {
+          "title": "Route each segment to the campaign that moves it, but test it first",
+          "action": "Send the women's e-mail to Segment D and the men's e-mail to every other segment worth e-mailing, inside a randomised holdout.",
+          "rationale": "Segment-level uplift estimates are cross-fitted and honest; the women's e-mail barely moves men's-only buyers.",
+          "expected_impact": "5.9 extra visits per 1,000 customers vs the best single campaign on this split (95% CI 0.7 to 10.8), but across 20 random splits the median is +0.7: unproven.",
+          "confidence": "low"
         }
       ],
       "risks": [
+        "This run's gain from personalising a send to everyone (+5.9 visits per 1,000, worth $14 profit) did not replicate: across 20 random splits the median is +0.7 and it was significant in 0 of 20.",
         "Revenue and conversion gains from personalisation are smaller and noisier than visit gains; treat them as directional until a dedicated holdout confirms them.",
         "The experiment is a single two-week send; effects can decay with novelty and seasonality, so re-validate before scaling.",
         "Feature drift is stable (max PSI 0.001); retrain if new customers look different."
@@ -4765,7 +5278,7 @@
       ]
     },
     "grounding": {
-      "checked_numbers": 65,
+      "checked_numbers": 80,
       "ungrounded": [],
       "repaired": false,
       "passed": true

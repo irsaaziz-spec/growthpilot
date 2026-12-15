@@ -38,38 +38,52 @@ randomised experiment:
 
 ## Results
 
-All results are measured on **19,200 held-out customers** the models never saw, using
-doubly-robust off-policy estimates with paired bootstrap confidence intervals (2,000 draws).
-Every run regenerates them (`artifacts/latest/results.json`, summarised in the
-[growth brief](reports/growth_brief.md)).
+Two levels of evidence, both measured on customers the models never saw:
 
-| Question | Answer (95% CI) |
-|---|---|
-| E-mail only 10% of customers: how much better than random targeting? | **+89% more incremental visits**: 15.2 vs 8.0 per 1,000 customers (CI +24% to +158%) |
-| ...than a classic response model (rank by likelihood to visit)? | **+70%**: 15.2 vs 8.9 (CI +24% to +113%) |
-| ...than ranking customers one by one by their predicted uplift? | **+60%**: 15.2 vs 9.5 (CI +19% to +103%) |
-| E-mail half the base: GrowthPilot vs a response model? | **+40%**: 47.5 vs 33.9 visits per 1,000 customers (CI +17% to +63%) |
-| E-mail everyone: segment routing vs the best single campaign? | **+5.9 visits per 1,000 customers** (+7.7%, CI +1% to +14%) |
-| ...in profit, at $0.10 per e-mail and a 35% margin? | **+$14 per 1,000 customers**: $100 vs $86 (CI +$1 to +$27) |
-| Thompson sampling vs a uniform A/B/n test, net visits per 1,000 decisions | **140.8 vs 120.5**: recovers **91%** of the gap to the best campaign in hindsight (142.9) |
+- **The published split** (seed 42): 19,200 held-out customers, doubly-robust estimates and
+  paired bootstrap confidence intervals (2,000 draws). The dashboard, brief and API use it.
+- **20 fresh random splits**: the whole protocol (model selection, segmentation, evaluation)
+  re-run from scratch to see which gains replicate ([robustness report](reports/robustness.md)).
+
+| Question | Published split (95% CI) | Across 20 random splits |
+|---|---|---|
+| E-mail the top 10%: GrowthPilot vs random targeting | **+89%** incremental visits: 15.2 vs 8.0 per 1,000 customers (CI +24% to +158%) | **Holds up**: median **+100%**, better in **18 of 20** |
+| ...vs a classic response model | +70%: 15.2 vs 8.9 (CI +24% to +113%) | Smaller: median +23%, better in 17 of 20 |
+| ...vs ranking customers one by one by predicted uplift | +60%: 15.2 vs 9.5 (CI +19% to +103%) | Smaller: median +20%, better in 18 of 20 |
+| E-mail half the base: vs a response model | +40%: 47.5 vs 33.9 (CI +17% to +63%) | **Did not replicate**: median +1% |
+| E-mail everyone: segment routing vs the best single campaign | +5.9 visits per 1,000 (CI +1% to +14%), i.e. +$14 profit per 1,000 | **Did not replicate**: median +0.7, significant in 0 of 20 |
+| Thompson sampling vs a uniform A/B/n test (net visits per 1,000 decisions) | **140.8 vs 120.5**: recovers **91%** of the gap to the best campaign in hindsight (142.9) | Replayed over 20 orderings of the full log: 139.8–141.6 vs 119.1–123.9 (5th–95th pct) |
+
+**The takeaway:** uplift targeting pays off when the contact budget is small. The best
+segments respond about twice as much as the average customer, so a 10% send aimed at them
+roughly doubles the incremental visits of a random one. As the send grows towards the whole
+base, every sensible strategy converges, and picking the right campaign (here the men's
+e-mail) captures nearly all the value. The brief says exactly this: it leads with the
+replicated finding and marks the published split's personalisation gain as unproven.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/budget_curve-dark.png">
   <img alt="Incremental visits by contact budget for four targeting strategies" src="docs/images/budget_curve.png" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/robustness-dark.png">
+  <img alt="Gains of GrowthPilot over each baseline across 20 random splits" src="docs/images/robustness.png" width="100%">
+</picture>
+
 **What did not win**, reported with the same rigour:
 
-- At a **25% budget** none of the differences are significant (vs random: +25%, CI −19% to +69%).
-- Averaged over **all budgets**, GrowthPilot beats the response model (+17%, CI +4% to +30%),
-  but its edge over random targeting is not significant (+13%, CI −2% to +26%).
-- Personalisation lifts **visits** significantly, but its effect on **purchases** (+14%, CI −6% to +35%)
-  and **revenue** (+3%, CI −23% to +26%) is not significant. The data cannot tell yet,
-  and the brief says so.
+- At a **25% budget**, GrowthPilot beats random targeting in 17 of 20 splits, but the
+  difference is significant in only 4.
+- Against a response model or per-customer uplift ranking, the edge is small beyond a 10%
+  send and averages out over all budgets (median +1.3 and +0.1 visits per 1,000).
+- Personalisation lifts **visits**, but its effect on **purchases** (+14%, CI −6% to +35%)
+  and **revenue** (+3%, CI −23% to +26%) is not significant on the published split.
 - The contextual bandit (one sampler per purchase profile) did **not** beat the plain one
   (139.5 vs 140.8). Its extra parameters cost more exploration than the context saved.
 - The champion learner (X-Learner, picked on validation Qini) is not the best on test
-  Qini (S-Learner 0.046 vs 0.041). Selection never looks at the test set, so that gap stays visible.
+  Qini (S-Learner 0.046 vs 0.041). Selection never looks at the test set, so that gap stays
+  visible. Across the 20 splits, validation picked X-Learner 14 times and S-Learner 6 times.
 
 ### Why it works: the experiment says who responds to what
 
@@ -220,8 +234,8 @@ Other endpoints: `POST /v1/decide/batch` (up to 10,000 customers), `GET /v1/poli
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| [`ci.yml`](.github/workflows/ci.yml) | push, pull request | ruff, mypy (strict), 78 tests including an end-to-end run on the real data, dashboard build |
-| [`growth-autopilot.yml`](.github/workflows/growth-autopilot.yml) | every Monday, or manually | retrains, re-evaluates, applies the promotion gate, regenerates brief, copy and charts, commits them, redeploys the dashboard |
+| [`ci.yml`](.github/workflows/ci.yml) | push, pull request | ruff, mypy (strict), 88 tests including an end-to-end run on the real data, dashboard build, Docker image + compose smoke test |
+| [`growth-autopilot.yml`](.github/workflows/growth-autopilot.yml) | every Monday, or manually | re-runs the robustness study, retrains, re-evaluates, applies the promotion gate, regenerates brief, copy and charts, commits them, redeploys the dashboard |
 | [`pages.yml`](.github/workflows/pages.yml) | push to `dashboard/` | builds and deploys the dashboard to GitHub Pages |
 
 To use Claude in the weekly run, add an `ANTHROPIC_API_KEY` repository secret. To publish
@@ -239,9 +253,10 @@ src/growthpilot/
   reporting/    charts (light and dark PNGs) and the Markdown brief
   api/          FastAPI decision service
   pipeline.py   the autopilot, stage by stage
-  cli.py        growthpilot run | ask | brief | serve | download
+  robustness.py the protocol re-run on many random splits
+  cli.py        growthpilot run | ask | brief | robustness | serve | download
 dashboard/      React 19 + TypeScript + Tailwind 4 + Recharts (static, GitHub Pages)
-tests/          78 tests: metrics vs scikit-uplift, learner recovery, unbiasedness, API, agent loop, end to end
+tests/          88 tests: metrics vs scikit-uplift, learner recovery, unbiasedness, API, CLI, agent loop, end to end
 ```
 
 ## Engineering notes
@@ -253,11 +268,25 @@ tests/          78 tests: metrics vs scikit-uplift, learner recovery, unbiasedne
   on synthetic data.
 - **Reproducible.** The dataset is checksummed, all seeds are fixed, and models are chosen
   on a validation split. The test split is used once, for the final report.
+- **Robustness-checked.** A 20-split study re-runs the protocol end to end. Its results flow
+  into the fact sheet, so the brief can only call a gain robust if it replicated.
 - **AI layer tested offline.** The AI layer runs against a scripted fake client: a repair
   round, a refusal, a max-tokens stop, rejected SQL, the turn cap, and the rule that all
   tool results return in one user message.
 - **Typed throughout.** `mypy --strict` passes on `src/`, the dashboard uses strict
   TypeScript, and ruff enforces linting and formatting.
+
+## Development
+
+```bash
+uv sync                       # Python dependencies, including dev tools
+uvx pre-commit install        # ruff, formatting and file hygiene on every commit
+make check                    # ruff + mypy --strict + unit tests
+make test-all                 # also the end-to-end run on the real dataset
+uv run growthpilot robustness # re-run the protocol on 20 random splits (~4 min)
+```
+
+Dependabot keeps GitHub Actions, Python and dashboard dependencies current.
 
 ## Data
 

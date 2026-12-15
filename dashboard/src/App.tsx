@@ -4,6 +4,7 @@ import { BriefPanel } from "./components/BriefPanel";
 import { BudgetPlanner } from "./components/BudgetPlanner";
 import { ExperimentPanel } from "./components/ExperimentPanel";
 import { ModelsPanel } from "./components/ModelsPanel";
+import { RobustnessCard } from "./components/RobustnessCard";
 import { SegmentsPanel } from "./components/SegmentsPanel";
 import { Section, StatTile } from "./components/ui";
 import { num, pct, pp, signedUsd, usd } from "./lib/format";
@@ -95,6 +96,7 @@ function Dashboard({ data, palette }: { data: Results; palette: ReturnType<typeo
   const comp = data.policy.comparisons.find((c) => c.b === "random" && c.budget === b0 && c.outcome === "visit");
   const econ = data.policy.economics;
   const gain = econ.profit_gain_vs_blast_per_1000;
+  const robust = data.robustness?.rows.find((r) => r.key === `${b0.toFixed(2)}_random`);
   const mensVisit = data.readout.find((r) => r.outcome === "visit" && r.arm === "mens_email")!;
   const generated = new Date(data.meta.generated_at);
 
@@ -125,15 +127,24 @@ function Dashboard({ data, palette }: { data: Results; palette: ReturnType<typeo
           }}
           note={comp ? `Gain 95% CI ${num(comp.relative_ci![0] * 100, 0)}% to ${num(comp.relative_ci![1] * 100, 0)}%` : undefined}
         />
-        <StatTile
-          label="Profit per 1,000 customers"
-          value={usd(econ.profit_optimal.profit_per_1000.value, 0)}
-          delta={{
-            text: `${signedUsd(gain.value, 0)} vs best single campaign to all`,
-            good: gain.ci_low > 0 ? true : null,
-          }}
-          note={`Gain 95% CI ${usd(gain.ci_low, 0)} to ${usd(gain.ci_high, 0)} · ${usd(econ.cost_per_email, 2)} per e-mail, ${pct(econ.gross_margin, 0)} margin`}
-        />
+        {robust ? (
+          <StatTile
+            label={`Random splits where the ${pct(b0, 0)} send beats random`}
+            value={`${robust.splits_better} of ${data.robustness!.n_splits}`}
+            delta={{ text: `Median +${num(robust.median, 1)} visits per 1,000 customers`, good: true }}
+            note="Selection, segmentation and evaluation re-run on every split"
+          />
+        ) : (
+          <StatTile
+            label="Profit per 1,000 customers"
+            value={usd(econ.profit_optimal.profit_per_1000.value, 0)}
+            delta={{
+              text: `${signedUsd(gain.value, 0)} vs best single campaign to all`,
+              good: gain.ci_low > 0 ? true : null,
+            }}
+            note={`Gain 95% CI ${usd(gain.ci_low, 0)} to ${usd(gain.ci_high, 0)} · ${usd(econ.cost_per_email, 2)} per e-mail, ${pct(econ.gross_margin, 0)} margin`}
+          />
+        )}
         <StatTile
           label="A/B-test opportunity cost recovered"
           value={pct(data.bandit.regret_recovered_vs_ab_test, 0)}
@@ -164,6 +175,7 @@ function Dashboard({ data, palette }: { data: Results; palette: ReturnType<typeo
         lede="Every strategy is scored on customers the models never saw, with doubly-robust estimates. Drag the budget, switch to profit, and change the unit economics."
       >
         <BudgetPlanner data={data} palette={palette} />
+        <RobustnessCard data={data} palette={palette} />
       </Section>
 
       <Section

@@ -42,6 +42,7 @@ from growthpilot.causal.learners import LEARNERS, OutcomeKind, TLearner, make_le
 from growthpilot.causal.metrics import normal_ci
 from growthpilot.causal.policy import (
     Strategy,
+    blast_strategy,
     random_strategy,
     response_strategy,
     uplift_strategy,
@@ -211,6 +212,8 @@ def run_pipeline(
             run_dir / "customers.parquet"
         )
 
+    results["robustness"] = _robustness_summary(s)
+
     from growthpilot.llm.service import generate_ai_outputs  # heavy imports, lazy
 
     with _step("AI layer: growth brief + campaigns", timings):
@@ -286,13 +289,7 @@ def _strategies(
 
 
 def _blast(n: int, arm: int) -> Strategy:
-    return Strategy(
-        key=f"blast_{ARM_KEYS[arm]}",
-        label=f"Everyone gets the {ARM_LABELS[arm].lower()}",
-        description="One-size-fits-all campaign to the whole base.",
-        priority=np.zeros(n),
-        best_arm=np.full(n, arm, dtype=np.int64),
-    )
+    return blast_strategy(n, arm, label=f"Everyone gets the {ARM_LABELS[arm].lower()}")
 
 
 def _evaluate_policies(
@@ -442,6 +439,17 @@ def _bandit(data: CausalData, s: Settings, n_replays: int) -> dict[str, Any]:
         "policies": out,
         "regret_recovered_vs_ab_test": recovered,
     }
+
+
+def _robustness_summary(s: Settings) -> dict[str, Any] | None:
+    """Attach the latest repeated-split study (``growthpilot robustness``), if one exists."""
+    from growthpilot.robustness import compact
+
+    path = s.reports_dir / "robustness.json"
+    if not path.exists():
+        return None
+    summary: dict[str, Any] = compact(json.loads(path.read_text()))
+    return summary
 
 
 def _scored_customers(test: CausalData, tree: PolicyTree, effects: Any) -> pl.DataFrame:

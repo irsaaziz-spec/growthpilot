@@ -17,6 +17,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from growthpilot.data.features import FloatArray, IntArray
+from growthpilot.data.hillstrom import ARM_KEYS
 
 
 @dataclass(frozen=True)
@@ -89,6 +90,19 @@ def random_strategy(n: int, arm: int, *, seed: int, key: str = "random") -> Stra
         label="Random targeting",
         description="Random customers receive the best average campaign (no model).",
         priority=rng.random(n),
+        best_arm=np.full(n, arm, dtype=np.int64),
+    )
+
+
+def blast_strategy(
+    n: int, arm: int, *, label: str = "Best single campaign to everyone"
+) -> Strategy:
+    """One-size-fits-all: every customer gets the same campaign."""
+    return Strategy(
+        key=f"blast_{ARM_KEYS[arm]}",
+        label=label,
+        description="One-size-fits-all campaign to the whole base.",
+        priority=np.zeros(n),
         best_arm=np.full(n, arm, dtype=np.int64),
     )
 

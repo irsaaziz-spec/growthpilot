@@ -162,7 +162,31 @@ Thompson sampling recovers (140.8 − 120.5) / (142.9 − 120.5) = **91%** of th
 opportunity cost of the uniform test. The contextual variant learns too slowly to beat it
 on a log this size.
 
-## 9. Monitoring and governance
+## 9. Robustness across random splits
+
+Every number above comes from one split, and a single split can be lucky.
+`growthpilot robustness` therefore repeats the full protocol on 20 fresh random 70/30
+splits (seeds 1001–1020): champion selection on that split's validation data, a new
+honest policy tree, new evaluation models, and doubly-robust evaluation on that split's
+held-out customers. Comparisons use normal 95% CIs on paired per-customer differences.
+Seed 42 reproduces the published numbers exactly, which checks the harness.
+
+| Comparison (extra visits per 1,000 customers) | Median [p10, p90] | Better in | Significant in | Published split |
+|---|---|---|---|---|
+| 10% send vs random targeting | +6.5 [+1.3, +8.9] | 18/20 | 11/20 | +7.2 |
+| 25% send vs random targeting | +6.2 [−0.6, +9.4] | 17/20 | 4/20 | +4.3 |
+| 50% send vs random targeting | +3.4 [−3.7, +7.4] | 16/20 | 1/20 | +9.8 |
+| 10% send vs a response model | +2.3 [−2.6, +4.0] | 17/20 | 2/20 | +6.2 |
+| 50% send vs a response model | +0.3 [−5.6, +4.7] | 11/20 | 0/20 | +13.5 |
+| 10% send vs per-customer uplift ranking | +2.0 [−0.1, +3.2] | 18/20 | 2/20 | +5.7 |
+| E-mail everyone vs the best single campaign | +0.7 [−3.0, +4.0] | 12/20 | 0/20 | +5.9 |
+
+The small-budget gain over random targeting replicates. The published split's large gains
+over the response model at 50% and from personalising a send to everyone do not: on those
+comparisons the published split sits near the top of the distribution. The study's
+summary is attached to every run, and the brief's wording and confidence follow it.
+
+## 10. Monitoring and governance
 
 - **Drift**: the Population Stability Index for every feature, comparing the scored batch
   with training (max 0.001 here; status flips to "drift" above 0.2).
@@ -172,7 +196,7 @@ on a log this size.
 - **Bundles**: the learner, policy tree, feature list and metadata are versioned together
   (`joblib`). The API loads only bundles this project produced, because joblib uses pickle.
 
-## 10. The AI layer
+## 11. The AI layer
 
 - **Fact sheet.** The pipeline converts results into a compact JSON of human-unit numbers
   (percentage points, USD, per-1,000 rates, pre-computed ratios), so the model never does
@@ -194,7 +218,7 @@ on a log this size.
   errors, and server-side refusal fallbacks are enabled. If Claude is unavailable, the
   pipeline falls back to the deterministic offline writer and records why.
 
-## 11. Limitations
+## 12. Limitations
 
 - **One campaign, one period.** The experiment is a single two-week send. Effects can
   differ by season, by creative and with repeated sends (fatigue), so re-validate before
@@ -203,8 +227,9 @@ on a log this size.
   on conversions and spend are not significant on this sample.
 - **The test split was seen during development.** The final protocol never uses the test
   split for selection. However, the design choices (coarse effect trees, honest segments,
-  the 3% minimum leaf share) were made while exploring the full dataset, so reported
-  results may be mildly optimistic. A repeated-split robustness study would quantify this.
+  the 3% minimum leaf share) were made while exploring the full dataset. The 20-split study
+  (section 9) shows how much this matters: the small-budget gain holds, while several
+  published-split gains were at the lucky end of the distribution.
 - **Unit economics are assumptions.** Margin and e-mail cost are configurable placeholders,
   not measurements. Revenue per visit is measured.
 - **Replay is not production.** Replay assumes a stationary environment. In production,

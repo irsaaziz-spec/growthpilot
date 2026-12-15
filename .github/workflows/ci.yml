@@ -45,3 +45,31 @@ jobs:
           cache-dependency-path: dashboard/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  docker:
+    name: Docker image and compose smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: docker compose build
+      - name: Run the pipeline in a container (fast, offline AI layer)
+        run: docker compose run --rm pipeline growthpilot run --fast --llm offline
+      - name: Serve the promoted model and call the API
+        run: |
+          docker compose up -d --no-deps api
+          for _ in $(seq 1 30); do
+            curl -fsS localhost:8000/health && break
+            sleep 1
+          done
+          curl -fsS -X POST localhost:8000/v1/decide \
+            -H 'content-type: application/json' \
+            -d '{"recency": 2, "history": 310.5, "mens": 1, "womens": 1, "newbie": 0, "zip_code": "Urban", "channel": "Web"}' \
+            | tee decision.json
+          python3 -c "import json; d = json.load(open('decision.json')); assert d['action'] in ('mens_email', 'womens_email', 'no_email'), d; print('decision:', d['segment'], d['action'])"
+      - name: Container logs
+        if: failure()
+        run: docker compose logs
+      - name: Clean up
+        if: always()
+        run: docker compose down -v

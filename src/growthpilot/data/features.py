@@ -144,9 +144,7 @@ def build_causal_data(df: pl.DataFrame) -> CausalData:
     )
 
 
-def split(
-    data: CausalData, *, test_size: float, seed: int
-) -> tuple[CausalData, CausalData]:
+def split(data: CausalData, *, test_size: float, seed: int) -> tuple[CausalData, CausalData]:
     """Stratified (treatment × visit) split so both halves stay balanced RCTs."""
     strata = data.t * 2 + data.y["visit"].astype(np.int64)
     idx = np.arange(len(data))

@@ -805,3 +805,133 @@ def render_all(results: dict[str, Any], out_dir: Path) -> list[Path]:
                 )
                 written.append(path)
     return written
+
+
+# --------------------------------------------------------------------------------------
+# Robustness: the gains across many random splits (strip plot)
+# --------------------------------------------------------------------------------------
+
+ROBUSTNESS_LABEL = {
+    "0.10_random": "10% send vs random",
+    "0.25_random": "25% send vs random",
+    "0.50_random": "50% send vs random",
+    "all_random": "All budgets vs random",
+    "0.10_response": "10% send vs response model",
+    "0.50_response": "50% send vs response model",
+    "0.10_cate": "10% send vs per-customer uplift",
+    "everyone_blast": "Everyone: vs best single campaign",
+}
+ROBUSTNESS_ROWS = tuple(ROBUSTNESS_LABEL)
+
+
+def _reference_value(reference: dict[str, Any] | None, key: str) -> float | None:
+    if reference is None:
+        return None
+    if key == "everyone_blast":
+        return float(reference["email_everyone"]["difference"]["value"])
+    scope, base = key.split("_", 1)
+    block = reference["all_budgets"] if scope == "all" else reference["budgets"][scope]
+    return float(block[base]["difference"]["value"])
+
+
+def robustness_chart(report: dict[str, Any], theme: Theme) -> Figure:
+    rows = {r["key"]: r for r in report["summary"]}
+    keys = [k for k in ROBUSTNESS_ROWS if k in rows]
+    n = report["n_splits"]
+    head = rows["0.10_random"]
+    wins = round(head["difference_per_1000"]["share_positive"] * n)
+    label_w, right_w = 236, 178
+
+    c = Canvas(theme, 960, 226 + 46 * len(keys))
+    y = c.header(
+        f"GrowthPilot beats random targeting at a 10% send in {wins} of {n} random splits",
+        "Extra visits per 1,000 held-out customers compared with each baseline · each dot is "
+        "one random 70/30 split with its own model selection, segmentation and evaluation",
+    )
+    c.legend(
+        y + 4,
+        [
+            (_swatch(theme.series[0]), "One random split"),
+            (_swatch(theme.series[1]), "Published split (seed 42)"),
+            (_line_key(theme.ink), "Median"),
+        ],
+    )
+    ax = c.axes(left=MARGIN + label_w, top=y + 44, right=right_w, bottom=86)
+    values = [v for k in keys for v in rows[k]["values"]]
+    lo, hi = min(0.0, *values), max(0.0, *values)
+    pad = 0.06 * (hi - lo)
+    ax.set_xlim(lo - pad, hi + pad)
+    ax.set_ylim(len(keys) - 0.5, -0.5)
+    _vertical_grid(ax, theme)
+    ax.xaxis.set_major_locator(MaxNLocator(6))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: _num(v, 0)))
+    _, dy = c.px(ax)
+    jitter = np.linspace(-1, 1, n) * 12 * dy
+    order = np.random.default_rng(0).permutation(n)
+    for i, key in enumerate(keys):
+        row = rows[key]
+        ax.scatter(
+            np.asarray(row["values"]),
+            i + jitter[order],
+            s=(8 * PT) ** 2,
+            color=theme.series[0],
+            alpha=0.85,
+            edgecolors=theme.surface,
+            linewidths=1.5 * PT,
+            zorder=3,
+        )
+        med = row["difference_per_1000"]["median"]
+        ax.plot(
+            [med, med],
+            [i - 18 * dy, i + 18 * dy],
+            color=theme.ink,
+            lw=LINE,
+            zorder=4,
+            solid_capstyle="round",
+        )
+        ref = _reference_value(report.get("reference"), key)
+        if ref is not None:
+            ax.scatter(
+                [ref],
+                [i],
+                s=(9 * PT) ** 2,
+                color=theme.series[1],
+                edgecolors=theme.surface,
+                linewidths=2 * PT,
+                zorder=5,
+            )
+        c.text(MARGIN, c.y_px(ax, i), ROBUSTNESS_LABEL[key], va="center")
+        positive = round(row["difference_per_1000"]["share_positive"] * n)
+        c.text(
+            c.width - right_w + 12,
+            c.y_px(ax, i),
+            f"{positive}/{n} above 0 · median {_num(med, 1, sign=True)}",
+            size=11,
+            color=theme.ink_secondary,
+            va="center",
+        )
+    c.text(
+        MARGIN + label_w + (c.width - MARGIN - label_w - right_w) / 2,
+        c.height - 58,
+        "Extra visits per 1,000 customers (GrowthPilot minus baseline)",
+        color=theme.ink_secondary,
+        ha="center",
+    )
+    c.footer(
+        f"{n} random splits · champion learner re-selected on each split's validation data · "
+        f"Data: Hillstrom e-mail experiment · GrowthPilot {report.get('version', '')}".rstrip()
+    )
+    return c.fig
+
+
+def render_robustness(report: dict[str, Any], out_dir: Path) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    with mpl.rc_context(_rc()):
+        for theme in THEMES:
+            path = out_dir / f"robustness{'' if theme is LIGHT else '-dark'}.png"
+            robustness_chart(report, theme).savefig(
+                path, dpi=DPI * SCALE, facecolor=theme.surface, metadata={"Software": None}
+            )
+            written.append(path)
+    return written

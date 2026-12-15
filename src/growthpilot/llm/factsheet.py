@@ -212,6 +212,34 @@ def build_fact_sheet(results: dict[str, Any]) -> dict[str, Any]:
         ),
     }
 
+    rob = results.get("robustness")
+    if rob:
+        n = rob["n_splits"]
+        by_key = {r["key"]: r for r in rob["rows"]}
+        keys = ("0.10_random", "0.25_random", "all_random", "0.10_response", "0.50_response")
+        rows = [by_key[k] for k in (*keys, "everyone_blast") if k in by_key]
+        fs["robustness_across_random_splits"] = {
+            "what": (
+                f"model selection, segmentation and evaluation re-run on {n} fresh random "
+                "train/test splits"
+            ),
+            "n_splits": n,
+            "comparisons": [
+                {
+                    "comparison": r["label"],
+                    "median_gain_visits_per_1000": _r(r["median"], 1),
+                    "median_relative_gain_pct": _r(r["median_relative"] * 100, 0),
+                    "splits_where_growthpilot_better": r["splits_better"],
+                    "splits_significantly_better": r["splits_significantly_better"],
+                    "splits_significantly_worse": r["splits_significantly_worse"],
+                    "this_run_gain_visits_per_1000": _r(r["published"], 1)
+                    if r["published"] is not None
+                    else None,
+                }
+                for r in rows
+            ],
+        }
+
     fs["monitoring"] = {
         "max_feature_drift_psi": _r(results["drift"]["max_psi"], 3),
         "drift_status": results["drift"]["status"],

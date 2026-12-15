@@ -15,6 +15,9 @@ are already pre-computed in the fact sheet.
 interval includes zero), say so plainly and do not present it as a win.
 - Campaign effects come from a randomised experiment, so they are causal. Targeting \
 results are out-of-sample estimates on held-out customers.
+- If the fact sheet has robustness_across_random_splits, lead with the findings that \
+held across splits, and call a gain that did not replicate unproven, even when it was \
+significant on this run's split.
 - Be concrete and specific: name segments, campaigns and budgets. No hype and no \
 generic marketing advice.
 - Recommendations must be actionable this week. Next experiments must target the \

@@ -62,6 +62,7 @@ export function BudgetPlanner({ data, palette }: { data: Results; palette: Palet
   const blastVisits = data.policy.blast[data.policy.best_single_campaign].visit.value;
   const blastProfit = 1000 * (margin * rpv * blastVisits - cost);
   const breakEven = cost / (margin * rpv);
+  const everyone = data.robustness?.rows.find((r) => r.key === "everyone_blast");
 
   const comparison = data.policy.comparisons.find(
     (c) =>
@@ -312,6 +313,14 @@ export function BudgetPlanner({ data, palette }: { data: Results; palette: Palet
             Profit per 1,000 customers from held-out point estimates; revenue per visit ({usd(rpv, 2)})
             is measured on training customers.
           </p>
+          {everyone && data.robustness && (
+            <p className="mt-2 border-t border-line pt-2 text-xs leading-snug text-ink">
+              Caveat: across {data.robustness.n_splits} random splits, routing everyone by segment beat the
+              best single campaign by a median of {signed(everyone.median, 1)} visits per 1,000, significant
+              in {everyone.splits_significantly_better} of {data.robustness.n_splits}. Treat that advantage as
+              unproven; the small-budget gain is the robust one.
+            </p>
+          )}
         </div>
       </div>
     </div>

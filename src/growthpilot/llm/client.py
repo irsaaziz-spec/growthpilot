@@ -23,6 +23,19 @@ logger = logging.getLogger(__name__)
 
 T = TypeVar("T", bound=BaseModel)
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+#: Models that accept the server-side refusal fallback. Others (e.g. Haiku) get no
+#: ``fallbacks`` field, so switching ``GROWTHPILOT_CLAUDE_MODEL`` never breaks requests.
+SERVER_FALLBACK_MODELS = frozenset(
+    {
+        "claude-opus-5-5",
+        "claude-opus-5",
+        "claude-sonnet-5-5",
+        "claude-fable-5-2",
+        "claude-fable-5-1",
+        "claude-mythos-5-2",
+        "claude-mythos-5-1",
+    }
+)
 
 
 class LLMError(RuntimeError):
@@ -70,13 +83,14 @@ class ClaudeClient:
         self.max_tokens = settings.claude_max_tokens
 
     def _common(self) -> dict[str, Any]:
-        return {
+        common: dict[str, Any] = {
             "model": self.model,
             "max_tokens": self.max_tokens,
-            "betas": [FALLBACK_BETA],
-            "fallbacks": "default",
             "output_config": {"effort": self.effort},
         }
+        if self.model in SERVER_FALLBACK_MODELS:
+            common |= {"betas": [FALLBACK_BETA], "fallbacks": "default"}
+        return common
 
     def parse(
         self,

@@ -229,5 +229,27 @@ export interface Results {
     campaigns: Campaign[];
     notes: string[];
   };
+  robustness: Robustness | null;
   timings_seconds: Record<string, number>;
+}
+
+export interface RobustnessRow {
+  key: string;
+  label: string;
+  median: number;
+  p10: number;
+  p90: number;
+  median_relative: number;
+  splits_better: number;
+  splits_significantly_better: number;
+  splits_significantly_worse: number;
+  published: number | null;
+  values: number[];
+}
+
+export interface Robustness {
+  n_splits: number;
+  protocol: string;
+  champion_counts: Record<string, number>;
+  rows: RobustnessRow[];
 }

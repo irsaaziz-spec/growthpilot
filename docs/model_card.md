@@ -39,7 +39,8 @@ include no protected attributes.
 | Gain vs random targeting at a 10% send | +89% (+24% to +158%) |
 | Gain vs best single campaign when e-mailing everyone | +5.9 visits per 1,000 (+7.7%, +1% to +14%) |
 | Profit gain vs best single campaign | +$14 per 1,000 customers (+$1 to +$27) |
-| Not significant | gains at a 25% budget; gains in conversions and revenue |
+| Not significant | gains in conversions and revenue |
+| **Across 20 random splits** | 10% send beats random targeting in 18 of 20 (median +6.5 visits per 1,000, +100%); the gain from personalising a send to everyone did not replicate (median +0.7, significant in 0 of 20) |
 
 ## Ethical considerations and risks
 
@@ -56,6 +57,7 @@ include no protected attributes.
 
 - The data cover a single two-week campaign from 2008. Re-estimate effects on your own
   randomised holdout before relying on them.
-- Design choices were made with access to the full dataset during development (see
-  [methodology](methodology.md#11-limitations)).
+- Design choices were made with access to the full dataset during development. The
+  repeated-split study ([methodology, section 9](methodology.md#9-robustness-across-random-splits))
+  shows which results replicate.
 - Margin and e-mail cost are configurable assumptions.

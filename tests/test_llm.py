@@ -80,6 +80,25 @@ def test_offline_brief_is_fully_grounded(facts: dict[str, Any]) -> None:
     assert brief.next_experiments
 
 
+def test_offline_brief_reports_what_did_not_replicate(facts: dict[str, Any]) -> None:
+    assert "robustness_across_random_splits" in facts
+    brief, report = brief_offline(facts)
+    assert report.passed, report.ungrounded
+    assert "random splits" in brief.headline
+    routing = next(r for r in brief.recommendations if r.title.startswith("Route each segment"))
+    assert routing.confidence == "low"
+    assert "unproven" in routing.expected_impact
+    assert any("did not replicate" in risk for risk in brief.risks)
+
+
+def test_offline_brief_without_a_robustness_study(results: dict[str, Any]) -> None:
+    plain = build_fact_sheet({**results, "robustness": None})
+    assert "robustness_across_random_splits" not in plain
+    brief, report = brief_offline(plain)
+    assert report.passed, report.ungrounded
+    assert "random splits" not in brief.headline
+
+
 # ---------------------------------------------------------------- client safeguards
 
 
@@ -97,6 +116,17 @@ def test_client_sends_effort_fallbacks_and_checks_refusals(settings: Settings) -
     assert call["betas"] == [FALLBACK_BETA]
     assert "thinking" not in call
     assert "temperature" not in call
+
+
+def test_client_omits_fallbacks_for_models_without_them() -> None:
+    fake = FakeAnthropic([parsed(None, stop_reason="refusal")])
+    client = ClaudeClient(Settings(claude_model="claude-haiku-5-5"), client=fake)
+    with pytest.raises(LLMRefusalError):
+        client.parse(
+            system="s", messages=[{"role": "user", "content": "x"}], output_format=GrowthBrief
+        )
+    assert "fallbacks" not in fake.calls[0]
+    assert "betas" not in fake.calls[0]
 
 
 def test_client_rejects_truncated_output(settings: Settings) -> None:

@@ -168,6 +168,37 @@ def brief(
 
 
 @app.command()
+def robustness(
+    splits: Annotated[int, typer.Option(min=2, help="Number of random splits")] = 20,
+    first_seed: Annotated[int, typer.Option(help="Seeds are first_seed, first_seed+1, ...")] = 1001,
+    verbose: Annotated[bool, typer.Option("--verbose", "-v")] = False,
+) -> None:
+    """Re-run selection, segmentation and evaluation on many random splits."""
+    from growthpilot import __version__ as version
+    from growthpilot.data.features import build_causal_data
+    from growthpilot.data.hillstrom import load_hillstrom
+    from growthpilot.reporting.charts import render_robustness
+    from growthpilot.reporting.markdown import robustness_markdown
+    from growthpilot.robustness import run_robustness
+
+    _logging(verbose)
+    s = get_settings()
+    data = build_causal_data(load_hillstrom(s.data_dir))
+    report = run_robustness(
+        data, s, seeds=range(first_seed, first_seed + splits), reference_seed=s.seed
+    )
+    report["version"] = version
+    payload = json.dumps(report, indent=2)
+    s.reports_dir.mkdir(parents=True, exist_ok=True)
+    (s.reports_dir / "robustness.json").write_text(payload)
+    (s.reports_dir / "robustness.md").write_text(robustness_markdown(report))
+    s.dashboard_data_dir.mkdir(parents=True, exist_ok=True)
+    (s.dashboard_data_dir / "robustness.json").write_text(payload)
+    render_robustness(report, s.docs_images_dir)
+    console.print(Markdown((s.reports_dir / "robustness.md").read_text()))
+
+
+@app.command()
 def serve(
     host: Annotated[str, typer.Option()] = "127.0.0.1",
     port: Annotated[int, typer.Option()] = 8000,

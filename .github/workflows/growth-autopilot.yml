@@ -44,6 +44,9 @@ jobs:
           key: registry-${{ github.run_id }}
           restore-keys: registry-
 
+      - name: Robustness study (20 random splits; the brief reports what replicated)
+        run: uv run growthpilot robustness --splits 20
+
       - name: Run pipeline
         run: uv run growthpilot run --llm "${{ inputs.llm || 'auto' }}"
 

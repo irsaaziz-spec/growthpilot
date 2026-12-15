@@ -1,48 +1,49 @@
 # GrowthPilot growth brief
 
-**Run** `20261215-114523` · **generated** 2026-12-15T11:46:03+00:00 · **written by** deterministic offline writer (no API key configured)
-**Numeric grounding:** ✅ all 65 numbers trace to the run's fact sheet
+**Run** `20261215-123507` · **generated** 2026-12-15T12:35:50+00:00 · **written by** deterministic offline writer (no API key configured)
+**Numeric grounding:** ✅ all 80 numbers trace to the run's fact sheet
 
-> **Men's e-mail lifts site visits by 7.66pp (+72.1%); GrowthPilot's top-10% targeting earns 152 visits per 1,000 e-mails vs 80 for random sends.**
+> **Target the top 10% by causal segment: 152 visits per 1,000 e-mails vs 80 for random sends, and the gain held in 18 of 20 random splits.**
 
-The randomised test on 64,000 customers is clean (SRM p = 0.9) and both campaigns work: the men's e-mail adds 7.66pp visits and 0.68pp conversions, the women's e-mail adds 4.52pp visits. The women's e-mail only works for some customers: 7.4pp visit lift for women's-line buyers but 1.11pp for men's-only buyers. Under current unit economics (break-even lift 4.1pp), the profit-optimal plan e-mails 100.0% of customers with the campaign each segment responds to best. Always-on Thompson sampling recovered 91% of the opportunity cost of a classic A/B/n test on the same log.
+The randomised test on 64,000 customers is clean (SRM p = 0.9) and both campaigns work: the men's e-mail adds 7.66pp visits and 0.68pp conversions, the women's e-mail adds 4.52pp visits. The women's e-mail only works for some customers: 7.4pp visit lift for women's-line buyers but 1.11pp for men's-only buyers. Re-running the whole protocol on 20 random splits confirms the small-budget targeting gain (median +6.5 visits per 1,000 customers) but not the gain from personalising a send to everyone (median +0.7, significant in 0 of 20 splits). Always-on Thompson sampling recovered 91% of the opportunity cost of a classic A/B/n test on the same log.
 
 ## Key metrics
 
 | Metric | Value | Context |
 | --- | --- | --- |
 | Men's e-mail: visit lift | +7.66pp (+72.1%) | 95% CI 7.0pp to 8.32pp; significant after Holm correction. |
-| Men's e-mail: revenue per customer | +$0.77 (+117.9%) | 95% CI 0.49 to 1.05 USD over the two-week window. |
 | Women's e-mail: visit lift | +4.52pp (+42.6%) | 95% CI 3.89pp to 5.16pp; effect concentrated in women's buyers. |
 | Targeting efficiency at a 10% budget | 152 visits per 1,000 e-mails | vs 80 for random targeting (gain 89.0%, significant). |
-| Profit per 1,000 customers | $100 vs $86 | GrowthPilot plan vs the best single campaign to everyone: +$14 (95% CI $1 to $27). |
+| Robustness of the 10% targeting gain | 18 of 20 random splits | Median gain +6.5 visits per 1,000 customers (+100%) over random targeting, with selection and evaluation re-run on every split. |
+| Men's e-mail: revenue per customer | +$0.77 (+117.9%) | 95% CI 0.49 to 1.05 USD over the two-week window. |
 | Experimentation cost recovered by the bandit | 91% | Replay on the real experiment log, versus a uniform A/B/n split. |
 
 ## Recommendations
 
-### 1. Route each segment to the campaign that moves it
-
-- **Action:** Send the women's e-mail to Segment D and the men's e-mail to every other segment worth e-mailing.
-- **Evidence:** Segment-level uplift estimates are cross-fitted and honest; the women's e-mail barely moves men's-only buyers.
-- **Expected impact:** 5.9 extra visits per 1,000 customers vs the best single campaign (95% CI 0.7 to 10.8).
-- **Confidence:** high
-
-### 2. If capacity is capped, spend it on the top segments first
+### 1. If capacity is capped, spend it on the top segments first
 
 - **Action:** For a 10% send, contact segments in rank order starting with Segment A (buys both lines, 12-month spend >$200).
-- **Evidence:** Segment A shows the largest honest lift (12.7pp).
-- **Expected impact:** 15.2 incremental visits per 1,000 customers vs 8.0 random and 8.9 with a response model.
+- **Evidence:** Segment A shows the largest honest lift (12.7pp); the small-budget gain over random targeting held in 18 of 20 random splits.
+- **Expected impact:** 15.2 incremental visits per 1,000 customers vs 8.0 random and 8.9 with a response model (across splits the median edge over a response model is +2.3).
 - **Confidence:** high
 
-### 3. Make testing always-on
+### 2. Make testing always-on
 
 - **Action:** Ship every campaign with three subject-line variants and let Thompson sampling allocate traffic instead of a fixed A/B split.
 - **Evidence:** On the replayed log it recovered 91% of the visits a uniform test leaves on the table.
 - **Expected impact:** Fewer wasted sends while tests run; winners found automatically.
 - **Confidence:** medium
 
+### 3. Route each segment to the campaign that moves it, but test it first
+
+- **Action:** Send the women's e-mail to Segment D and the men's e-mail to every other segment worth e-mailing, inside a randomised holdout.
+- **Evidence:** Segment-level uplift estimates are cross-fitted and honest; the women's e-mail barely moves men's-only buyers.
+- **Expected impact:** 5.9 extra visits per 1,000 customers vs the best single campaign on this split (95% CI 0.7 to 10.8), but across 20 random splits the median is +0.7: unproven.
+- **Confidence:** low
+
 ## Risks and caveats
 
+- This run's gain from personalising a send to everyone (+5.9 visits per 1,000, worth $14 profit) did not replicate: across 20 random splits the median is +0.7 and it was significant in 0 of 20.
 - Revenue and conversion gains from personalisation are smaller and noisier than visit gains; treat them as directional until a dedicated holdout confirms them.
 - The experiment is a single two-week send; effects can decay with novelty and seasonality, so re-validate before scaling.
 - Feature drift is stable (max PSI 0.001); retrain if new customers look different.
@@ -215,6 +216,26 @@ Honest segment effects: the policy tree draws the borders on training customers 
 | Hindsight: Men's e-mail to all | 142.9 | 142.9 – 142.9 |
 | Hindsight: best campaign per profile | 144.3 | 144.3 – 144.3 |
 
+### Robustness across 20 random splits
+
+The whole protocol re-run on fresh random train/test splits ([full report](robustness.md)). Gains are extra visits per 1,000 customers.
+
+| Comparison | Median gain [p10, p90] | Better in | Significant in | This run |
+| --- | ---: | ---: | ---: | ---: |
+| 10% send vs random targeting | +6.5 [+1.3, +8.9] | 18/20 | 11/20 | +7.2 |
+| 25% send vs random targeting | +6.2 [-0.6, +9.4] | 17/20 | 4/20 | +4.3 |
+| 50% send vs random targeting | +3.4 [-3.7, +7.4] | 16/20 | 1/20 | +9.8 |
+| All budgets vs random targeting | +3.1 [-0.6, +5.8] | 17/20 | 2/20 | +4.9 |
+| 10% send vs a response model | +2.3 [-2.6, +4.0] | 17/20 | 2/20 | +6.2 |
+| 25% send vs a response model | -0.2 [-4.7, +4.3] | 9/20 | 1/20 | +2.1 |
+| 50% send vs a response model | +0.3 [-5.6, +4.7] | 11/20 | 0/20 | +13.5 |
+| All budgets vs a response model | +1.3 [-1.7, +3.2] | 15/20 | 2/20 | +6.3 |
+| 10% send vs per-customer uplift ranking | +2.0 [-0.1, +3.2] | 18/20 | 2/20 | +5.7 |
+| 25% send vs per-customer uplift ranking | +0.2 [-1.0, +2.2] | 11/20 | 0/20 | +2.5 |
+| 50% send vs per-customer uplift ranking | -0.6 [-5.1, +2.1] | 8/20 | 0/20 | +6.4 |
+| All budgets vs per-customer uplift ranking | +0.1 [-1.8, +1.8] | 10/20 | 0/20 | +2.4 |
+| E-mail everyone vs the best single campaign to everyone | +0.7 [-3.0, +4.0] | 12/20 | 0/20 | +5.9 |
+
 ### Uplift model leaderboard
 
 | Learner | Validation Qini | Test Qini | Policy AUC (visits / 1,000) | Champion |
@@ -226,4 +247,4 @@ Honest segment effects: the policy tree draws the borders on training customers 
 
 ---
 
-*Generated by GrowthPilot 1.0.0 from `artifacts/runs/20261215-114523/results.json`. Data: MineThatData E-Mail Analytics Challenge (Hillstrom, 2008).*
+*Generated by GrowthPilot 1.0.0 from `artifacts/runs/20261215-123507/results.json`. Data: MineThatData E-Mail Analytics Challenge (Hillstrom, 2008).*

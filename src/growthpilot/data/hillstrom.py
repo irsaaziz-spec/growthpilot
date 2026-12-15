@@ -86,7 +86,7 @@ def download_hillstrom(data_dir: Path, *, force: bool = False) -> Path:
     logger.info("Downloading Hillstrom dataset from %s", HILLSTROM_URL)
     with tempfile.NamedTemporaryFile(dir=data_dir, delete=False, suffix=".part") as tmp:
         tmp_path = Path(tmp.name)
-        with urllib.request.urlopen(HILLSTROM_URL, timeout=120) as response:  # noqa: S310
+        with urllib.request.urlopen(HILLSTROM_URL, timeout=120) as response:
             shutil.copyfileobj(response, tmp)
     try:
         _verify_checksum(tmp_path)
@@ -143,9 +143,7 @@ def validate_schema(df: pl.DataFrame) -> None:
         "conversion implies visit": (pl.col("conversion") <= pl.col("visit")),
         "spend > 0 iff conversion": (pl.col("spend") > 0) == (pl.col("conversion") == 1),
     }
-    violations = {
-        name: int(df.select((~expr).sum()).item()) for name, expr in rules.items()
-    }
+    violations = {name: int(df.select((~expr).sum()).item()) for name, expr in rules.items()}
     violations = {name: n for name, n in violations.items() if n}
     if violations:
         raise DataValidationError(f"Domain rule violations (rows): {violations}")
