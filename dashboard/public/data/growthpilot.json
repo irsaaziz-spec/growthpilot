@@ -420,8 +420,8 @@
   "meta": {
     "project": "GrowthPilot",
     "version": "1.0.0",
-    "run_id": "20261215-144432",
-    "generated_at": "2026-12-15T14:45:18+00:00",
+    "run_id": "20261215-145452",
+    "generated_at": "2026-12-15T14:55:32+00:00",
     "dataset": {
       "name": "MineThatData E-Mail Analytics Challenge (Hillstrom, 2008)",
       "customers": 64000,
@@ -472,7 +472,7 @@
         "womens_email": 0.10105003523608173
       },
       "policy_auc_visits_per_1000": 40.94119147365371,
-      "seconds": 1.34,
+      "seconds": 1.33,
       "champion": false
     },
     {
@@ -493,7 +493,7 @@
         "womens_email": 0.08637880236483189
       },
       "policy_auc_visits_per_1000": 38.392184123213816,
-      "seconds": 1.68,
+      "seconds": 1.62,
       "champion": false
     },
     {
@@ -514,7 +514,7 @@
         "womens_email": 0.07772732015833846
       },
       "policy_auc_visits_per_1000": 41.60716318436268,
-      "seconds": 2.87,
+      "seconds": 2.76,
       "champion": true
     },
     {
@@ -535,7 +535,7 @@
         "womens_email": 0.07765546919883365
       },
       "policy_auc_visits_per_1000": 42.34143072946865,
-      "seconds": 6.71,
+      "seconds": 6.36,
       "champion": false
     }
   ],
@@ -4250,26 +4250,26 @@
     "status": "stable"
   },
   "governance": {
-    "run_id": "20261215-144432",
-    "decided_at": "2026-12-15T14:45:18+00:00",
+    "run_id": "20261215-145452",
+    "decided_at": "2026-12-15T14:55:32+00:00",
     "promoted": true,
     "reason": "Challenger Qini 0.0410 vs champion 0.0410 (bar 0.0402).",
     "metrics": {
       "test_qini_mean": 0.041023685801473975,
       "policy_auc_visits_per_1000": 41.60716318436268
     },
-    "previous_champion": "20261215-143455"
+    "previous_champion": "20261215-144432"
   },
   "timings_seconds": {
-    "Ingest + data contract": 0.09,
-    "Experiment readout + heterogeneity scan": 0.03,
-    "Uplift model selection": 13.55,
-    "Outcome models for unbiased evaluation": 2.8,
-    "Honest causal segmentation": 3.61,
-    "Policy evaluation (doubly robust)": 2.84,
+    "Ingest + data contract": 0.08,
+    "Experiment readout + heterogeneity scan": 0.04,
+    "Uplift model selection": 12.98,
+    "Outcome models for unbiased evaluation": 2.66,
+    "Honest causal segmentation": 3.42,
+    "Policy evaluation (doubly robust)": 2.83,
     "Unit economics": 0.01,
-    "Always-on learning (bandit replay)": 23.35,
-    "Monitoring + governance": 0.02,
+    "Always-on learning (bandit replay)": 18.48,
+    "Monitoring + governance": 0.01,
     "Persist model + scored customers": 0.02,
     "AI layer: growth brief + campaigns": 0.0
   },
