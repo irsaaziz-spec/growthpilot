@@ -48,7 +48,8 @@ class Settings(BaseSettings):
     drift_psi_threshold: float = 0.20
 
     # Claude
-    llm_mode: LLMMode = "auto"
+    # Free by default: Claude (a paid API) runs only when asked for ("claude" or "auto").
+    llm_mode: LLMMode = "offline"
     claude_model: str = "claude-opus-5-5"
     claude_effort: Effort = "medium"
     claude_max_tokens: int = 16000

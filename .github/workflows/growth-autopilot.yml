@@ -1,7 +1,8 @@
 # The autopilot: every Monday it re-runs the whole pipeline, regenerates the brief,
 # campaigns and charts, commits them, and redeploys the dashboard.
-# Add an ANTHROPIC_API_KEY repository secret to have Claude write the brief and copy;
-# without it the run uses the deterministic offline writer and still succeeds.
+# Free by default: scheduled runs always use the deterministic offline writer, and
+# public repositories get GitHub Actions and Pages at no cost. To try Claude (a paid
+# API), add an ANTHROPIC_API_KEY secret and start the workflow by hand with "claude".
 name: Growth autopilot
 
 on:
@@ -10,10 +11,10 @@ on:
   workflow_dispatch:
     inputs:
       llm:
-        description: "AI layer: auto (Claude if the secret is set), claude or offline"
-        default: auto
+        description: "AI layer: offline (free) or claude (paid, needs the secret)"
+        default: offline
         type: choice
-        options: [auto, claude, offline]
+        options: [offline, claude]
 
 permissions:
   contents: write
@@ -48,7 +49,7 @@ jobs:
         run: uv run growthpilot robustness --splits 20
 
       - name: Run pipeline
-        run: uv run growthpilot run --llm "${{ inputs.llm || 'auto' }}"
+        run: uv run growthpilot run --llm "${{ inputs.llm || 'offline' }}"
 
       - name: Save the model registry
         uses: actions/cache/save@v6

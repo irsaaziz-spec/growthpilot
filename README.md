@@ -169,9 +169,9 @@ flowchart LR
   tools: `run_sql` and `get_fact_sheet`. SQL runs in DuckDB, where a parser allow-list
   permits a single `SELECT`, the engine blocks file, network and extension access, and
   results have a row cap and a timeout.
-- **Offline mode.** Without credentials, a deterministic writer produces the same schema
-  and passes through the same guardrails. CI and the demo stay fully reproducible, and the
-  committed brief and copy in this repository were produced this way.
+- **Free by default.** The AI layer runs offline unless you opt in: a deterministic writer
+  produces the same schema and passes through the same guardrails. CI, the weekly run and
+  the demo stay free and reproducible, and the committed brief and copy were produced this way.
 
 ## Quickstart
 
@@ -191,8 +191,9 @@ uv run growthpilot serve          # decision API: http://127.0.0.1:8000/docs
 cd dashboard && npm ci && npm run dev
 ```
 
-To have Claude write the brief and copy, and to use the analyst agent, sign in with the
-Anthropic CLI (`ant auth login`) or set `ANTHROPIC_API_KEY`, then:
+Everything above is free. Claude is optional and is the only paid part (Anthropic API,
+billed per use). To have it write the brief and copy, and to use the analyst agent, sign in
+with the Anthropic CLI (`ant auth login`) or set `ANTHROPIC_API_KEY`, then opt in:
 
 ```bash
 uv run growthpilot run --llm claude
@@ -238,8 +239,10 @@ Other endpoints: `POST /v1/decide/batch` (up to 10,000 customers), `GET /v1/poli
 | [`growth-autopilot.yml`](.github/workflows/growth-autopilot.yml) | every Monday, or manually | re-runs the robustness study, retrains, re-evaluates, applies the promotion gate, regenerates brief, copy and charts, commits them, redeploys the dashboard |
 | [`pages.yml`](.github/workflows/pages.yml) | push to `dashboard/` | builds and deploys the dashboard to GitHub Pages |
 
-To use Claude in the weekly run, add an `ANTHROPIC_API_KEY` repository secret. To publish
-the dashboard, set **Settings → Pages → Source** to **GitHub Actions**.
+All three workflows are free for a public repository, and the weekly run never calls a
+paid API: it always uses the offline writer. To try Claude there, add an
+`ANTHROPIC_API_KEY` repository secret and start the workflow by hand with `claude`. To
+publish the dashboard, set **Settings → Pages → Source** to **GitHub Actions**.
 
 ## Project layout
 

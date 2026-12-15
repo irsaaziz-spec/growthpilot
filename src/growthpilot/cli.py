@@ -73,8 +73,12 @@ def _summary(results: dict[str, Any]) -> Table:
 @app.command()
 def run(
     llm: Annotated[
-        str, typer.Option(help="AI layer: auto (Claude if credentials exist), claude, offline")
-    ] = "auto",
+        str,
+        typer.Option(
+            help="AI layer: offline (free, default), claude (paid API), "
+            "or auto (Claude only if credentials exist)"
+        ),
+    ] = "offline",
     fast: Annotated[
         bool, typer.Option(help="Fewer bootstrap draws and replays (smoke test)")
     ] = False,
@@ -136,7 +140,9 @@ def ask(
 
 @app.command()
 def brief(
-    llm: Annotated[str, typer.Option(help="auto, claude or offline")] = "auto",
+    llm: Annotated[
+        str, typer.Option(help="offline (free, default), claude (paid API) or auto")
+    ] = "offline",
     verbose: Annotated[bool, typer.Option("--verbose", "-v")] = False,
 ) -> None:
     """Regenerate only the AI layer (brief + campaigns) from the latest run's results."""

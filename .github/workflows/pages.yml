@@ -1,4 +1,5 @@
 # Deploys the dashboard when its code or data change on main.
+# GitHub Pages and Actions are free for public repositories.
 name: Dashboard
 
 on:
