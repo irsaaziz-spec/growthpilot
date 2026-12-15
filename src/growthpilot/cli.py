@@ -192,8 +192,6 @@ def robustness(
     s.reports_dir.mkdir(parents=True, exist_ok=True)
     (s.reports_dir / "robustness.json").write_text(payload)
     (s.reports_dir / "robustness.md").write_text(robustness_markdown(report))
-    s.dashboard_data_dir.mkdir(parents=True, exist_ok=True)
-    (s.dashboard_data_dir / "robustness.json").write_text(payload)
     render_robustness(report, s.docs_images_dir)
     console.print(Markdown((s.reports_dir / "robustness.md").read_text()))
 
