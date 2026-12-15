@@ -271,6 +271,9 @@ tests/          88 tests: metrics vs scikit-uplift, learner recovery, unbiasedne
   on synthetic data.
 - **Reproducible.** The dataset is checksummed, all seeds are fixed, and models are chosen
   on a validation split. The test split is used once, for the final report.
+- **Deterministic charts.** The Inter font ships with the package (SIL OFL 1.1), so charts
+  render byte-identically on any machine and the weekly run only commits images when the
+  numbers change.
 - **Robustness-checked.** A 20-split study re-runs the protocol end to end. Its results flow
   into the fact sheet, so the brief can only call a gain robust if it replicated.
 - **AI layer tested offline.** The AI layer runs against a scripted fake client: a repair

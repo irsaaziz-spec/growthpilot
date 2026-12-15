@@ -88,13 +88,36 @@ DARK = Theme(
 )
 THEMES = (LIGHT, DARK)
 
-_FONTS = ("Inter", "Helvetica Neue", "Helvetica", "Arial", "Liberation Sans", "DejaVu Sans")
+#: Inter ships with the package (SIL OFL 1.1, see fonts/OFL.txt), so charts render
+#: byte-identically on every machine. Unchanged results then produce unchanged PNGs, and
+#: the weekly autopilot commits images only when the numbers move.
+FONT_DIR = Path(__file__).with_name("fonts")
+
+
+_BUNDLED_FONTS = (("Inter-Regular.otf", 400), ("Inter-SemiBold.otf", 600))
 
 
 @cache
 def _font_stack() -> list[str]:
-    available = {f.name for f in font_manager.fontManager.ttflist}
-    return [f for f in _FONTS if f in available] or ["DejaVu Sans"]
+    manager = font_manager.fontManager
+    for filename, weight in _BUNDLED_FONTS:
+        # Registered explicitly as family "Inter" with its true weight (the SemiBold file's
+        # legacy name table says "Inter SemiBold", weight 400). findfont keeps the first of
+        # equally good matches, so the bundled copies go ahead of any system-installed Inter.
+        entry = font_manager.FontEntry(
+            fname=str(FONT_DIR / filename),
+            name="Inter",
+            style="normal",
+            variant="normal",
+            weight=weight,
+            stretch="normal",
+            size="scalable",
+        )
+        manager.ttflist.insert(0, entry)
+    clear = getattr(getattr(manager, "_findfont_cached", None), "cache_clear", None)
+    if clear is not None:
+        clear()
+    return ["Inter", "DejaVu Sans"]
 
 
 def _rc() -> Any:
