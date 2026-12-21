@@ -420,8 +420,8 @@
   "meta": {
     "project": "GrowthPilot",
     "version": "1.0.0",
-    "run_id": "20261215-145452",
-    "generated_at": "2026-12-15T14:55:32+00:00",
+    "run_id": "20261221-153138",
+    "generated_at": "2026-12-21T15:32:39+00:00",
     "dataset": {
       "name": "MineThatData E-Mail Analytics Challenge (Hillstrom, 2008)",
       "customers": 64000,
@@ -472,7 +472,7 @@
         "womens_email": 0.10105003523608173
       },
       "policy_auc_visits_per_1000": 40.94119147365371,
-      "seconds": 1.33,
+      "seconds": 1.62,
       "champion": false
     },
     {
@@ -493,7 +493,7 @@
         "womens_email": 0.08637880236483189
       },
       "policy_auc_visits_per_1000": 38.392184123213816,
-      "seconds": 1.62,
+      "seconds": 2.03,
       "champion": false
     },
     {
@@ -514,7 +514,7 @@
         "womens_email": 0.07772732015833846
       },
       "policy_auc_visits_per_1000": 41.60716318436268,
-      "seconds": 2.76,
+      "seconds": 3.49,
       "champion": true
     },
     {
@@ -535,7 +535,7 @@
         "womens_email": 0.07765546919883365
       },
       "policy_auc_visits_per_1000": 42.34143072946865,
-      "seconds": 6.36,
+      "seconds": 8.19,
       "champion": false
     }
   ],
@@ -4236,7 +4236,7 @@
     "threshold": 0.2,
     "features": {
       "recency": 0.00029152587997291685,
-      "history": 0.0010814461053221694,
+      "history": 0.0010814461053221692,
       "mens": 8.269109747202199e-05,
       "womens": 3.1290974256189795e-05,
       "newbie": 0.00022679404589578492,
@@ -4246,30 +4246,30 @@
       "channel_web": 1.7787968536215506e-06
     },
     "max_feature": "history",
-    "max_psi": 0.0010814461053221694,
+    "max_psi": 0.0010814461053221692,
     "status": "stable"
   },
   "governance": {
-    "run_id": "20261215-145452",
-    "decided_at": "2026-12-15T14:55:32+00:00",
+    "run_id": "20261221-153138",
+    "decided_at": "2026-12-21T15:32:39+00:00",
     "promoted": true,
     "reason": "Challenger Qini 0.0410 vs champion 0.0410 (bar 0.0402).",
     "metrics": {
       "test_qini_mean": 0.041023685801473975,
       "policy_auc_visits_per_1000": 41.60716318436268
     },
-    "previous_champion": "20261215-144432"
+    "previous_champion": "20261215-145452"
   },
   "timings_seconds": {
-    "Ingest + data contract": 0.08,
-    "Experiment readout + heterogeneity scan": 0.04,
-    "Uplift model selection": 12.98,
-    "Outcome models for unbiased evaluation": 2.66,
-    "Honest causal segmentation": 3.42,
-    "Policy evaluation (doubly robust)": 2.83,
+    "Ingest + data contract": 0.11,
+    "Experiment readout + heterogeneity scan": 0.05,
+    "Uplift model selection": 16.44,
+    "Outcome models for unbiased evaluation": 3.38,
+    "Honest causal segmentation": 4.31,
+    "Policy evaluation (doubly robust)": 3.19,
     "Unit economics": 0.01,
-    "Always-on learning (bandit replay)": 18.48,
-    "Monitoring + governance": 0.01,
+    "Always-on learning (bandit replay)": 33.43,
+    "Monitoring + governance": 0.02,
     "Persist model + scored customers": 0.02,
     "AI layer: growth brief + campaigns": 0.0
   },
